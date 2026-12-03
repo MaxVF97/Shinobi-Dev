@@ -13,12 +13,11 @@ Se publica con Cloudflare Pages desde la rama `main` (cada push a `main` publica
 - Trabaja en una rama nueva y abre un pull request; no hagas push directo a `main` sin que Max lo revise.
 - Textos en español de México. Colores: negro #07080B, azul #2F8CFF, azul oscuro #1858BE, plata #C3CAD0. Tipografías: Chakra Petch (títulos) y Manrope (textos).
 
-## Edición Día de Muertos
-- Se activa con la clase `dm` en `<body>` y el interruptor `.dm-switch` del menú.
-- Todo lo de temporada usa la clase `dm-only` o reglas `body.dm …`; al quitar la clase debe verse exactamente la versión normal.
-- Imágenes de temporada: archivos `dm-*.webp` en `img/temporadas/dia-de-muertos/`.
+## Temporadas
+- No hay edición de temporada activa. La de Día de Muertos (2026) se retiró; sus imágenes siguen en `img/temporadas/dia-de-muertos/` y el código está en el historial de git (commit 85c15fd).
 
 ## Misiones (orden y estado)
-1 Pollos Colorado (En uso) · 2 Cremería Don Beto (En uso) · 3 Conceptos Gráficos (En desarrollo) ·
-4 MarkaForense (En desarrollo) · 5 SD Shop POS (En desarrollo) · 6 Arreola 1 (En desarrollo) · 7 Tacos Carmelita (Demo).
+1 Pollos Colorado (En uso) · 2 Cremería Don Beto (En uso) · 3 SD Shop POS (En uso) ·
+4 Conceptos Gráficos (En desarrollo) · 5 MarkaForense (En desarrollo) · 6 Arreola 1 (En desarrollo) · 7 Tacos Carmelita (Demo).
+El orden y estado también aparecen en la terminal oculta (`MIS` y `ls misiones` en el JS de index.html).
 No publicar enlaces en vivo de apps privadas, precios, métricas ni datos reales de clientes.
