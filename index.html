@@ -449,8 +449,169 @@ html.bloq,html.bloq body{overflow:hidden}
 <style>
 .hero-v2 .kn.k1{left:auto!important;right:5%;top:auto;bottom:150px}
 </style>
+<!-- ===================== Edición de temporada: Navidad (clase dm en body) ===================== -->
+<style>
+:root{--nv-rojo:#D62828;--nv-oro:#F4C542;--nv-pino:#1F8A4C}
+.dm-only{display:none}body.dm .dm-only{display:block}
+body:not(.dm) .dm-only{display:none!important}
+
+/* ---- Interruptor de temporada en el menú (visible en ambos modos) ---- */
+.nav-der{display:flex;align-items:center;gap:10px}
+.dm-switch{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 10px 0 4px;border-radius:999px;cursor:pointer;background:#111722;border:1.5px solid rgba(195,202,208,.35);color:#C3CAD0;font:800 12.5px/1 var(--tx,system-ui),sans-serif;transition:background .3s,border-color .3s}
+.dm-switch .sw-ic{width:30px;height:30px;object-fit:contain;filter:grayscale(1) opacity(.7);transition:filter .3s,transform .3s}
+.dm-switch .pista{width:30px;height:18px;border-radius:999px;background:#26354A;position:relative;flex:none;transition:background .3s}
+.dm-switch .pista::after{content:"";position:absolute;top:3px;left:3px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .3s}
+.dm-switch:hover .sw-ic{transform:rotate(-12deg) scale(1.08)}
+.dm-switch:focus-visible{outline:3px solid var(--nv-oro);outline-offset:3px}
+body.dm .dm-switch{background:linear-gradient(135deg,#123B2A,#0B1A33);border-color:var(--nv-oro);color:#FFE7A8}
+body.dm .dm-switch .sw-ic{filter:drop-shadow(0 0 6px rgba(244,197,66,.6))}
+body.dm .dm-switch .pista{background:linear-gradient(90deg,var(--nv-rojo),var(--nv-oro))}
+body.dm .dm-switch .pista::after{transform:translateX(12px)}
+@media (max-width:900px){.dm-switch .sw-tx{display:none}.dm-switch{padding:0 8px 0 4px;gap:6px}}
+
+/* ---- Portada ---- */
+body.dm .hero.hero-v2{padding-top:calc(150px + env(safe-area-inset-top,0px));padding-bottom:124px;background:linear-gradient(90deg,rgba(6,12,24,.35),rgba(6,12,24,.1) 45%,#0B1730 80%),url(img/temporadas/navidad/nav-fondo.webp) left top/auto 124% no-repeat,#0B1730;-webkit-user-select:none;user-select:none}
+body.dm .hero::before{opacity:.12}
+body.dm .hero-v2 .luna,body.dm .hero .nube,body.dm .bambu{display:none}
+body.dm .hero .por{color:var(--nv-oro)}
+body.dm .typer .pr,body.dm .typer{color:#FFE7A8}
+body.dm .typer .car{background:var(--nv-oro)}
+body.dm .hero .fuego .fl,body.dm .hero .fuego::after{display:none}
+.ninja-dm{display:none}
+body.dm .hero .ninja-mov{display:none}
+body.dm .hero .ninja-dm{display:block;position:relative;z-index:2;width:112%;max-width:none;height:auto;margin:-6% -6% 0;filter:drop-shadow(0 0 14px rgba(244,197,66,.75)) drop-shadow(0 0 34px rgba(214,40,40,.35))}
+@media (prefers-reduced-motion:no-preference){body.dm .hero .ninja-dm{animation:flota 6s ease-in-out infinite,auraNv 2.8s ease-in-out infinite}}
+@keyframes auraNv{0%,100%{filter:drop-shadow(0 0 12px rgba(244,197,66,.65)) drop-shadow(0 0 30px rgba(214,40,40,.3))}50%{filter:drop-shadow(0 0 22px rgba(255,214,110,.95)) drop-shadow(0 0 46px rgba(214,40,40,.5))}}
+body.dm .hero-v2 .sk.s2{left:3%;top:20%}
+body.dm .hero-v2 .sk.s1{right:22%;top:auto;bottom:160px}
+.aviso-dm{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:6px 12px;border-radius:999px;background:rgba(214,40,40,.16);border:1px solid rgba(214,40,40,.5);color:#FFD6D6;font:700 12.5px/1 var(--tx,system-ui),sans-serif;letter-spacing:.04em}
+body.dm .hero-v2 .aviso-dm{display:inline-flex;grid-column:2;justify-self:start}
+/* luna a la derecha, arriba del título (recortada del mismo fondo) */
+.luna-nv{--D:clamp(140px,16vw,250px);position:absolute;z-index:1;top:calc(52px + env(safe-area-inset-top,0px));right:clamp(12px,4vw,90px);width:var(--D);height:var(--D);pointer-events:none;background:url(img/temporadas/navidad/nav-fondo.webp) no-repeat;background-size:auto calc(var(--D)*2.21);background-position:calc(var(--D)*-2.524) calc(var(--D)*-.236);-webkit-mask:radial-gradient(circle,#000 64%,transparent 76%);mask:radial-gradient(circle,#000 64%,transparent 76%)}
+/* trineo que cruza el cielo */
+.trineo-vuela{position:absolute;z-index:2;top:16%;left:-30%;width:clamp(160px,22vw,300px);pointer-events:none;opacity:.9;filter:drop-shadow(0 0 10px rgba(255,226,170,.5))}
+@media (prefers-reduced-motion:no-preference){.trineo-vuela{animation:vuela 16s linear infinite 3s}}
+@keyframes vuela{0%{left:-30%;top:22%}100%{left:110%;top:4%}}
+@media (prefers-reduced-motion:reduce){body.dm .trineo-vuela{display:none}}
+/* tres copos grandes tenues girando */
+.copo-dec{position:absolute;z-index:1;pointer-events:none;opacity:.28;width:clamp(70px,9vw,130px)}
+.copo-dec.d1{left:44%;top:18%}.copo-dec.d2{right:3%;bottom:22%;width:clamp(50px,6vw,90px)}.copo-dec.d3{left:2%;top:30%;width:clamp(46px,5vw,80px)}
+@media (prefers-reduced-motion:no-preference){.copo-dec{animation:giraCopo 40s linear infinite}.copo-dec.d2{animation-duration:55s;animation-direction:reverse}}
+@keyframes giraCopo{to{rotate:360deg}}
+
+/* ---- Guirnaldas: base apagada + foquitos que se encienden en serie ---- */
+.picado{position:absolute;left:0;right:0;top:calc(58px + env(safe-area-inset-top,0px));height:0;z-index:3;pointer-events:none}
+.picado .tira{position:absolute;top:0;left:0;right:0;display:flex;justify-content:center;flex-wrap:nowrap;overflow:hidden}
+.picado .tira .gar{position:relative;flex:none;margin:0 -1.2%;transform-origin:50% 0;pointer-events:auto;cursor:pointer}
+.picado .tira .gar img{display:block;width:auto;height:clamp(54px,7vw,96px);filter:none}
+.picado .tira .gar img.on{position:absolute;inset:0;width:100%;height:100%}
+@media (prefers-reduced-motion:no-preference){.picado .tira .gar{animation:vaivenNv 5s ease-in-out infinite}.picado .tira .gar img.on{animation:serie 1.6s steps(1,end) infinite;animation-delay:var(--d)}}
+@keyframes serie{0%{opacity:1}50%{opacity:0}}
+@keyframes vaivenNv{0%,100%{rotate:-1deg}50%{rotate:1deg}}
+.picado-sec{position:relative;z-index:3;height:clamp(78px,10vw,112px);margin:40px 0 10px;overflow:visible}
+.picado-sec .picado{top:0}
+.picado-sec .tira{padding:0 clamp(84px,10vw,150px)}
+
+/* ---- Renos a los lados de la portada ---- */
+.calaca{all:unset;box-sizing:border-box;display:block;position:absolute;z-index:3;width:clamp(64px,8vw,104px);cursor:pointer;transition:transform .3s}
+.calaca img{display:block;width:100%;height:auto;pointer-events:none;filter:drop-shadow(0 6px 12px rgba(0,0,0,.5))}
+.calaca:hover{transform:rotate(-8deg) scale(1.08)}
+.calaca:focus-visible{outline:3px solid var(--nv-oro);outline-offset:4px;border-radius:50%}
+.calaca.c1{left:3%;bottom:96px}.calaca.c2{right:3%;top:44%}
+@media (prefers-reduced-motion:no-preference){.calaca{animation:flotaNv 5s ease-in-out infinite}.calaca.c2{animation-delay:-2.4s}}
+@keyframes flotaNv{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.calaca.tiembla{animation:tiembla .5s linear 2}
+@keyframes tiembla{0%,100%{rotate:0}25%{rotate:-10deg}75%{rotate:10deg}}
+
+/* ---- Escena de abajo: pinos, regalos, nochebuena, galleta, chocolate y velas ---- */
+.ofrenda{position:absolute;left:0;right:0;bottom:0;height:86px;z-index:2;align-items:flex-end;justify-content:center;gap:clamp(4px,1.6vw,22px);padding:0 10px;background:linear-gradient(180deg,transparent,rgba(31,138,76,.18));border-bottom:6px solid #7A4B2A}
+body.dm .ofrenda{display:flex}
+.ofrenda .pino,.ofrenda .obj{height:auto;margin-bottom:-4px;transform-origin:50% 100%}
+.ofrenda .pino{width:clamp(36px,4.4vw,58px)}
+.ofrenda .obj{width:clamp(40px,5vw,66px)}
+@media (prefers-reduced-motion:no-preference){.ofrenda .pino{animation:mece 4s ease-in-out infinite}.ofrenda .pino:nth-child(odd){animation-delay:-2s}}
+@keyframes mece{0%,100%{rotate:-3deg}50%{rotate:3deg}}
+.vela{all:unset;position:relative;display:block;cursor:pointer;width:clamp(18px,2.2vw,28px);margin-bottom:-2px}
+.vela img{display:block;width:100%;height:auto;pointer-events:none}
+.vela .fuego-v{position:absolute;left:0;top:0;width:100%;opacity:0;transform-origin:50% 30%;transition:opacity .25s}
+.vela.on .fuego-v{opacity:1;filter:drop-shadow(0 0 10px rgba(255,214,110,.9))}
+@media (prefers-reduced-motion:no-preference){.vela.on .fuego-v{animation:flick .2s ease-in-out infinite alternate}}
+@keyframes flick{from{transform:scale(1,1) rotate(-2deg)}to{transform:scale(.92,1.08) rotate(2deg)}}
+.vela:focus-visible{outline:2px solid var(--nv-oro);outline-offset:3px}
+
+/* ---- Nieve y copos ninja ---- */
+#petalos{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.petalo{position:absolute;top:-20px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff,rgba(230,240,255,.9) 55%,rgba(200,220,255,0));opacity:.9;will-change:transform;box-shadow:0 0 6px rgba(255,255,255,.6)}
+.petalo.copo{background:center/contain no-repeat;border-radius:0;box-shadow:none;opacity:.95}
+
+/* ---- Verso navideño ---- */
+.verso{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(4,8,16,.72);padding:18px}
+.verso[hidden]{display:none}
+.verso .hoja{position:relative;max-width:380px;width:100%;background:#FFF7EA;color:#2B1630;border-radius:16px;padding:26px 24px 20px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.5);border-top:10px solid var(--nv-rojo);font:500 16px/1.6 var(--tx,system-ui),sans-serif}
+.verso .hoja h3{margin:0 0 4px;font:800 20px/1.2 var(--wm,sans-serif);color:#6B0F12}
+.verso .hoja .sub{margin:0 0 14px;font-size:12.5px;color:#8A6A7A;letter-spacing:.08em;text-transform:uppercase}
+.verso .hoja p.v{margin:0 0 12px;font-style:italic}
+.verso .hoja p.tema{display:inline-block;margin:0 0 12px;padding:4px 10px;border-radius:999px;background:#FDE2E2;color:#A4161A;font:800 11.5px/1 var(--tx,system-ui),sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.verso .hoja button.x{all:unset;position:absolute;top:8px;right:12px;font-size:22px;color:#8A6A7A;cursor:pointer;padding:4px 8px}
+.verso .hoja .otra{all:unset;cursor:pointer;margin-top:4px;padding:10px 16px;border-radius:10px;background:var(--nv-oro);color:#2B1630;font-weight:800}
+.verso .hoja button:focus-visible{outline:3px solid var(--nv-rojo);outline-offset:2px}
+
+/* ---- Regalos de los negocios y regalos colgando de las guirnaldas ---- */
+.calacas-neg{margin:44px 0 0;padding:22px 18px 18px;border-radius:18px;background:linear-gradient(135deg,rgba(31,138,76,.16),rgba(214,40,40,.12));border:1px dashed rgba(244,197,66,.55);text-align:center}
+.cn-tit{margin:0;font:800 20px/1.2 var(--wm,sans-serif);color:var(--nv-oro)}
+.cn-sub{margin:4px 0 14px;font-size:14px;opacity:.75}
+.cn-fila{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px 8px;max-width:820px;margin:0 auto;align-items:start}
+.cn{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;border-radius:12px;padding:4px 0}
+.cn .cn-img{display:flex;align-items:flex-end;justify-content:center;height:84px;width:100%}
+.cn .cn-img img{display:block;width:auto;max-width:74px;max-height:84px;transition:transform .25s;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.cn:hover .cn-img img{transform:rotate(-8deg) scale(1.1)}
+.cn-n{min-height:2.4em;display:flex;align-items:flex-start;justify-content:center;font:700 12px/1.2 var(--tx,system-ui),sans-serif;text-align:center}
+.cn:focus-visible,.calaca-colg:focus-visible{outline:3px solid var(--nv-oro);outline-offset:3px}
+.calaca-colg{all:unset;box-sizing:border-box;position:absolute;top:0;z-index:4;display:flex;flex-direction:column;align-items:center;cursor:pointer;transform-origin:50% 0}
+.calaca-colg.der{right:clamp(10px,2vw,40px)}.calaca-colg.izq{left:clamp(10px,2vw,40px)}
+.calaca-colg .hilo{width:2px;height:24px;background:rgba(255,255,255,.45)}
+.calaca-colg .cn-img img{display:block;width:clamp(48px,5.5vw,70px);height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.calaca-colg .cn-et{margin-top:4px;padding:3px 8px;border-radius:999px;background:var(--nv-rojo);color:#fff;font:800 10.5px/1.2 var(--tx,system-ui),sans-serif;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){.calaca-colg{animation:vaivenNv 4.2s ease-in-out infinite}.calaca-colg.izq{animation-delay:-2s}}
+
+/* ---- Avatares, Quién soy, Contacto y botones (solo con la clase activa) ---- */
+body.dm img.dm-av{object-fit:contain;background:radial-gradient(circle,#0E2340,#0A1428);box-shadow:0 0 0 2px var(--nv-oro),0 0 22px rgba(244,197,66,.45)}
+body.dm .quien{background:linear-gradient(135deg,rgba(31,138,76,.14),rgba(214,40,40,.08));border-color:rgba(244,197,66,.4)}
+body.dm .quien .av-q{animation:aroNv 2.6s ease-in-out infinite;box-shadow:0 0 0 3px var(--nv-oro),0 0 30px rgba(244,197,66,.5)}
+@keyframes aroNv{0%,100%{box-shadow:0 0 0 3px #F4C542,0 0 26px rgba(244,197,66,.45)}50%{box-shadow:0 0 0 3px #D62828,0 0 42px rgba(214,40,40,.6)}}
+body.dm .quien .fuego::after{background:radial-gradient(circle,rgba(244,197,66,.35),rgba(244,197,66,0) 65%)}
+body.dm .quien .fuego .fl{background:radial-gradient(ellipse at 50% 80%,rgba(255,200,90,.95),rgba(244,197,66,.6) 45%,rgba(244,197,66,0) 72%)}
+body.dm .quien .cred{background:rgba(214,40,40,.14);border-color:rgba(214,40,40,.55)}
+body.dm .chips li::before{background:var(--nv-oro)}
+body.dm .contacto{background:radial-gradient(ellipse at 30% 0%,#123B2A 0%,#0B1A33 55%,#060C18 100%)}
+body.dm .contacto::before{opacity:.18}
+body.dm .contacto .luna-c{filter:sepia(1) saturate(4) hue-rotate(-15deg);opacity:.55}
+body.dm .contacto .kicker,body.dm .contacto .tel b{color:var(--nv-oro)}
+body.dm .contacto .qr span{color:#FFE7A8}
+body.dm footer{background:#060C18;border-top:3px solid var(--nv-oro)}
+body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .cta,body.dm .flota,body.dm .flota.on,body.dm .flota.vis{background:linear-gradient(135deg,#E63946,#B5172B)!important;box-shadow:0 5px 0 #7A0F18!important;color:#fff!important}
+
+/* ---- Celular: entran las 5 velas y nada se encima ---- */
+@media (max-width:760px){
+ body.dm .hero.hero-v2{padding-top:calc(118px + env(safe-area-inset-top,0px));padding-bottom:176px}
+ body.dm .hero-v2 .aviso-dm{grid-column:1/-1;grid-row:1}
+ body.dm .hero-v2 .fuego.grande{grid-row:2/span 2}
+ body.dm .hero-v2 h1{grid-row:2}body.dm .hero-v2 .por{grid-row:3}
+ .copo-dec.d1{left:auto;right:4%;top:44%}
+ .calaca.c1,.calaca.c2{width:48px;top:auto;bottom:90px}.calaca.c1{left:3%}.calaca.c2{right:3%}
+ body.dm .ofrenda{gap:4px;height:78px;padding:0 6px}
+ .ofrenda .vela{width:20px;flex:none}.ofrenda .pino{width:42px;flex:none}.ofrenda .obj{width:46px;flex:none}
+ .ofrenda .obj.nieve,.ofrenda .obj.galleta,.ofrenda .obj.chocolate,.ofrenda .obj.regalo3,.ofrenda .obj.regalo5,.ofrenda .pino.pino2{display:none}
+ .picado-sec .tira{padding:0}
+ .calaca-colg{display:none}
+ .cn-fila{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 6px}
+ .cn-fila .cn:nth-child(n+5){transform:translateX(50%)}
+ .cn .cn-img{height:66px}.cn .cn-img img{max-width:62px;max-height:66px}.cn-n{font-size:11.5px}
+}
+</style>
 </head>
-<body>
+<body class="dm">
+<script>/* Edición Navidad: activa del 1 de diciembre al 6 de enero */(function(){var d=new Date(),m=d.getMonth(),n=d.getDate();if(!((m===11&&n>=1)||(m===0&&n<=6)))document.body.classList.remove("dm")})();</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="shuriken" viewBox="-50 -50 100 100"><path d="M0-47C7-33 13-20 15-5L4 4-6-5Z" transform="rotate(0)"/><path d="M0-47C7-33 13-20 15-5L4 4-6-5Z" transform="rotate(90)"/><path d="M0-47C7-33 13-20 15-5L4 4-6-5Z" transform="rotate(180)"/><path d="M0-47C7-33 13-20 15-5L4 4-6-5Z" transform="rotate(270)"/><circle r="7" style="fill:var(--hole,#0A0C10)"/></symbol>
@@ -458,14 +619,17 @@ html.bloq,html.bloq body{overflow:hidden}
 </svg>
 <nav class="nav" aria-label="Principal">
   <div class="wrap">
-    <a class="mini" href="#inicio"><img src="img/marca/avatar.webp" alt="" width="34" height="34">Shinobi Dev</a>
+    <a class="mini" href="#inicio"><img src="img/marca/avatar.webp" alt="" width="34" height="34" data-dm-swap>Shinobi Dev</a>
     <ul>
       <li><a href="#servicios">Servicios</a></li>
       <li><a href="#misiones">Misiones</a></li>
       <li><a href="#como">Cómo trabajo</a></li>
       <li><a href="#quien">Quién soy</a></li>
     </ul>
-    <a class="btn pri cta" href="#contacto">Cotiza</a>
+    <div class="nav-der">
+      <button class="dm-switch" type="button" aria-pressed="true" aria-label="Edición Navidad: activar o desactivar" title="Edición Navidad"><img class="sw-ic" src="img/temporadas/navidad/nav-reno2.webp" alt=""><span class="sw-tx">Navidad</span><span class="pista"></span></button>
+      <a class="btn pri cta" href="#contacto">Cotiza</a>
+    </div>
   </div>
 </nav>
 
@@ -477,9 +641,17 @@ html.bloq,html.bloq body{overflow:hidden}
     <img class="kn k1" src="img/ninja/kunai.webp" alt=""><img class="kn k2" src="img/ninja/kunai-tag.webp" alt="">
   </div>
   <div class="bambu" aria-hidden="true"></div>
+  <div class="picado dm-only" aria-hidden="true"><div class="tira" data-n="9"></div></div>
+  <span class="luna-nv dm-only" aria-hidden="true"></span>
+  <img class="trineo-vuela dm-only" src="img/temporadas/navidad/nav-trineo-luna.webp" alt="" aria-hidden="true">
+  <img class="copo-dec d1 dm-only" src="img/temporadas/navidad/nav-copo3g.webp" alt="" aria-hidden="true"><img class="copo-dec d2 dm-only" src="img/temporadas/navidad/nav-copo5g.webp" alt="" aria-hidden="true"><img class="copo-dec d3 dm-only" src="img/temporadas/navidad/nav-copo1g.webp" alt="" aria-hidden="true">
+  <button class="calaca c1 dm-only" type="button" aria-label="Reno: toca para leer un verso navideño" data-calaca></button>
+  <button class="calaca c2 dm-only" type="button" aria-label="Reno: toca para leer otro verso navideño" data-calaca></button>
+  <div class="ofrenda dm-only" aria-label="Escena navideña: toca las velas para encenderlas"></div>
   <div class="wrap hero-grid">
-    <div class="fuego grande"><span class="fl f1"></span><span class="fl f2"></span><span class="fl f3"></span><span class="fl f4"></span><span class="fl f5"></span><div class="ninja-mov"><img class="ninja" src="img/ninja/ninja-base.webp?v=3" width="280" height="280" alt="Logo de Shinobi Dev: ninja encapuchado con aura azul"><img class="ninja-fl" src="img/ninja/ninja-flamas.webp?v=3" width="280" height="280" alt="" aria-hidden="true"></div></div>
+    <div class="fuego grande"><span class="fl f1"></span><span class="fl f2"></span><span class="fl f3"></span><span class="fl f4"></span><span class="fl f5"></span><div class="ninja-mov"><img class="ninja" src="img/ninja/ninja-base.webp?v=3" width="280" height="280" alt="Logo de Shinobi Dev: ninja encapuchado con aura azul"><img class="ninja-fl" src="img/ninja/ninja-flamas.webp?v=3" width="280" height="280" alt="" aria-hidden="true"></div><img class="ninja-dm" src="img/temporadas/navidad/nav-ninja.webp" width="678" height="760" alt="Logo de Shinobi Dev en edición Navidad: ninja con gorro de Santa"></div>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="llamaFx" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="2" seed="4" result="n"><animate attributeName="baseFrequency" dur="2.6s" values="0.012 0.05;0.016 0.075;0.011 0.06;0.012 0.05" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+    <p class="aviso-dm dm-only"></p>
     <h1><img class="logo" src="img/marca/logotipo.svg" alt="Shinobi Dev"></h1>
     <p class="por">por Max Vargas</p>
     <p class="tag">Incrementa el nivel de tu negocio</p>
@@ -492,6 +664,7 @@ html.bloq,html.bloq body{overflow:hidden}
 </header>
 
 <main>
+<div class="picado-sec dm-only"><div class="picado" aria-hidden="true"><div class="tira" data-n="9"></div></div><button class="calaca-colg der" type="button" data-proy="Cremería Don Beto" data-img="2" aria-label="Regalo de Cremería Don Beto: toca para leer su verso"><span class="hilo"></span><span class="cn-img"></span><span class="cn-et">Regalo de Cremería Don Beto</span></button></div>
 <section id="servicios" class="wrap" aria-labelledby="t-serv">
   <p class="kicker">SERVICIOS</p>
   <h2 id="t-serv">Tecnología a la medida de tu negocio</h2>
@@ -516,6 +689,7 @@ html.bloq,html.bloq body{overflow:hidden}
   </div>
 </section>
 
+<div class="picado-sec dm-only"><div class="picado" aria-hidden="true"><div class="tira" data-n="9"></div></div><button class="calaca-colg izq" type="button" data-proy="Tacos Carmelita" data-img="2" aria-label="Regalo de Tacos Carmelita: toca para leer su verso"><span class="hilo"></span><span class="cn-img"></span><span class="cn-et">Regalo de Tacos Carmelita</span></button></div>
 <section id="misiones" class="wrap" aria-labelledby="t-mis">
   <p class="kicker">MISIONES</p>
   <h2 id="t-mis">Proyectos realizados</h2>
@@ -566,39 +740,46 @@ html.bloq,html.bloq body{overflow:hidden}
     <article class="perg" id="mis07">
       <button class="perg-cab" aria-expanded="false" aria-controls="papel07">
         <span class="rod" aria-hidden="true"></span>
-        <span class="cinta"><span class="num">MISIÓN 03</span><img class="logo-neg" src="img/misiones/sd-shop-pos/logo-sdshop.webp?v=1" alt="" aria-hidden="true"><b>SD Shop POS</b><span class="badge b-uso">En uso</span><span class="abre" aria-hidden="true">Abrir</span></span>
+        <span class="cinta"><span class="num">MISIÓN 03</span><img class="logo-neg" src="img/misiones/sd-shop/logo-sdshop.webp?v=1" alt="" aria-hidden="true"><b>SD Shop POS</b><span class="badge b-uso">En uso</span><span class="abre" aria-hidden="true">Abrir</span></span>
         <img class="sello" src="img/decoracion/sello2.webp" alt="" aria-hidden="true">
       </button>
       <div class="rollo"><div class="papel" id="papel07"><div class="papel-in"><div class="contenido ancha">
-      <button class="phone real pantalla" type="button" style="--ar:1.78;--bgshot:#0B0C10" aria-label="Ver capturas de SD Shop POS en grande"><span class="scr shots"><img src="img/misiones/sd-shop-pos/sds-1.webp?v=2" alt="SD Shop POS: Caja con tickets abiertos: el ticket activo con sus prendas, total y botón de cobrar" class="on" loading="lazy"><img src="img/misiones/sd-shop-pos/sds-2.webp?v=2" alt="SD Shop POS: Catálogo por categorías con precio y piezas de cada producto, junto al carrito del ticket" loading="lazy"><img src="img/misiones/sd-shop-pos/sds-3.webp?v=2" alt="SD Shop POS: Ventana de cobro en efectivo, tarjeta o transferencia con cálculo de cambio" loading="lazy"><img src="img/misiones/sd-shop-pos/sds-4.webp?v=2" alt="SD Shop POS: Inventario con existencias por talla y color, alertas de tallas bajas y agotadas, precio y margen" loading="lazy"><img src="img/misiones/sd-shop-pos/sds-5.webp?v=2" alt="SD Shop POS: Impresión de etiquetas con código propio o de fábrica para cada talla" loading="lazy"><img src="img/misiones/sd-shop-pos/sds-6.webp?v=2" alt="SD Shop POS: Corte del día con efectivo esperado, venta neta, ganancia y desglose por forma de pago" loading="lazy"><img src="img/misiones/sd-shop-pos/sds-7.webp?v=2" alt="SD Shop POS: Reportes con venta neta, ganancia, ticket promedio y ventas por día" loading="lazy"><img src="img/misiones/sd-shop-pos/sds-8.webp?v=2" alt="SD Shop POS: Gastos fijos del mes con punto de equilibrio y resultado: superávit o déficit" loading="lazy"></span><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+      <button class="phone real pantalla" type="button" style="--ar:1.78;--bgshot:#0B0C10" aria-label="Ver capturas y fotos de SD Shop POS en grande"><span class="scr shots"><img src="img/misiones/sd-shop/sds-caja.webp?v=1" alt="SD Shop POS, Caja: catálogo por categorías con precio y piezas de cada producto, y el ticket con tres prendas, tallas, subtotal, total y botón de cobrar" class="on" loading="lazy"><img src="img/misiones/sd-shop/sds-inventario.webp?v=1" alt="SD Shop POS, Inventario: productos, piezas en existencia, tallas bajas y agotadas, y cada producto con su resumen de tallas, precio y margen" loading="lazy"><img src="img/misiones/sd-shop/sds-tallas.webp?v=1" alt="SD Shop POS, Ver tallas: matriz de piezas por color y talla de un tenis, con totales por fila y columna" loading="lazy"><img src="img/misiones/sd-shop/sds-corte.webp?v=1" alt="SD Shop POS, Corte del día: efectivo esperado en caja, venta neta, tickets, piezas, ganancia y desglose por efectivo, tarjeta y transferencia" loading="lazy"><img src="img/misiones/sd-shop/sds-reportes.webp?v=1" alt="SD Shop POS, Reportes: venta neta, ganancia, tickets, ticket promedio, piezas y devoluciones, con la gráfica de ventas por día" loading="lazy"><img src="img/misiones/sd-shop/sds-mostrador.webp?v=1" alt="Instalación de SD Shop POS en la tienda: laptop con la caja abierta en el mostrador, lector de código de barras a la izquierda e impresora de tickets a la derecha" loading="lazy"><img src="img/misiones/sd-shop/sds-equipo.webp?v=1" alt="Equipo instalado en el mostrador de la tienda: impresora térmica de tickets, laptop y lector de código de barras conectados" loading="lazy"><img src="img/misiones/sd-shop/sds-ticket.webp?v=1" alt="Ticket impreso por SD Shop POS con el logo de la tienda, sus datos de contacto y la leyenda de cambios dentro de 7 días; los artículos y montos están difuminados" loading="lazy"></span><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
       <div>
         <h3>SD Shop POS</h3>
         <p class="giro">Punto de venta e inventario para boutique de ropa y tenis · Villa Izcalli Caxitlán, Colima</p>
         <p class="reto"><b>El reto:</b> una boutique de streetwear que vende ropa y tenis por talla y color llevaba el inventario y el cobro sin un sistema pensado para ella. La dueña quiere ver sus números con claridad más que atender el mostrador, y los productos llegan con etiqueta de fábrica o sin ninguna.</p>
-        <p class="reto"><b>La solución:</b> un punto de venta que ya opera todos los días en la tienda, con impresora de tickets de 80 mm y lector de código de barras: se escanea la prenda y se cobra sin buscarla, aun sin internet. Cada talla y color tiene su propio código; si la prenda no trae etiqueta, el sistema genera uno e imprime la etiqueta. Cada persona entra con su PIN y solo ve lo que le toca, y la dueña consulta ventas, ganancia y gastos del mes.</p>
+        <p class="reto"><b>La solución:</b> un punto de venta que ya opera todos los días en la tienda, con impresora térmica de tickets y lector de código de barras: se escanea la prenda y se cobra sin buscarla, aun sin internet. Cada talla y color tiene su propio código; si la prenda no trae etiqueta, el sistema genera uno e imprime la etiqueta. Además lleva clientes, apartados con abonos y ventas a crédito que autoriza la dueña. Cada persona entra con su PIN y solo ve lo que le toca, y la dueña consulta ventas, ganancia y gastos del mes.</p>
         <ul class="chips">
-          <li>Cobro con lector de código de barras</li><li>Varios tickets a la vez</li><li>Inventario por talla y color</li><li>Etiquetas y muestrario</li><li>Corte X/Z</li><li>Reportes y gastos fijos</li><li>Usuarios con PIN y permisos</li><li>Funciona sin internet</li>
+          <li>Cobro con lector de código de barras</li><li>Varios tickets a la vez</li><li>Inventario por talla y color</li><li>Clientes y apartados</li><li>Crédito con abonos</li><li>Etiquetas y muestrario</li><li>Corte X/Z</li><li>Reportes y gastos fijos</li><li>Usuarios con PIN y permisos</li><li>Funciona sin internet</li>
+        </ul>
+        <p class="reto"><b>Instalación en el negocio:</b> no solo se entregó el software; el sistema completo quedó instalado y funcionando en el mostrador.</p>
+        <ul class="lista-mf">
+          <li>Laptop configurada con SD Shop POS como app de la tienda.</li>
+          <li>Lector de código de barras conectado: escanea la prenda y la agrega al ticket.</li>
+          <li>Impresora térmica de tickets configurada.</li>
+          <li>Ticket con el logo y los datos del negocio.</li>
         </ul>
         <details class="mas-mf">
           <summary>Ver más detalles</summary>
           <ul class="lista-mf">
             <li>Caja con varios tickets abiertos a la vez (uno por cliente), buscador con sugerencias, catálogo por categorías y atajos de teclado.</li>
-            <li>Cobro en efectivo, tarjeta o transferencia, o combinados, con cálculo de cambio; el ticket de 80 mm se imprime solo.</li>
-            <li>Inventario por talla y color: cada variante con su existencia y código de barras, alertas de tallas bajas y agotadas, productos archivados sin perder su historial y exportación a CSV.</li>
+            <li>Cobro en efectivo, tarjeta o transferencia, o combinados, con cálculo de cambio; tarjeta y transferencia no pueden pasar del total. El ticket se imprime solo en papel de 80 o 58 mm.</li><li>Descuentos por monto o por porcentaje, combos con precio especial (A + B) que la caja avisa al cobrar y prendas de pieza única que se apartan y se archivan al venderse.</li>
+            <li>Inventario por talla y color: cada producto muestra un resumen y el botón “Ver tallas” abre la matriz de piezas por color y talla; tallas en orden natural, alertas de tallas bajas y agotadas, productos archivados sin perder su historial y exportación a CSV.</li>
             <li>Códigos propios generados por el sistema o los de fábrica; etiquetas en impresora térmica y un muestrario con una etiqueta de cada talla para identificar el resurtido.</li>
-            <li>Historial de ventas, reimpresión y devoluciones parciales o totales dentro de 7 días, con regreso al inventario.</li>
+            <li>Historial de ventas, reimpresión y devoluciones parciales o totales dentro de 7 días, con regreso al inventario.</li><li>Clientes con nombre, teléfono, dirección y límite de crédito.</li><li>Apartados con anticipo libre (por monto o porcentaje), abonos con comprobante, liquidación y cambio de prenda; vencen a los días que defina la tienda y la mercancía regresa al inventario.</li><li>Crédito: solicitud impresa en dos copias, autorización de la dueña, anticipo mínimo, abonos, recargo por atraso con prórroga y cuentas por cobrar en CSV.</li>
             <li>Corte del día: apertura con fondo, entradas y salidas de efectivo, corte parcial X y cierre Z con efectivo contado contra esperado.</li>
             <li>Reportes de venta neta, ganancia, ticket promedio, lo más vendido, método de pago, vendedor y categoría.</li>
             <li>Gastos fijos (renta, luz, sueldos…) con punto de equilibrio y resultado del mes: superávit o déficit.</li>
             <li>Ganancia con costo histórico: cada venta conserva el costo con el que se hizo.</li>
-            <li>13 permisos por usuario, PIN propio obligatorio y bloqueo automático por inactividad.</li>
+            <li>19 permisos por usuario, PIN propio obligatorio y bloqueo automático por inactividad.</li>
             <li>Importación del inventario desde Excel, respaldo y restauración de datos, bitácora de movimientos y tema claro u oscuro.</li>
           </ul>
           <p class="reto"><b>Siguiente fase:</b> sincronización en la nube entre dos o más cajas, menú web público, fotos de producto y terminal bancaria integrada.</p>
           <p class="reto"><b>Detalles técnicos:</b></p>
           <ul class="chips"><li>HTML, CSS y JavaScript sin framework</li><li>PWA con service worker</li><li>Datos locales con IndexedDB</li><li>Códigos Code 128 propios</li><li>Impresión térmica desde el navegador</li><li>Pruebas automatizadas con Playwright</li></ul>
           <p class="reto"><b>El negocio:</b> S.D. SHOP · Instagram <a href="https://www.instagram.com/s.dshop.88" target="_blank" rel="noopener">@s.dshop.88</a> · WhatsApp 312 106 8493 · Akautlan #193 A, Villa Izcalli, Caxitlán, Colima.</p>
-          <p class="nota">Las cifras y productos de las imágenes son datos de demostración.</p>
+          <p class="nota">Las cifras y productos de las capturas son datos de demostración; las fotos son de la instalación en la tienda.</p>
         </details>
         <div class="macts"><span class="nota">En uso en la tienda desde diciembre de 2026. Demo a solicitud: pídemela y te la enseño.</span></div>
       </div>
@@ -730,9 +911,22 @@ html.bloq,html.bloq body{overflow:hidden}
     </div></div></div><span class="rod rod-b" aria-hidden="true"></span></div>
     </article>
   </div>
-
+  <div class="calacas-neg dm-only">
+    <p class="cn-tit">🎁 Regalos de los negocios</p>
+    <p class="cn-sub">Toca un regalo para leer su verso navideño.</p>
+    <div class="cn-fila">
+      <button class="cn" type="button" data-proy="Pollos Colorado" data-img="1"><span class="cn-img"></span><span class="cn-n">Pollos Colorado</span></button>
+      <button class="cn" type="button" data-proy="Cremería Don Beto" data-img="2"><span class="cn-img"></span><span class="cn-n">Don Beto</span></button>
+      <button class="cn" type="button" data-proy="SD Shop POS" data-img="3"><span class="cn-img"></span><span class="cn-n">SD Shop</span></button>
+      <button class="cn" type="button" data-proy="Conceptos Gráficos" data-img="4"><span class="cn-img"></span><span class="cn-n">Conceptos Gráficos</span></button>
+      <button class="cn" type="button" data-proy="MarkaForense" data-img="5"><span class="cn-img"></span><span class="cn-n">MarkaForense</span></button>
+      <button class="cn" type="button" data-proy="Arreola 1" data-img="6"><span class="cn-img"></span><span class="cn-n">Arreola 1</span></button>
+      <button class="cn" type="button" data-proy="Tacos Carmelita" data-img="7"><span class="cn-img"></span><span class="cn-n">Carmelita</span></button>
+    </div>
+  </div>
 </section>
 
+<div class="picado-sec dm-only"><div class="picado" aria-hidden="true"><div class="tira" data-n="9"></div></div><button class="calaca-colg der" type="button" data-proy="SD Shop POS" data-img="3" aria-label="Regalo de SD Shop POS: toca para leer su verso"><span class="hilo"></span><span class="cn-img"></span><span class="cn-et">Regalo de SD Shop POS</span></button></div>
 <section id="como" class="wrap" aria-labelledby="t-como">
   <p class="kicker">CÓMO TRABAJO</p>
   <h2 id="t-como">Simple, de principio a fin</h2>
@@ -745,12 +939,13 @@ html.bloq,html.bloq body{overflow:hidden}
   </div>
 </section>
 
+<div class="picado-sec dm-only"><div class="picado" aria-hidden="true"><div class="tira" data-n="9"></div></div><button class="calaca-colg izq" type="button" data-proy="Pollos Colorado" data-img="1" aria-label="Regalo de Pollos Colorado: toca para leer su verso"><span class="hilo"></span><span class="cn-img"></span><span class="cn-et">Regalo de Pollos Colorado</span></button></div>
 <section id="quien" class="wrap" aria-labelledby="t-quien">
   <p class="kicker">QUIÉN SOY</p>
   <h2 id="t-quien">El ninja detrás del código</h2>
   <span class="kunai-lineas"><img class="divk" src="img/ninja/kunai.webp" alt="" aria-hidden="true"></span>
   <div class="quien">
-    <div class="fuego chico"><span class="fl f1"></span><span class="fl f2"></span><span class="fl f3"></span><span class="fl f4"></span><span class="fl f5"></span><img class="av-q" src="img/marca/avatar.webp" width="200" height="200" alt="Avatar de Shinobi Dev"></div>
+    <div class="fuego chico"><span class="fl f1"></span><span class="fl f2"></span><span class="fl f3"></span><span class="fl f4"></span><span class="fl f5"></span><img class="av-q" src="img/marca/avatar.webp" width="200" height="200" alt="Avatar de Shinobi Dev" data-dm-swap></div>
     <div>
       <p class="cred">Ingeniero en Informática · Cédula profesional</p>
       <p>Soy <b>Max Vargas</b>, <b>Ingeniero en Informática</b> con cédula profesional y desarrollador web.</p>
@@ -899,12 +1094,12 @@ const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){q.classList.add('v
 // ===== Easter egg: los stickers se asoman de vez en cuando =====
 (function(){
   if(reducido)return;
-  const capa=document.getElementById('asomos');const fotos=['img/stickers/stk1.webp?v=3','img/stickers/stk2.webp?v=3','img/stickers/stk3.webp?v=3','img/stickers/stk4.webp?v=3','img/stickers/stk5.webp?v=3','img/stickers/stk6.webp?v=3','img/stickers/stk7.webp?v=3'];
+  const capa=document.getElementById('asomos');const fotosN=['img/stickers/stk1.webp?v=3','img/stickers/stk2.webp?v=3','img/stickers/stk3.webp?v=3','img/stickers/stk4.webp?v=3','img/stickers/stk5.webp?v=3','img/stickers/stk6.webp?v=3','img/stickers/stk7.webp?v=3'],fotosNv=['img/temporadas/navidad/nav-stk1.webp','img/temporadas/navidad/nav-stk2.webp','img/temporadas/navidad/nav-stk3.webp','img/temporadas/navidad/nav-stk4.webp','img/temporadas/navidad/nav-stk5.webp','img/temporadas/navidad/nav-stk6.webp'];let fotos=fotosN;
   let vistos=0,ocupado=false,ultimo=-1;
   function asomar(){
     const sy=window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0;
     if(ocupado||document.hidden||!term.hidden||sy<120||vistos>=10)return programar();
-    ocupado=true;vistos++;
+    ocupado=true;vistos++;fotos=document.body.classList.contains('dm')?fotosNv:fotosN;
     let i;do{i=Math.floor(Math.random()*fotos.length)}while(i===ultimo&&fotos.length>1);ultimo=i;
     const im=new Image();im.className='asoma';im.alt='';im.src=fotos[i];
     const lado=['izq','der','abajo'][Math.floor(Math.random()*3)],w=Math.min(130,window.innerWidth*.3);
@@ -981,5 +1176,81 @@ document.querySelectorAll('.js-mail').forEach(a=>a.addEventListener('click',e=>{
 document.querySelectorAll('.js-wa2').forEach(a=>a.addEventListener('click',e=>{if(reducido)return;e.preventDefault();bombaHumo(a.href)}));
 </script>
 
+<div id="petalos" class="dm-only" aria-hidden="true"></div>
+<div class="verso" hidden role="dialog" aria-modal="true" aria-labelledby="verso-t"><div class="hoja"><button class="x" type="button" aria-label="Cerrar">×</button><h3 id="verso-t">Verso navideño</h3><p class="sub">Shinobi Dev · Navidad</p><div class="cuerpo"></div><button class="otra" type="button">Otro verso</button></div></div>
+<script>
+/* ===== Edición Navidad: se activa con la clase dm en <body> ===== */
+(function(){
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const A=n=>'img/temporadas/navidad/'+n;
+// ---- guirnaldas: base apagada + foquitos encima que se encienden en serie
+const GAR=[1,4,2,5,3,4,1,5,2];
+function guirnalda(i){const g=GAR[i%GAR.length];return `<span class="gar" style="--d:${(i*.35).toFixed(2)}s"><img src="${A('nav-gar'+g+'-off.webp')}" alt=""><img class="on" src="${A('nav-gar'+g+'-luz.webp')}" alt=""></span>`}
+document.querySelectorAll('.picado .tira').forEach(t=>{const n=+t.dataset.n||9;let h='';for(let i=0;i<n;i++)h+=guirnalda(i+(n===9?3:0));t.innerHTML=h;
+  t.querySelectorAll('.gar').forEach(s=>s.addEventListener('click',()=>lluvia(10,s.getBoundingClientRect())));});
+// ---- renos a los lados de la portada
+let ir=0;const renoImg=()=>`<img src="${A('nav-reno'+((ir++%3)+1)+'.webp')}" alt="">`;
+document.querySelectorAll('[data-calaca]').forEach((b,k)=>{ir=k?2:0;b.innerHTML=renoImg()});ir=1;
+// ---- escena de abajo: pinos, regalos, nochebuena, galleta, chocolate y 5 velas
+const of=document.querySelector('.ofrenda');
+if(of){const seq=['nieve','pino3','v1','regalo1','pino2','v2','nochebuena','v3','galleta','regalo3','v1','chocolate','pino1','v2','regalo5'];let h='';
+  seq.forEach(x=>{if(x[0]==='v'){const n=x[1];h+=`<button class="vela" type="button" aria-pressed="false" aria-label="Encender vela"><img src="${A('nav-vela'+n+'.webp')}" alt=""><img class="fuego-v" src="${A('nav-llama'+n+'.webp')}" alt=""></button>`}
+    else if(x.startsWith('pino'))h+=`<img class="pino ${x}" src="${A('nav-'+x+'.webp')}" alt="">`;else h+=`<img class="obj ${x}" src="${A('nav-'+x+'.webp')}" alt="">`});
+  of.innerHTML=h;
+  of.querySelectorAll('.vela').forEach((v,i)=>{if(i%2===0)v.classList.add('on');
+    const marca=()=>{const on=v.classList.contains('on');v.setAttribute('aria-pressed',on);v.setAttribute('aria-label',on?'Apagar vela':'Encender vela')};marca();
+    v.addEventListener('click',e=>{e.stopPropagation();v.classList.toggle('on');marca()})});}
+// ---- nieve mezclada con copos ninja
+const caja=document.getElementById('petalos');let activos=[];
+function copo(x,y,burst){const d=document.createElement('i');d.className='petalo';if(Math.random()<.65){d.classList.add('copo');d.style.backgroundImage=`url(${A('nav-copo'+(1+Math.floor(Math.random()*10))+'.webp')})`;const z=12+Math.random()*16;d.style.width=d.style.height=z+'px'}caja.appendChild(d);
+  activos.push({el:d,x:x??Math.random()*innerWidth,y:y??-20,vx:burst?(Math.random()-.5)*5:(Math.random()-.5)*.6,vy:burst?-Math.random()*4-1:Math.random()*.8+.6,r:Math.random()*360,vr:(Math.random()-.5)*6,s:.7+Math.random()*.7,t:0});}
+function lluvia(n,rect){if(!document.body.classList.contains('dm'))return;for(let i=0;i<n;i++){rect?copo(rect.left+rect.width/2,rect.top+rect.height/2,true):copo()}}
+function paso(){if(!document.body.classList.contains('dm')){activos.forEach(p=>p.el.remove());activos=[];requestAnimationFrame(paso);return}
+  if(!red&&activos.length<22&&Math.random()<.06)copo();
+  activos=activos.filter(p=>{p.t++;p.vy+=.03;p.vy=Math.min(p.vy,1.8);p.vx+=Math.sin(p.t/30)*.03;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+    p.el.style.transform=`translate(${p.x}px,${p.y}px) rotate(${p.r}deg) scale(${p.s})`;if(p.y>innerHeight+30){p.el.remove();return false}return true});
+  requestAnimationFrame(paso);}
+requestAnimationFrame(paso);
+const hero=document.querySelector('.hero');
+hero&&hero.addEventListener('click',e=>{if(!document.body.classList.contains('dm')||e.target.closest('a,button'))return;lluvia(14,{left:e.clientX,top:e.clientY,width:0,height:0})});
+// ---- versos navideños (16)
+const VERSOS=[
+ ['General','Santa revisó su lista<br>y el papel ya no alcanzó,','el ninja le hizo una app<br>¡y hasta el trineo ordenó!'],
+ ['Pollos Colorado','Santa pidió un pollo al carbón<br>para la cena de Nochebuena;','lo mandó por WhatsApp<br>¡y llegó antes de la cena!'],
+ ['Pollos Colorado','Rodolfo quiso un paquete<br>con arroz y su chipotle;','el menú le armó el pedido<br>y ni tuvo que ir al bote.'],
+ ['Cremería Don Beto','Los duendes van en la ruta<br>repartiendo crema y jamón;','con la app de Don Beto<br>no se pierde ni un renglón.'],
+ ['Cremería Don Beto','Un tendero pidió fiado<br>el queso de la posada;','en la app quedó su saldo<br>¡y la cuenta bien cuadrada!'],
+ ['SD Shop POS','Santa estrenó unos tenis<br>de la boutique SD Shop;','le escanearon la etiqueta<br>¡y repartió regalos sin stop!'],
+ ['SD Shop POS','Un duende pidió su talla<br>de ropa extra pequeña;','el inventario por talla<br>se la encontró sin pena.'],
+ ['Conceptos Gráficos','Santa quería una taza<br>con su nombre bien grabado;','la giró en el simulador<br>¡y le quedó de lujo el acabado!'],
+ ['Conceptos Gráficos','La Señora Claus pidió un termo<br>grabado en láser plateado;','cotizó por WhatsApp<br>y lo puso bajo el árbol adornado.'],
+ ['MarkaForense','Santa firmó su lista<br>con pluma de oro y plata;','el perito la cotejó<br>y confirmó que no era piñata.'],
+ ['MarkaForense','Un duende copió la firma<br>de Santa en una carta;','la compararon lado a lado<br>¡y lo mandaron a la banca!'],
+ ['Arreola 1','Llegó la familia entera<br>a cenar en Navidad;','la página les dijo qué pedir<br>¡y alcanzó para toda la ciudad!'],
+ ['Tacos Carmelita','Los renos fueron a Carmelita<br>por tacos de pastor;','la cuenta salió dividida<br>¡y dejaron propina, señor!'],
+ ['Tacos Carmelita','"Mesa dos, sin cebolla",<br>gritó Santa al llegar;','la comanda voló a cocina<br>y ni tuvo que esperar.'],
+ ['General','El ninja no se fue de vacaciones,<br>se quedó entre el código fuente;','Santa le dejó un regalo:<br>¡más negocios contentos y su gente!'],
+ ['General','Los duendes llevaban en libreta<br>los regalos por entregar;','ahora con su punto de venta<br>saben cuántos van a sobrar.']];
+const orden=VERSOS.map((_,i)=>i).sort(()=>Math.random()-.5);
+let iv=0,filtro=null,origen=null;const md=document.querySelector('.verso'),cu=md.querySelector('.cuerpo');
+function verso(){let v;if(filtro){const l=VERSOS.filter(x=>x[0]===filtro);v=l[iv%l.length]}else v=VERSOS[orden[iv%orden.length]];iv++;cu.innerHTML=`<p class="tema">${v[0]}</p><p class="v">${v[1]}</p><p class="v">${v[2]}</p>`}
+function abre(b,proy){origen=b;filtro=proy||null;verso();md.hidden=false;md.querySelector('.otra').focus()}
+function cierra(){md.hidden=true;origen&&origen.focus()}
+document.querySelectorAll('[data-calaca]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();b.classList.remove('tiembla');void b.offsetWidth;b.classList.add('tiembla');setTimeout(()=>{b.innerHTML=renoImg()},250);lluvia(12,b.getBoundingClientRect());setTimeout(()=>abre(b),350)}));
+md.querySelector('.otra').onclick=verso;md.querySelector('.x').onclick=cierra;md.addEventListener('click',e=>{if(e.target===md)cierra()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!md.hidden)cierra()});
+// ---- regalos de los negocios (sección y colgando de las guirnaldas)
+document.querySelectorAll('[data-proy] .cn-img').forEach(s=>{const b=s.closest('[data-proy]');s.innerHTML=`<img src="${A('nav-regalo'+(((+b.dataset.img-1)%5)+1)+'.webp')}" alt="">`});
+document.querySelectorAll('.cn,.calaca-colg').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();lluvia(10,b.getBoundingClientRect());abre(b,b.dataset.proy)}));
+// ---- aviso, avatares e interruptor
+const av=document.querySelector('.aviso-dm');if(av)av.textContent='🎄 Edición Navidad';
+const swaps=[...document.querySelectorAll('[data-dm-swap]')];swaps.forEach(im=>im.dataset.orig=im.getAttribute('src'));
+function avatares(){const on=document.body.classList.contains('dm');swaps.forEach(im=>{im.src=on?A('nav-ninja.webp'):im.dataset.orig;im.classList.toggle('dm-av',on)})}
+avatares();
+const sw=document.querySelector('.dm-switch');sw.setAttribute('aria-pressed',document.body.classList.contains('dm'));
+sw.addEventListener('click',()=>{const on=document.body.classList.toggle('dm');sw.setAttribute('aria-pressed',on);avatares();if(on)lluvia(30)});
+setTimeout(()=>lluvia(26),600);
+})();
+</script>
 </body>
 </html>
