@@ -6,18 +6,23 @@ Se publica con Cloudflare Pages desde la rama `main` (cada push a `main` publica
 
 ## Reglas
 - No hay build: Cloudflare sirve los archivos tal cual. Las rutas de imágenes son relativas a la raíz.
-- Imágenes en `img/`: `marca/`, `ninja/`, `misiones/<proyecto>/`, `stickers/`, `iconos/`, `decoracion/` y `temporadas/dia-de-muertos/`. Lo que no se usa está en `_sin-uso/`.
-- Si mueves archivos a carpetas, actualiza TODAS sus rutas en `index.html` (incluidas las que arma el JavaScript, p. ej. `'dm-calaca'+n+'.webp'`, `'dm-picado'+n+'.webp'`, `dm-vela`/`dm-llama`, y la lista de stickers `stk1..7`).
+- Imágenes en `img/`: `marca/`, `ninja/`, `misiones/<proyecto>/`, `stickers/`, `iconos/`, `decoracion/`, `temporadas/dia-de-muertos/` y `temporadas/navidad/`. Lo que no se usa está en `_sin-uso/`.
+- Si mueves archivos a carpetas, actualiza TODAS sus rutas en `index.html` (incluidas las que arma el JavaScript, p. ej. `'dm-calaca'+n+'.webp'`, `'dm-picado'+n+'.webp'`, `dm-vela`/`dm-llama`, y la lista de stickers `stk1..7`; en Navidad el helper `A('nav-...')` arma `nav-gar'+g+'-off/-luz`, `nav-copo'+n`, `nav-reno`, `nav-regalo`, `nav-vela`/`nav-llama` y la lista `fotosNv` con `nav-stk1..6`).
 - No borres un archivo sin confirmar con búsqueda que `index.html`, `_headers` y `sw.js` no lo usan.
 - Conserva `_headers`, `sw.js` (service worker de limpieza), `firma-shinobi.js` (copia canónica de la firma) y `qr.webp`.
 - Trabaja en una rama nueva y abre un pull request; no hagas push directo a `main` sin que Max lo revise.
 - Textos en español de México. Colores: negro #07080B, azul #2F8CFF, azul oscuro #1858BE, plata #C3CAD0. Tipografías: Chakra Petch (títulos) y Manrope (textos).
 
 ## Temporadas
-- No hay edición de temporada activa. La de Día de Muertos (2026) se retiró; sus imágenes siguen en `img/temporadas/dia-de-muertos/` y el código está en el historial de git (commit 85c15fd).
+- **Edición Navidad (activa):** la clase `dm` en `<body>` la enciende; sin la clase el sitio se ve normal. Un script justo después de `<body class="dm">` la quita fuera del 1 de diciembre al 6 de enero, así que se activa sola cada temporada. El switch "Navidad" (junto a Cotiza) la prende y apaga.
+  - Elementos con `.dm-only` (luna, trineo, copos, renos, escena con velas, guirnaldas `.picado`/`.picado-sec`, regalos colgados, bloque "Regalos de los negocios", nieve `#petalos`, verso `.verso`). Avatares con `data-dm-swap` cambian a `nav-ninja.webp`; los stickers usan `nav-stk1..6`.
+  - CSS en el bloque de estilos "Navidad" y JS al final de `index.html` (16 versos en `VERSOS`). Imágenes en `img/temporadas/navidad/`; las que no se usan, en `_sin-uso/navidad/`.
+  - Para retirarla: quitar la clase `dm`, el script de fechas, el switch, los `.dm-only` y sus bloques de CSS/JS.
+- Día de Muertos (2026) se retiró; sus imágenes siguen en `img/temporadas/dia-de-muertos/` y el código está en el historial de git (commit 85c15fd).
 
 ## Misiones (orden y estado)
 1 Pollos Colorado (En uso) · 2 Cremería Don Beto (En uso) · 3 SD Shop POS (En uso) ·
 4 Conceptos Gráficos (En desarrollo) · 5 MarkaForense (En desarrollo) · 6 Arreola 1 (En desarrollo) · 7 Tacos Carmelita (Demo).
 El orden y estado también aparecen en la terminal oculta (`MIS` y `ls misiones` en el JS de index.html).
+SD Shop POS: en uso e instalado en la tienda (laptop, lector de código de barras, impresora térmica). Capturas con datos de demostración y fotos de la instalación en `img/misiones/sd-shop/`.
 No publicar enlaces en vivo de apps privadas, precios, métricas ni datos reales de clientes.
