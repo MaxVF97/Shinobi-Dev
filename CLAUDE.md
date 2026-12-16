@@ -21,8 +21,10 @@ Se publica con Cloudflare Pages desde la rama `main` (cada push a `main` publica
 - Día de Muertos (2026) se retiró; sus imágenes siguen en `img/temporadas/dia-de-muertos/` y el código está en el historial de git (commit 85c15fd).
 
 ## Misiones (orden y estado)
-1 Pollos Colorado (En uso) · 2 Cremería Don Beto (En uso) · 3 SD Shop POS (En uso) ·
-4 Conceptos Gráficos (En desarrollo) · 5 MarkaForense (En desarrollo) · 6 Arreola 1 (En desarrollo) · 7 Tacos Carmelita (Demo).
+1 Pollos Colorado (En uso) · 2 Cremería Don Beto (En uso) · 3 SD Shop POS (En uso) · 4 Arreola 1 (En uso) ·
+5 Conceptos Gráficos (En desarrollo) · 6 MarkaForense (En desarrollo) · 7 Tacos Carmelita (Demo).
+Los ids de los `<article>` (mis01, mis02…) no siguen el número de misión. Las etiquetas de estado laten todas al mismo tiempo (sin retrasos por misión).
 El orden y estado también aparecen en la terminal oculta (`MIS` y `ls misiones` en el JS de index.html).
 SD Shop POS: en uso e instalado en la tienda (laptop, lector de código de barras, impresora térmica). Capturas con datos de demostración y fotos de la instalación en `img/misiones/sd-shop/`.
+Arreola 1: en uso en pollosycarnesarreola1.com (botón «Ver en vivo»): menú web, panel de agotados, impresión automática de tickets y publicidad impresa. Capturas reales del sitio y del panel, y piezas impresas, en `img/misiones/arreola-1/`.
 No publicar enlaces en vivo de apps privadas, precios, métricas ni datos reales de clientes.
