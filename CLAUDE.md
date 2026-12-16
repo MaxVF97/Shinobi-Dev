@@ -28,5 +28,5 @@ El orden y estado también aparecen en la terminal oculta (`MIS` y `ls misiones`
 SD Shop POS: en uso e instalado en la tienda (laptop, lector de código de barras, impresora térmica). Capturas con datos de demostración y fotos de la instalación en `img/misiones/sd-shop/`.
 Arreola 1: en uso en pollosycarnesarreola1.com (botón «Ver en vivo»): menú web, panel de agotados, impresión automática de tickets y publicidad impresa. Capturas reales del sitio y del panel, y piezas impresas, en `img/misiones/arreola-1/`.
 Christoff TV Laundry (id `mis08`): lavandería en Colima; punto de venta local-first en desarrollo. Capturas del prototipo (datos ficticios) en `img/misiones/christoff-tv/`.
-"Quién soy" tiene pestañas Software / Hardware / Giros atendidos; la lista de giros enlaza a cada misión (actualízala al agregar una). Servicios incluye "Computadoras y equipo" (ícono `img/iconos/ic-hardware.webp`).
+"Quién soy" tiene pestañas Software / Hardware / Giros atendidos; los giros se agrupan en Restaurantes y comida, Negocios y comercios y Servicios profesionales, y cada uno enlaza a su misión (actualízalos al agregar una). Servicios incluye "Computadoras y equipo" (ícono `img/iconos/ic-hardware.webp`).
 No publicar enlaces en vivo de apps privadas, precios, métricas ni datos reales de clientes.
