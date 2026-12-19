@@ -56,7 +56,6 @@ section{padding:80px 0 0;position:relative}
 .nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
 .nav ul a{color:#C3CAD0;text-decoration:none;font-weight:600;font-size:15px}
 .nav ul a:hover{color:#fff}
-.nav .cta{padding:9px 14px;font-size:14px;box-shadow:0 3px 0 var(--azul-o)}
 @media (max-width:760px){.nav ul{display:none}}
 
 /* hero */
@@ -553,6 +552,12 @@ body:not(.dm) .dm-only{display:none!important}
 
 /* ---- Interruptor de temporada en el menú (visible en ambos modos) ---- */
 .nav-der{display:flex;align-items:center;gap:10px}
+/* barra y botón de WhatsApp al desplazar: se esconden mientras bajas y vuelven al detenerte */
+.nav{transition:transform .35s ease}
+body.nav-oculta .nav{transform:translateY(-100%)}
+body.desplazando .flota.ver{opacity:0;transform:translateY(24px) scale(.92);pointer-events:none}
+.nav .mini{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.nav{transition:none}}
 /* botón de idioma (shuriken) */
 .lang-sw{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 13px 0 5px;border-radius:999px;background:#111722;border:1.5px solid rgba(195,202,208,.35);color:#fff;font:700 13px/1 'Chakra Petch',sans-serif;letter-spacing:.04em;transition:border-color .3s,background .3s}
 .lang-sw:hover{border-color:var(--azul)}
@@ -568,7 +573,7 @@ body.dm .lang-sw .disco{background:linear-gradient(135deg,#DC2626,#991B1B);box-s
 body.dm .lang-sw svg{fill:#F6DF9B;--hole:#991B1B}
 body.dm .lang-sw .tx small{color:#C9B57A}
 @media (max-width:900px){.lang-sw .tx small{display:none}.lang-sw{padding:0 11px 0 5px}}
-@media (max-width:420px){.nav .mini{font-size:0;gap:0}}
+@media (max-width:359px){.nav .mini{font-size:0;gap:0}}
 @media (prefers-reduced-motion:reduce){.lang-sw .sk-giro{animation:none}}
 /* animaciones fuera de pantalla en pausa (luces, velas, renos, guirnaldas…) */
 .fuera,.fuera *,.fuera *::before,.fuera *::after{animation-play-state:paused!important}
@@ -794,7 +799,6 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .cta,
     <div class="nav-der">
       <button class="lang-sw" type="button" id="langSw" aria-label="Switch to English"><span class="disco"><span class="sk-giro"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#shuriken"/></svg></span></span><span class="tx"><b>ES</b><small>/ EN</small></span></button>
       <button class="dm-switch" type="button" aria-pressed="true" aria-label="Edición Navidad: activar o desactivar" title="Edición Navidad"><img class="sw-ic" src="img/temporadas/navidad/nav-reno2.webp" alt=""><span class="sw-tx">Navidad</span><span class="pista"></span></button>
-      <a class="btn pri cta" href="#contacto">Cotiza</a>
     </div>
   </div>
 </nav>
@@ -1433,6 +1437,16 @@ const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){q.classList.add('v
 // ===== Botón flotante (aparece al pasar la portada) =====
 (function(){const f=document.getElementById('waFlota'),hero=document.getElementById('inicio'),con=document.getElementById('contacto');if(!f||f.hidden||!('IntersectionObserver' in window))return;let enHero=true,enCon=false;const upd=()=>f.classList.toggle('ver',!enHero&&!enCon);
 new IntersectionObserver(e=>{enHero=e[0].isIntersecting;upd()}).observe(hero);new IntersectionObserver(e=>{enCon=e[0].isIntersecting;upd()}).observe(con);})();
+
+// ===== Al desplazar: la barra se esconde mientras bajas y el botón de WhatsApp mientras te mueves; ambos vuelven al detenerte =====
+(function(){let y0=scrollY,tm=0;const b=document.body;
+addEventListener('scroll',()=>{const y=scrollY,dy=y-y0;y0=y;
+  if(document.documentElement.classList.contains('bloq'))return;
+  b.classList.add('desplazando');
+  if(dy>2&&y>90)b.classList.add('nav-oculta');else if(dy<-2)b.classList.remove('nav-oculta');
+  clearTimeout(tm);tm=setTimeout(()=>{b.classList.remove('desplazando','nav-oculta')},420);
+},{passive:true});
+document.querySelector('.nav').addEventListener('focusin',()=>b.classList.remove('nav-oculta'));})();
 
 // ===== Animaciones de contacto =====
 const fx=document.getElementById('fx');
