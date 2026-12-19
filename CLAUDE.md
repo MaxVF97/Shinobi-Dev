@@ -13,6 +13,13 @@ Se publica con Cloudflare Pages desde la rama `main` (cada push a `main` publica
 - Trabaja en una rama nueva y abre un pull request; no hagas push directo a `main` sin que Max lo revise.
 - Textos en español de México. Colores: negro #07080B, azul #2F8CFF, azul oscuro #1858BE, plata #C3CAD0. Tipografías: Chakra Petch (títulos) y Manrope (textos).
 
+## Idiomas (ES / EN)
+- El botón shuriken de la barra (`#langSw`) cambia entre español e inglés; la elección se guarda en `localStorage` (`lang`). Si el navegador del visitante está en inglés, el sitio abre en inglés.
+- La traducción vive en `i18n-en.js` (`window.EN`, texto en español → inglés) y solo se descarga al elegir English. Conserva ese archivo.
+- La clave es el texto en español tal como aparece (para bloques con <b>, <a> o <span>, su HTML con espacios colapsados). **Si cambias o agregas un texto en español en `index.html`, agrega o actualiza su clave en `i18n-en.js`**; si no, ese texto se queda en español al cambiar a inglés.
+- Los textos que arma el JavaScript (portada que se escribe sola, terminal, versos, mensajes de WhatsApp, velas) pasan por `t('…')`; sus claves también van en `i18n-en.js`.
+- Rendimiento: las capturas de cada misión usan `data-src` y se cargan al abrir su pergamino; las imágenes debajo de la portada llevan `loading="lazy"`; las animaciones (luces, velas, renos, guirnaldas) se pausan fuera de pantalla con la clase `.fuera`.
+
 ## Temporadas
 - **Edición Navidad (activa):** la clase `dm` en `<body>` la enciende; sin la clase el sitio se ve normal. Un script justo después de `<body class="dm">` la quita fuera del 1 de diciembre al 6 de enero, así que se activa sola cada temporada. El switch "Navidad" (junto a Cotiza) la prende y apaga.
   - Elementos con `.dm-only` (luna, trineo, copos, renos, escena con velas, guirnaldas `.picado`/`.picado-sec`, regalos colgados, bloque "Regalos de los negocios", nieve `#petalos`, verso `.verso`). Avatares con `data-dm-swap` cambian a `nav-ninja.webp`; los stickers usan `nav-stk1..6`.

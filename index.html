@@ -553,6 +553,25 @@ body:not(.dm) .dm-only{display:none!important}
 
 /* ---- Interruptor de temporada en el menú (visible en ambos modos) ---- */
 .nav-der{display:flex;align-items:center;gap:10px}
+/* botón de idioma (shuriken) */
+.lang-sw{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 13px 0 5px;border-radius:999px;background:#111722;border:1.5px solid rgba(195,202,208,.35);color:#fff;font:700 13px/1 'Chakra Petch',sans-serif;letter-spacing:.04em;transition:border-color .3s,background .3s}
+.lang-sw:hover{border-color:var(--azul)}
+.lang-sw:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.lang-sw .disco{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#2F8CFF,#1858BE);box-shadow:0 0 10px rgba(47,140,255,.5)}
+.lang-sw .sk-giro{display:grid;place-items:center;animation:giroLeve 9s linear infinite;animation-play-state:paused}
+.lang-sw.vivo .sk-giro{animation-play-state:running}
+.lang-sw svg{width:20px;height:20px;fill:#fff;--hole:#1858BE}
+.lang-sw .tx small{color:#8A94A0;font-weight:600;margin-left:3px}
+@keyframes giroLeve{to{transform:rotate(360deg)}}
+body.dm .lang-sw{background:linear-gradient(135deg,#123B2A,#0B1A33);border-color:var(--nv-oro);color:#FFE7A8}
+body.dm .lang-sw .disco{background:linear-gradient(135deg,#DC2626,#991B1B);box-shadow:0 0 10px rgba(220,38,38,.55)}
+body.dm .lang-sw svg{fill:#F6DF9B;--hole:#991B1B}
+body.dm .lang-sw .tx small{color:#C9B57A}
+@media (max-width:900px){.lang-sw .tx small{display:none}.lang-sw{padding:0 11px 0 5px}}
+@media (max-width:420px){.nav .mini{font-size:0;gap:0}}
+@media (prefers-reduced-motion:reduce){.lang-sw .sk-giro{animation:none}}
+/* animaciones fuera de pantalla en pausa (luces, velas, renos, guirnaldas…) */
+.fuera,.fuera *,.fuera *::before,.fuera *::after{animation-play-state:paused!important}
 .dm-switch{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 10px 0 4px;border-radius:999px;cursor:pointer;background:#111722;border:1.5px solid rgba(195,202,208,.35);color:#C3CAD0;font:800 12.5px/1 var(--tx,system-ui),sans-serif;transition:background .3s,border-color .3s}
 .dm-switch .sw-ic{width:30px;height:30px;object-fit:contain;filter:grayscale(1) opacity(.7);transition:filter .3s,transform .3s}
 .dm-switch .pista{width:30px;height:18px;border-radius:999px;background:#26354A;position:relative;flex:none;transition:background .3s}
@@ -673,7 +692,7 @@ body.dm .ofrenda{display:flex}
 body.dm img.dm-av{object-fit:contain;background:radial-gradient(circle,#0E2340,#0A1428);box-shadow:0 0 0 2px var(--nv-oro),0 0 22px rgba(244,197,66,.45)}
 /* ---- Quién soy en Navidad: guirnalda arriba y moño de regalo ---- */
 /* Quién soy en Navidad: tarjeta de regalo con marco dorado, guirnalda, listón y moño */
-body.dm .quien{margin-top:72px;padding:62px 104px 40px 42px;overflow:visible;border:1.5px solid transparent;border-radius:22px;background:radial-gradient(circle at 16% 32%,rgba(212,175,55,.13),transparent 36%) padding-box,radial-gradient(circle at 14% 78%,rgba(15,56,40,.55),transparent 52%) padding-box,radial-gradient(circle at 86% 24%,rgba(145,20,28,.34),transparent 54%) padding-box,linear-gradient(145deg,#0D1017,#07080B 60%,#0A0C12) padding-box,linear-gradient(135deg,rgba(246,223,155,.8),rgba(212,175,55,.32) 35%,rgba(47,140,255,.22) 65%,rgba(246,223,155,.75)) border-box;box-shadow:0 28px 65px rgba(0,0,0,.85),0 0 36px rgba(212,175,55,.12);align-items:center}
+body.dm .quien{margin-top:72px;padding:104px 104px 40px 42px;overflow:visible;border:1.5px solid transparent;border-radius:22px;background:radial-gradient(circle at 16% 32%,rgba(212,175,55,.13),transparent 36%) padding-box,radial-gradient(circle at 14% 78%,rgba(15,56,40,.55),transparent 52%) padding-box,radial-gradient(circle at 86% 24%,rgba(145,20,28,.34),transparent 54%) padding-box,linear-gradient(145deg,#0D1017,#07080B 60%,#0A0C12) padding-box,linear-gradient(135deg,rgba(246,223,155,.8),rgba(212,175,55,.32) 35%,rgba(47,140,255,.22) 65%,rgba(246,223,155,.75)) border-box;box-shadow:0 28px 65px rgba(0,0,0,.85),0 0 36px rgba(212,175,55,.12);align-items:center}
 body.dm .quien::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;border-radius:22px 22px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(195,202,208,.06) 55%,transparent);pointer-events:none}
 body.dm .quien .q-gar{display:block;position:absolute;top:-34px;left:6%;right:12%;height:0;z-index:4;filter:drop-shadow(0 12px 14px rgba(0,0,0,.7))}
 body.dm .quien .q-gar .tira .gar{margin:0 -2.5%}
@@ -719,8 +738,8 @@ body.dm .quien .chips li{background:rgba(255,255,255,.045);border-color:rgba(212
 body.dm .quien .chips li::before{background:#F6DF9B}
 body.dm .quien .chips li:hover{border-color:rgba(47,140,255,.6);background:rgba(255,255,255,.07)}
 body.dm .q-nota a{color:#F6DF9B}
-@media (max-width:860px){body.dm .quien{padding:58px 74px 34px 28px}body.dm .quien .q-mono{right:30px;width:16px;opacity:.6}body.dm .quien .q-mono-mo{width:84px;right:-4px;top:-30px}}
-@media (max-width:760px){body.dm .quien{padding:52px 44px 28px 20px}body.dm .quien .q-gar{top:-24px;left:2%;right:16%}body.dm .quien .q-luces{display:none}}
+@media (max-width:860px){body.dm .quien{padding:98px 74px 34px 28px}body.dm .quien .q-mono{right:30px;width:16px;opacity:.6}body.dm .quien .q-mono-mo{width:84px;right:-4px;top:-30px}}
+@media (max-width:760px){body.dm .quien{padding:90px 44px 28px 20px}body.dm .quien .q-gar{top:-24px;left:2%;right:16%}body.dm .quien .q-luces{display:none}}
 @media (max-width:520px){body.dm .quien{padding:50px 18px 26px}body.dm .quien .q-mono{display:none}body.dm .quien .q-mono-mo{width:72px;top:-26px;right:-8px}}
 body.dm .g-it:hover,body.dm .g-it:focus-visible{border-color:#F4C542}
 body.dm .g-cat-t{color:var(--nv-oro,#F6DF9B)}body.dm .g-cat-n{color:#F6DF9B;border-color:rgba(212,175,55,.55)}body.dm .g-cat-t::after{background:linear-gradient(90deg,rgba(212,175,55,.45),transparent)}
@@ -757,6 +776,7 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .cta,
 </head>
 <body class="dm">
 <script>/* Edición Navidad: activa del 1 de diciembre al 6 de enero */(function(){var d=new Date(),m=d.getMonth(),n=d.getDate();if(!((m===11&&n>=1)||(m===0&&n<=6)))document.body.classList.remove("dm")})();</script>
+<script>/* Idioma: español por defecto; inglés si el visitante lo eligió o si su navegador está en inglés */var LANG=(function(){try{var g=localStorage.getItem('lang');if(g==="es"||g==="en")return g}catch(e){}return /^en/i.test(navigator.language||'')?'en':'es'})();window.EN=window.EN||null;function t(x){return LANG==='en'&&window.EN&&EN[x]||x}</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="shuriken" viewBox="-50 -50 100 100"><path d="M0-47C7-33 13-20 15-5L4 4-6-5Z" transform="rotate(0)"/><path d="M0-47C7-33 13-20 15-5L4 4-6-5Z" transform="rotate(90)"/><path d="M0-47C7-33 13-20 15-5L4 4-6-5Z" transform="rotate(180)"/><path d="M0-47C7-33 13-20 15-5L4 4-6-5Z" transform="rotate(270)"/><circle r="7" style="fill:var(--hole,#0A0C10)"/></symbol>
@@ -772,6 +792,7 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .cta,
       <li><a href="#quien">Quién soy</a></li>
     </ul>
     <div class="nav-der">
+      <button class="lang-sw" type="button" id="langSw" aria-label="Switch to English"><span class="disco"><span class="sk-giro"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#shuriken"/></svg></span></span><span class="tx"><b>ES</b><small>/ EN</small></span></button>
       <button class="dm-switch" type="button" aria-pressed="true" aria-label="Edición Navidad: activar o desactivar" title="Edición Navidad"><img class="sw-ic" src="img/temporadas/navidad/nav-reno2.webp" alt=""><span class="sw-tx">Navidad</span><span class="pista"></span></button>
       <a class="btn pri cta" href="#contacto">Cotiza</a>
     </div>
@@ -812,27 +833,27 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .cta,
 <section id="servicios" class="wrap" aria-labelledby="t-serv">
   <p class="kicker">SERVICIOS</p>
   <h2 id="t-serv">Tecnología a la medida de tu negocio</h2>
-  <span class="kunai-lineas"><img class="divk" src="img/ninja/kunai.webp" alt="" aria-hidden="true"></span>
+  <span class="kunai-lineas"><img class="divk" src="img/ninja/kunai.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
   <p class="lead">Herramientas digitales y soporte técnico para que tu negocio venda más y trabaje sin contratiempos: desde la página donde tus clientes piden hasta la computadora de tu mostrador.</p>
   <p class="lead giro-lead">No importa el giro. Restaurante, tienda, venta en ruta, imprenta o despacho: primero entiendo cómo trabajas y la herramienta se adapta a ti, no al revés.</p>
   <div class="grid3 serv4">
     <article class="serv">
-      <img class="ic-img" src="img/iconos/ic-menu.webp" alt="" aria-hidden="true" width="72" height="74">
+      <img class="ic-img" src="img/iconos/ic-menu.webp" alt="" aria-hidden="true" width="72" height="74" loading="lazy" decoding="async">
       <h3>Páginas y menús con pedidos</h3>
       <p>Tu negocio en internet, con dominio propio si lo quieres: catálogo o menú con fotos, carrito, horarios y productos agotados. El pedido te llega completo a WhatsApp y puede imprimirse solo en tu cocina o caja.</p>
     </article>
     <article class="serv">
-      <img class="ic-img" src="img/iconos/ic-caja.webp" alt="" aria-hidden="true" width="72" height="74">
+      <img class="ic-img" src="img/iconos/ic-caja.webp" alt="" aria-hidden="true" width="72" height="74" loading="lazy" decoding="async">
       <h3>Apps para vender y cobrar</h3>
       <p>Punto de venta para el mostrador o para vender en ruta: inventario, tickets impresos, apartados, clientes de crédito, corte de caja y reportes. Funcionan aunque falle el internet.</p>
     </article>
     <article class="serv">
-      <img class="ic-img" src="img/iconos/ic-laptop.webp" alt="" aria-hidden="true" width="72" height="74">
+      <img class="ic-img" src="img/iconos/ic-laptop.webp" alt="" aria-hidden="true" width="72" height="74" loading="lazy" decoding="async">
       <h3>Sistemas y automatización a la medida</h3>
       <p>Paneles para tu equipo, reportes automáticos, control desde Google Sheets, herramientas para profesionistas y material con QR. Lo que hoy haces a mano, en unos cuantos toques.</p>
     </article>
     <article class="serv">
-      <img class="ic-img" src="img/iconos/ic-hardware.webp" alt="" aria-hidden="true" width="72" height="74">
+      <img class="ic-img" src="img/iconos/ic-hardware.webp" alt="" aria-hidden="true" width="72" height="74" loading="lazy" decoding="async">
       <h3>Computadoras y equipo</h3>
       <p>Mantenimiento preventivo, diagnóstico y reparación de computadoras y laptops, y cambio de piezas como disco, memoria, pantalla o batería. También instalo impresoras de tickets, lectores de código de barras y la red de tu negocio.</p>
     </article>
@@ -843,18 +864,18 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .cta,
 <section id="misiones" class="wrap" aria-labelledby="t-mis">
   <p class="kicker">MISIONES</p>
   <h2 id="t-mis">Proyectos realizados</h2>
-  <img class="deco-perg" src="img/decoracion/perg-vertical.webp" alt="" aria-hidden="true">
-  <span class="kunai-lineas"><img class="divk" src="img/ninja/kunai.webp" alt="" aria-hidden="true"></span>
+  <img class="deco-perg" src="img/decoracion/perg-vertical.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <span class="kunai-lineas"><img class="divk" src="img/ninja/kunai.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
   <p class="lead">Cada negocio es una misión distinta. Abre los pergaminos para ver cómo resolví cada una.</p>
   <div class="misiones">
     <article class="perg" id="mis01">
       <button class="perg-cab" aria-expanded="false" aria-controls="papel01">
         <span class="rod" aria-hidden="true"></span>
-        <span class="cinta"><span class="num">MISIÓN 01</span><img class="logo-neg" src="img/misiones/pollos-colorado/logo-colorado.webp" alt="" aria-hidden="true"><b>Pollos Colorado</b><span class="badge b-uso">En uso</span><span class="abre" aria-hidden="true">Abrir</span></span>
-        <img class="sello" src="img/decoracion/sello1.webp" alt="" aria-hidden="true">
+        <span class="cinta"><span class="num">MISIÓN 01</span><img class="logo-neg" src="img/misiones/pollos-colorado/logo-colorado.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><b>Pollos Colorado</b><span class="badge b-uso">En uso</span><span class="abre" aria-hidden="true">Abrir</span></span>
+        <img class="sello" src="img/decoracion/sello1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
       </button>
       <div class="rollo"><div class="papel" id="papel01"><div class="papel-in"><div class="contenido">
-      <button class="phone real" type="button" style="--ar:.62;--bgshot:#120E0B" aria-label="Ver capturas de Pollos Colorado en grande"><span class="scr shots"><img src="img/misiones/pollos-colorado/col-shot0.webp?v=2" alt="Pollos Colorado: portada del menú con el horario de entregas y los productos agotados del día" class="on" loading="lazy"><img src="img/misiones/pollos-colorado/col-shot1.webp?v=2" alt="Pollos Colorado: tarjeta del pollo entero con precio y botón para agregar" loading="lazy"><img src="img/misiones/pollos-colorado/col-shot2.webp?v=2" alt="Pollos Colorado: ficha de un paquete para elegir cantidad, sabor y pieza" loading="lazy"><img src="img/misiones/pollos-colorado/col-shot3.webp?v=2" alt="Pollos Colorado: lista de sabores con nivel de picante" loading="lazy"><img src="img/misiones/pollos-colorado/col-shot5.webp?v=2" alt="Pollos Colorado: carrito con los productos del pedido, opciones elegidas y total" loading="lazy"><img src="img/misiones/pollos-colorado/col-shot4.webp?v=2" alt="Pollos Colorado: formulario del pedido para elegir entrega, hora y forma de pago" loading="lazy"><img src="img/misiones/pollos-colorado/col-shot6.webp?v=2" alt="Pollos Colorado: vista previa del mensaje que se enviará por WhatsApp" loading="lazy"><img src="img/misiones/pollos-colorado/col-shot7.webp?v=2" alt="Pollos Colorado: el pedido llega escrito y ordenado al WhatsApp del negocio" loading="lazy"></span><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+      <button class="phone real" type="button" style="--ar:.62;--bgshot:#120E0B" aria-label="Ver capturas de Pollos Colorado en grande"><span class="scr shots"><img data-src="img/misiones/pollos-colorado/col-shot0.webp?v=2" alt="Pollos Colorado: portada del menú con el horario de entregas y los productos agotados del día" class="on" loading="lazy"><img data-src="img/misiones/pollos-colorado/col-shot1.webp?v=2" alt="Pollos Colorado: tarjeta del pollo entero con precio y botón para agregar" loading="lazy"><img data-src="img/misiones/pollos-colorado/col-shot2.webp?v=2" alt="Pollos Colorado: ficha de un paquete para elegir cantidad, sabor y pieza" loading="lazy"><img data-src="img/misiones/pollos-colorado/col-shot3.webp?v=2" alt="Pollos Colorado: lista de sabores con nivel de picante" loading="lazy"><img data-src="img/misiones/pollos-colorado/col-shot5.webp?v=2" alt="Pollos Colorado: carrito con los productos del pedido, opciones elegidas y total" loading="lazy"><img data-src="img/misiones/pollos-colorado/col-shot4.webp?v=2" alt="Pollos Colorado: formulario del pedido para elegir entrega, hora y forma de pago" loading="lazy"><img data-src="img/misiones/pollos-colorado/col-shot6.webp?v=2" alt="Pollos Colorado: vista previa del mensaje que se enviará por WhatsApp" loading="lazy"><img data-src="img/misiones/pollos-colorado/col-shot7.webp?v=2" alt="Pollos Colorado: el pedido llega escrito y ordenado al WhatsApp del negocio" loading="lazy"></span><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
       <div>
         <h3>Pollos Colorado</h3>
         <p class="giro">Pollería al carbón · Colima</p>
@@ -870,11 +891,11 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .cta,
     <article class="perg" id="mis03">
       <button class="perg-cab" aria-expanded="false" aria-controls="papel03">
         <span class="rod" aria-hidden="true"></span>
-        <span class="cinta"><span class="num">MISIÓN 02</span><img class="logo-neg" src="img/misiones/cremeria-don-beto/logo-beto.webp" alt="" aria-hidden="true"><b>Cremería Don Beto</b><span class="badge b-uso">En uso</span><span class="abre" aria-hidden="true">Abrir</span></span>
-        <img class="sello" src="img/decoracion/sello3.webp" alt="" aria-hidden="true">
+        <span class="cinta"><span class="num">MISIÓN 02</span><img class="logo-neg" src="img/misiones/cremeria-don-beto/logo-beto.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><b>Cremería Don Beto</b><span class="badge b-uso">En uso</span><span class="abre" aria-hidden="true">Abrir</span></span>
+        <img class="sello" src="img/decoracion/sello3.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
       </button>
       <div class="rollo"><div class="papel" id="papel03"><div class="papel-in"><div class="contenido">
-      <button class="phone real" type="button" style="--ar:.65;--bgshot:#F3E7D0" aria-label="Ver capturas de Cremería Don Beto en grande"><span class="scr shots"><img src="img/misiones/cremeria-don-beto/beto-shot3.webp?v=3" alt="Cremería Don Beto: pantalla Ruta del día con lo vendido, tiendas visitadas y la siguiente tienda" class="on" loading="lazy"><img src="img/misiones/cremeria-don-beto/beto-shot1.webp?v=3" alt="Cremería Don Beto: nuevo pedido con productos favoritos" loading="lazy"><img src="img/misiones/cremeria-don-beto/beto-shot2.webp?v=3" alt="Cremería Don Beto: nuevo pedido por categorías de mercancía" loading="lazy"><img src="img/misiones/cremeria-don-beto/beto-shot4.webp?v=3" alt="Cremería Don Beto: catálogo de productos con precios, ganancia y switch de disponibilidad" loading="lazy"><img src="img/misiones/cremeria-don-beto/beto-shot5.webp?v=3" alt="Cremería Don Beto: reportes del día con efectivo, transferencias, crédito y ganancia estimada" loading="lazy"></span><span class="dots"><i></i><i></i><i></i><i></i><i></i></span></button>
+      <button class="phone real" type="button" style="--ar:.65;--bgshot:#F3E7D0" aria-label="Ver capturas de Cremería Don Beto en grande"><span class="scr shots"><img data-src="img/misiones/cremeria-don-beto/beto-shot3.webp?v=3" alt="Cremería Don Beto: pantalla Ruta del día con lo vendido, tiendas visitadas y la siguiente tienda" class="on" loading="lazy"><img data-src="img/misiones/cremeria-don-beto/beto-shot1.webp?v=3" alt="Cremería Don Beto: nuevo pedido con productos favoritos" loading="lazy"><img data-src="img/misiones/cremeria-don-beto/beto-shot2.webp?v=3" alt="Cremería Don Beto: nuevo pedido por categorías de mercancía" loading="lazy"><img data-src="img/misiones/cremeria-don-beto/beto-shot4.webp?v=3" alt="Cremería Don Beto: catálogo de productos con precios, ganancia y switch de disponibilidad" loading="lazy"><img data-src="img/misiones/cremeria-don-beto/beto-shot5.webp?v=3" alt="Cremería Don Beto: reportes del día con efectivo, transferencias, crédito y ganancia estimada" loading="lazy"></span><span class="dots"><i></i><i></i><i></i><i></i><i></i></span></button>
       <div>
         <h3>Cremería Don Beto</h3>
         <p class="giro">Venta de cremería en ruta</p>
@@ -883,18 +904,18 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .cta,
         <ul class="chips">
           <li>Ticket impreso</li><li>Precios de mayoreo</li><li>Clientes de crédito y saldos</li><li>Más vendidos</li><li>Funciona sin internet</li>
         </ul>
-        <button class="captura" type="button" aria-label="Ver reporte en grande"><img src="img/misiones/cremeria-don-beto/beto-reportes.webp?v=2" alt="Reporte de la app: lo más vendido del día" loading="lazy"><span>Reportes del día: lo más vendido y mejores clientes</span></button>
+        <button class="captura" type="button" aria-label="Ver reporte en grande"><img data-src="img/misiones/cremeria-don-beto/beto-reportes.webp?v=2" alt="Reporte de la app: lo más vendido del día" loading="lazy"><span>Reportes del día: lo más vendido y mejores clientes</span></button>
       </div>
     </div></div></div><span class="rod rod-b" aria-hidden="true"></span></div>
     </article>
     <article class="perg" id="mis07">
       <button class="perg-cab" aria-expanded="false" aria-controls="papel07">
         <span class="rod" aria-hidden="true"></span>
-        <span class="cinta"><span class="num">MISIÓN 03</span><img class="logo-neg" src="img/misiones/sd-shop/logo-sdshop.webp?v=1" alt="" aria-hidden="true"><b>SD Shop POS</b><span class="badge b-uso">En uso</span><span class="abre" aria-hidden="true">Abrir</span></span>
-        <img class="sello" src="img/decoracion/sello2.webp" alt="" aria-hidden="true">
+        <span class="cinta"><span class="num">MISIÓN 03</span><img class="logo-neg" src="img/misiones/sd-shop/logo-sdshop.webp?v=1" alt="" aria-hidden="true" loading="lazy" decoding="async"><b>SD Shop POS</b><span class="badge b-uso">En uso</span><span class="abre" aria-hidden="true">Abrir</span></span>
+        <img class="sello" src="img/decoracion/sello2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
       </button>
       <div class="rollo"><div class="papel" id="papel07"><div class="papel-in"><div class="contenido ancha">
-      <button class="phone real pantalla" type="button" style="--ar:1.78;--bgshot:#0B0C10" aria-label="Ver capturas y fotos de SD Shop POS en grande"><span class="scr shots"><img src="img/misiones/sd-shop/sds-caja.webp?v=1" alt="SD Shop POS, Caja: catálogo por categorías con precio y piezas de cada producto, y el ticket con tres prendas, tallas, subtotal, total y botón de cobrar" class="on" loading="lazy"><img src="img/misiones/sd-shop/sds-inventario.webp?v=1" alt="SD Shop POS, Inventario: productos, piezas en existencia, tallas bajas y agotadas, y cada producto con su resumen de tallas, precio y margen" loading="lazy"><img src="img/misiones/sd-shop/sds-tallas.webp?v=1" alt="SD Shop POS, Ver tallas: matriz de piezas por color y talla de un tenis, con totales por fila y columna" loading="lazy"><img src="img/misiones/sd-shop/sds-corte.webp?v=1" alt="SD Shop POS, Corte del día: efectivo esperado en caja, venta neta, tickets, piezas, ganancia y desglose por efectivo, tarjeta y transferencia" loading="lazy"><img src="img/misiones/sd-shop/sds-reportes.webp?v=1" alt="SD Shop POS, Reportes: venta neta, ganancia, tickets, ticket promedio, piezas y devoluciones, con la gráfica de ventas por día" loading="lazy"><img src="img/misiones/sd-shop/sds-mostrador.webp?v=1" alt="Instalación de SD Shop POS en la tienda: laptop con la caja abierta en el mostrador, lector de código de barras a la izquierda e impresora de tickets a la derecha" loading="lazy"><img src="img/misiones/sd-shop/sds-equipo.webp?v=1" alt="Equipo instalado en el mostrador de la tienda: impresora térmica de tickets, laptop y lector de código de barras conectados" loading="lazy"><img src="img/misiones/sd-shop/sds-ticket.webp?v=1" alt="Ticket impreso por SD Shop POS con el logo de la tienda, sus datos de contacto y la leyenda de cambios dentro de 7 días; los artículos y montos están difuminados" loading="lazy"></span><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+      <button class="phone real pantalla" type="button" style="--ar:1.78;--bgshot:#0B0C10" aria-label="Ver capturas y fotos de SD Shop POS en grande"><span class="scr shots"><img data-src="img/misiones/sd-shop/sds-caja.webp?v=1" alt="SD Shop POS, Caja: catálogo por categorías con precio y piezas de cada producto, y el ticket con tres prendas, tallas, subtotal, total y botón de cobrar" class="on" loading="lazy"><img data-src="img/misiones/sd-shop/sds-inventario.webp?v=1" alt="SD Shop POS, Inventario: productos, piezas en existencia, tallas bajas y agotadas, y cada producto con su resumen de tallas, precio y margen" loading="lazy"><img data-src="img/misiones/sd-shop/sds-tallas.webp?v=1" alt="SD Shop POS, Ver tallas: matriz de piezas por color y talla de un tenis, con totales por fila y columna" loading="lazy"><img data-src="img/misiones/sd-shop/sds-corte.webp?v=1" alt="SD Shop POS, Corte del día: efectivo esperado en caja, venta neta, tickets, piezas, ganancia y desglose por efectivo, tarjeta y transferencia" loading="lazy"><img data-src="img/misiones/sd-shop/sds-reportes.webp?v=1" alt="SD Shop POS, Reportes: venta neta, ganancia, tickets, ticket promedio, piezas y devoluciones, con la gráfica de ventas por día" loading="lazy"><img data-src="img/misiones/sd-shop/sds-mostrador.webp?v=1" alt="Instalación de SD Shop POS en la tienda: laptop con la caja abierta en el mostrador, lector de código de barras a la izquierda e impresora de tickets a la derecha" loading="lazy"><img data-src="img/misiones/sd-shop/sds-equipo.webp?v=1" alt="Equipo instalado en el mostrador de la tienda: impresora térmica de tickets, laptop y lector de código de barras conectados" loading="lazy"><img data-src="img/misiones/sd-shop/sds-ticket.webp?v=1" alt="Ticket impreso por SD Shop POS con el logo de la tienda, sus datos de contacto y la leyenda de cambios dentro de 7 días; los artículos y montos están difuminados" loading="lazy"></span><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
       <div>
         <h3>SD Shop POS</h3>
         <p class="giro">Punto de venta e inventario para boutique de ropa y tenis · Villa Izcalli Caxitlán, Colima</p>
@@ -938,11 +959,11 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .cta,
     <article class="perg" id="mis02">
       <button class="perg-cab" aria-expanded="false" aria-controls="papel02">
         <span class="rod" aria-hidden="true"></span>
-        <span class="cinta"><span class="num">MISIÓN 04</span><img class="logo-neg" src="img/misiones/arreola-1/logo-arreola.webp?v=1" alt="" aria-hidden="true"><b>Arreola 1</b><span class="badge b-uso">En uso</span><span class="abre" aria-hidden="true">Abrir</span></span>
-        <img class="sello" src="img/decoracion/sello2.webp" alt="" aria-hidden="true">
+        <span class="cinta"><span class="num">MISIÓN 04</span><img class="logo-neg" src="img/misiones/arreola-1/logo-arreola.webp?v=1" alt="" aria-hidden="true" loading="lazy" decoding="async"><b>Arreola 1</b><span class="badge b-uso">En uso</span><span class="abre" aria-hidden="true">Abrir</span></span>
+        <img class="sello" src="img/decoracion/sello2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
       </button>
       <div class="rollo"><div class="papel" id="papel02"><div class="papel-in"><div class="contenido ancha">
-      <button class="phone real pantalla" type="button" style="--ar:1.58;--bgshot:#2A1B10" aria-label="Ver capturas y material de Arreola 1 en grande"><span class="scr shots"><img src="img/misiones/arreola-1/arr-sitio-portada.webp?v=1" alt="Arreola 1, menú web: portada navideña «Pollo asado al carbón» con el botón «¿Cuántos van a comer?», el horario de apertura y video del asador" class="on" loading="lazy"><img src="img/misiones/arreola-1/arr-sitio-parrilladas.webp?v=1" alt="Arreola 1, menú web: parrilladas para 3, 4 y 8 personas con foto, lo que incluye cada una y botón para agregar" loading="lazy"><img src="img/misiones/arreola-1/arr-sitio-sugerencia.webp?v=1" alt="Arreola 1, menú web: pollo agregado al pedido, botón «Ver mi pedido» con el total y sugerencia para agregar papas" loading="lazy"><img src="img/misiones/arreola-1/arr-sitio-pedido.webp?v=1" alt="Arreola 1, menú web: ventana «Tus datos» con nombre, celular, recoger o a domicilio, hora programada y dirección para recoger" loading="lazy"><img src="img/misiones/arreola-1/arr-panel.webp?v=1" alt="Arreola 1, panel de agotados: productos por categoría con switch de disponible o agotado, botones «Sin res hoy» y «Sin cerdo hoy»" loading="lazy"><img src="img/misiones/arreola-1/arr-panel-cliente.webp?v=1" alt="Arreola 1, panel de agotados con la «Vista del cliente» abierta para ver cómo queda el menú" loading="lazy"><img src="img/misiones/arreola-1/arr-menu-impreso.webp?v=1" alt="Arreola 1, menú impreso tamaño oficio (frente) con pollos, carnes asadas y código QR para pedir en línea" loading="lazy"><img src="img/misiones/arreola-1/arr-flyer-pedir.webp?v=1" alt="Arreola 1, flyer «¡Ya puedes pedir en línea!» con fotos de los platillos, código QR y los 3 pasos para pedir" loading="lazy"><img src="img/misiones/arreola-1/arr-flyer-posadas.webp?v=1" alt="Arreola 1, flyer de temporada «Llevamos el asador a tu posada» para posadas y fiestas navideñas" loading="lazy"><img src="img/misiones/arreola-1/arr-cartel-local.webp?v=1" alt="Arreola 1, cartel para el local «¡Pide como quieras!»: en la página con QR, por llamada o por WhatsApp" loading="lazy"></span><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+      <button class="phone real pantalla" type="button" style="--ar:1.58;--bgshot:#2A1B10" aria-label="Ver capturas y material de Arreola 1 en grande"><span class="scr shots"><img data-src="img/misiones/arreola-1/arr-sitio-portada.webp?v=1" alt="Arreola 1, menú web: portada navideña «Pollo asado al carbón» con el botón «¿Cuántos van a comer?», el horario de apertura y video del asador" class="on" loading="lazy"><img data-src="img/misiones/arreola-1/arr-sitio-parrilladas.webp?v=1" alt="Arreola 1, menú web: parrilladas para 3, 4 y 8 personas con foto, lo que incluye cada una y botón para agregar" loading="lazy"><img data-src="img/misiones/arreola-1/arr-sitio-sugerencia.webp?v=1" alt="Arreola 1, menú web: pollo agregado al pedido, botón «Ver mi pedido» con el total y sugerencia para agregar papas" loading="lazy"><img data-src="img/misiones/arreola-1/arr-sitio-pedido.webp?v=1" alt="Arreola 1, menú web: ventana «Tus datos» con nombre, celular, recoger o a domicilio, hora programada y dirección para recoger" loading="lazy"><img data-src="img/misiones/arreola-1/arr-panel.webp?v=1" alt="Arreola 1, panel de agotados: productos por categoría con switch de disponible o agotado, botones «Sin res hoy» y «Sin cerdo hoy»" loading="lazy"><img data-src="img/misiones/arreola-1/arr-panel-cliente.webp?v=1" alt="Arreola 1, panel de agotados con la «Vista del cliente» abierta para ver cómo queda el menú" loading="lazy"><img data-src="img/misiones/arreola-1/arr-menu-impreso.webp?v=1" alt="Arreola 1, menú impreso tamaño oficio (frente) con pollos, carnes asadas y código QR para pedir en línea" loading="lazy"><img data-src="img/misiones/arreola-1/arr-flyer-pedir.webp?v=1" alt="Arreola 1, flyer «¡Ya puedes pedir en línea!» con fotos de los platillos, código QR y los 3 pasos para pedir" loading="lazy"><img data-src="img/misiones/arreola-1/arr-flyer-posadas.webp?v=1" alt="Arreola 1, flyer de temporada «Llevamos el asador a tu posada» para posadas y fiestas navideñas" loading="lazy"><img data-src="img/misiones/arreola-1/arr-cartel-local.webp?v=1" alt="Arreola 1, cartel para el local «¡Pide como quieras!»: en la página con QR, por llamada o por WhatsApp" loading="lazy"></span><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
       <div>
         <h3>Pollos y Carnes Asadas Arreola 1</h3>
         <p class="giro">Pollos y carnes asadas al carbón · El Moralete, Colima</p>
@@ -979,11 +1000,11 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .cta,
     <article class="perg" id="mis06">
       <button class="perg-cab" aria-expanded="false" aria-controls="papel06">
         <span class="rod" aria-hidden="true"></span>
-        <span class="cinta"><span class="num">MISIÓN 05</span><img class="logo-neg" src="img/misiones/conceptos-graficos/logo-conceptos.webp?v=1" alt="" aria-hidden="true"><b>Conceptos Gráficos</b><span class="badge b-desa">En desarrollo</span><span class="abre" aria-hidden="true">Abrir</span></span>
-        <img class="sello" src="img/decoracion/sello1.webp" alt="" aria-hidden="true">
+        <span class="cinta"><span class="num">MISIÓN 05</span><img class="logo-neg" src="img/misiones/conceptos-graficos/logo-conceptos.webp?v=1" alt="" aria-hidden="true" loading="lazy" decoding="async"><b>Conceptos Gráficos</b><span class="badge b-desa">En desarrollo</span><span class="abre" aria-hidden="true">Abrir</span></span>
+        <img class="sello" src="img/decoracion/sello1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
       </button>
       <div class="rollo"><div class="papel" id="papel06"><div class="papel-in"><div class="contenido ancha">
-      <button class="phone real pantalla" type="button" style="--ar:1.6;--bgshot:#F7F4EA" aria-label="Ver capturas de Conceptos Gráficos en grande"><span class="scr shots"><img src="img/misiones/conceptos-graficos/cg-1.webp?v=1" alt="Conceptos Gráficos: portada con el lema, botón de WhatsApp y productos que cambian solos" class="on" loading="lazy"><img src="img/misiones/conceptos-graficos/cg-2.webp?v=1" alt="Conceptos Gráficos: catálogo por categorías con filtros" loading="lazy"><img src="img/misiones/conceptos-graficos/cg-3.webp?v=1" alt="Conceptos Gráficos: simulador con grabado láser metálico en un termo" loading="lazy"><img src="img/misiones/conceptos-graficos/cg-4.webp?v=1" alt="Conceptos Gráficos: simulador con una taza y tipografía manuscrita" loading="lazy"><img src="img/misiones/conceptos-graficos/cg-5.webp?v=1" alt="Conceptos Gráficos: simulador con una playera personalizada" loading="lazy"><img src="img/misiones/conceptos-graficos/cg-6.webp?v=1" alt="Conceptos Gráficos: galería de trabajos realizados" loading="lazy"><img src="img/misiones/conceptos-graficos/cg-7.webp?v=1" alt="Conceptos Gráficos: reproductor flotante de videos de trabajos" loading="lazy"><img src="img/misiones/conceptos-graficos/cg-8.webp?v=1" alt="Conceptos Gráficos: portada vista en celular" loading="lazy"></span><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+      <button class="phone real pantalla" type="button" style="--ar:1.6;--bgshot:#F7F4EA" aria-label="Ver capturas de Conceptos Gráficos en grande"><span class="scr shots"><img data-src="img/misiones/conceptos-graficos/cg-1.webp?v=1" alt="Conceptos Gráficos: portada con el lema, botón de WhatsApp y productos que cambian solos" class="on" loading="lazy"><img data-src="img/misiones/conceptos-graficos/cg-2.webp?v=1" alt="Conceptos Gráficos: catálogo por categorías con filtros" loading="lazy"><img data-src="img/misiones/conceptos-graficos/cg-3.webp?v=1" alt="Conceptos Gráficos: simulador con grabado láser metálico en un termo" loading="lazy"><img data-src="img/misiones/conceptos-graficos/cg-4.webp?v=1" alt="Conceptos Gráficos: simulador con una taza y tipografía manuscrita" loading="lazy"><img data-src="img/misiones/conceptos-graficos/cg-5.webp?v=1" alt="Conceptos Gráficos: simulador con una playera personalizada" loading="lazy"><img data-src="img/misiones/conceptos-graficos/cg-6.webp?v=1" alt="Conceptos Gráficos: galería de trabajos realizados" loading="lazy"><img data-src="img/misiones/conceptos-graficos/cg-7.webp?v=1" alt="Conceptos Gráficos: reproductor flotante de videos de trabajos" loading="lazy"><img data-src="img/misiones/conceptos-graficos/cg-8.webp?v=1" alt="Conceptos Gráficos: portada vista en celular" loading="lazy"></span><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
       <div>
         <h3>Imprenta Conceptos Gráficos</h3>
         <p class="giro">Imprenta y personalizados · Colima</p>
@@ -1015,10 +1036,10 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .cta,
       <button class="perg-cab" aria-expanded="false" aria-controls="papel04">
         <span class="rod" aria-hidden="true"></span>
         <span class="cinta"><span class="num">MISIÓN 06</span><span class="logo-ini" style="background:#1858BE" aria-hidden="true">MF</span><b>MarkaForense</b><span class="badge b-desa">En desarrollo</span><span class="abre" aria-hidden="true">Abrir</span></span>
-        <img class="sello" src="img/decoracion/sello1.webp" alt="" aria-hidden="true">
+        <img class="sello" src="img/decoracion/sello1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
       </button>
       <div class="rollo"><div class="papel" id="papel04"><div class="papel-in"><div class="contenido ancha">
-      <button class="phone real pantalla" type="button" style="--ar:1.7;--bgshot:#EEF1F5" aria-label="Ver capturas de MarkaForense en grande"><span class="scr shots"><img src="img/misiones/markaforense/mf-1.webp?v=1" alt="MarkaForense, pantalla Marcar firma: firma de ejemplo con marcas numeradas, recuadros, flechas, líneas de color y mediciones de inclinación y distancia en milímetros" class="on" loading="lazy"><img src="img/misiones/markaforense/mf-2.webp?v=1" alt="MarkaForense, pantalla Comparar firmas: la firma cuestionada y tres firmas de comparación lado a lado con las mismas marcas numeradas" loading="lazy"><img src="img/misiones/markaforense/mf-3.webp?v=1" alt="MarkaForense, pantalla Anexo y dictamen: datos del expediente, botones para descargar el anexo en PDF y el dictamen en Word, y vista previa del anexo fotográfico" loading="lazy"><img src="img/misiones/markaforense/mf-4.webp?v=1" alt="MarkaForense, versión personalizada para un perito: logotipo con su inicial, color propio y nombre de ejemplo en el encabezado" loading="lazy"></span><span class="dots"><i></i><i></i><i></i><i></i></span></button>
+      <button class="phone real pantalla" type="button" style="--ar:1.7;--bgshot:#EEF1F5" aria-label="Ver capturas de MarkaForense en grande"><span class="scr shots"><img data-src="img/misiones/markaforense/mf-1.webp?v=1" alt="MarkaForense, pantalla Marcar firma: firma de ejemplo con marcas numeradas, recuadros, flechas, líneas de color y mediciones de inclinación y distancia en milímetros" class="on" loading="lazy"><img data-src="img/misiones/markaforense/mf-2.webp?v=1" alt="MarkaForense, pantalla Comparar firmas: la firma cuestionada y tres firmas de comparación lado a lado con las mismas marcas numeradas" loading="lazy"><img data-src="img/misiones/markaforense/mf-3.webp?v=1" alt="MarkaForense, pantalla Anexo y dictamen: datos del expediente, botones para descargar el anexo en PDF y el dictamen en Word, y vista previa del anexo fotográfico" loading="lazy"><img data-src="img/misiones/markaforense/mf-4.webp?v=1" alt="MarkaForense, versión personalizada para un perito: logotipo con su inicial, color propio y nombre de ejemplo en el encabezado" loading="lazy"></span><span class="dots"><i></i><i></i><i></i><i></i></span></button>
       <div>
         <h3>MarkaForense</h3>
         <p class="giro">Aplicación web a la medida (instalable) · Herramienta profesional</p>
@@ -1047,11 +1068,11 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .cta,
     <article class="perg" id="mis08">
       <button class="perg-cab" aria-expanded="false" aria-controls="papel08">
         <span class="rod" aria-hidden="true"></span>
-        <span class="cinta"><span class="num">MISIÓN 07</span><img class="logo-neg" src="img/misiones/christoff-tv/logo-christoff.webp?v=1" alt="" aria-hidden="true"><b>Christoff TV Laundry</b><span class="badge b-desa">En desarrollo</span><span class="abre" aria-hidden="true">Abrir</span></span>
-        <img class="sello" src="img/decoracion/sello1.webp" alt="" aria-hidden="true">
+        <span class="cinta"><span class="num">MISIÓN 07</span><img class="logo-neg" src="img/misiones/christoff-tv/logo-christoff.webp?v=1" alt="" aria-hidden="true" loading="lazy" decoding="async"><b>Christoff TV Laundry</b><span class="badge b-desa">En desarrollo</span><span class="abre" aria-hidden="true">Abrir</span></span>
+        <img class="sello" src="img/decoracion/sello1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
       </button>
       <div class="rollo"><div class="papel" id="papel08"><div class="papel-in"><div class="contenido ancha">
-      <button class="phone real pantalla" type="button" style="--ar:1.78;--bgshot:#0B1A3A" aria-label="Ver capturas del prototipo de Christoff TV Laundry en grande"><span class="scr shots"><img src="img/misiones/christoff-tv/ctv-inicio.webp?v=1" alt="Christoff TV Laundry, prototipo: inicio con el campo para escanear el ticket o escribir el folio, contadores de pedidos y últimos pedidos" class="on" loading="lazy"><img src="img/misiones/christoff-tv/ctv-pedido.webp?v=1" alt="Christoff TV Laundry, prototipo: pedido nuevo con servicios por kilo y por pieza, peso de la báscula y total" loading="lazy"><img src="img/misiones/christoff-tv/ctv-cobro.webp?v=1" alt="Christoff TV Laundry, prototipo: cobro en efectivo o transferencia, pago con dos métodos y descuento con permiso" loading="lazy"><img src="img/misiones/christoff-tv/ctv-escaneo.webp?v=1" alt="Christoff TV Laundry, prototipo: resultado de escanear un folio con su estado, lo que falta cobrar y el botón para cobrar y entregar" loading="lazy"><img src="img/misiones/christoff-tv/ctv-tablero.webp?v=1" alt="Christoff TV Laundry, prototipo: tablero de pedidos recibidos, en proceso, listos y por vencer o vencidos" loading="lazy"><img src="img/misiones/christoff-tv/ctv-login.webp?v=1" alt="Christoff TV Laundry, prototipo: inicio de sesión con el logo del negocio y la elección de quién va a trabajar" loading="lazy"></span><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+      <button class="phone real pantalla" type="button" style="--ar:1.78;--bgshot:#0B1A3A" aria-label="Ver capturas del prototipo de Christoff TV Laundry en grande"><span class="scr shots"><img data-src="img/misiones/christoff-tv/ctv-inicio.webp?v=1" alt="Christoff TV Laundry, prototipo: inicio con el campo para escanear el ticket o escribir el folio, contadores de pedidos y últimos pedidos" class="on" loading="lazy"><img data-src="img/misiones/christoff-tv/ctv-pedido.webp?v=1" alt="Christoff TV Laundry, prototipo: pedido nuevo con servicios por kilo y por pieza, peso de la báscula y total" loading="lazy"><img data-src="img/misiones/christoff-tv/ctv-cobro.webp?v=1" alt="Christoff TV Laundry, prototipo: cobro en efectivo o transferencia, pago con dos métodos y descuento con permiso" loading="lazy"><img data-src="img/misiones/christoff-tv/ctv-escaneo.webp?v=1" alt="Christoff TV Laundry, prototipo: resultado de escanear un folio con su estado, lo que falta cobrar y el botón para cobrar y entregar" loading="lazy"><img data-src="img/misiones/christoff-tv/ctv-tablero.webp?v=1" alt="Christoff TV Laundry, prototipo: tablero de pedidos recibidos, en proceso, listos y por vencer o vencidos" loading="lazy"><img data-src="img/misiones/christoff-tv/ctv-login.webp?v=1" alt="Christoff TV Laundry, prototipo: inicio de sesión con el logo del negocio y la elección de quién va a trabajar" loading="lazy"></span><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
       <div>
         <h3>Christoff TV Laundry Service</h3>
         <p class="giro">Lavandería y planchaduría · Colima</p>
@@ -1084,11 +1105,11 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .cta,
     <article class="perg" id="mis05">
       <button class="perg-cab" aria-expanded="false" aria-controls="papel05">
         <span class="rod" aria-hidden="true"></span>
-        <span class="cinta"><span class="num">MISIÓN 08</span><img class="logo-neg" src="img/misiones/tacos-carmelita/logo-carmelita.webp?v=1" alt="" aria-hidden="true"><b>Tacos Carmelita</b><span class="badge b-demo">Demo</span><span class="abre" aria-hidden="true">Abrir</span></span>
-        <img class="sello" src="img/decoracion/sello3.webp" alt="" aria-hidden="true">
+        <span class="cinta"><span class="num">MISIÓN 08</span><img class="logo-neg" src="img/misiones/tacos-carmelita/logo-carmelita.webp?v=1" alt="" aria-hidden="true" loading="lazy" decoding="async"><b>Tacos Carmelita</b><span class="badge b-demo">Demo</span><span class="abre" aria-hidden="true">Abrir</span></span>
+        <img class="sello" src="img/decoracion/sello3.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
       </button>
       <div class="rollo"><div class="papel" id="papel05"><div class="papel-in"><div class="contenido tablet">
-      <button class="phone real" type="button" style="--ar:.745;--bgshot:#F7F3EE" aria-label="Ver capturas de Tacos Carmelita en grande"><span class="scr shots"><img src="img/misiones/tacos-carmelita/carm-1.webp?v=1" alt="Tacos Carmelita: nueva orden para elegir el tipo de pedido y las mesas libres u ocupadas" class="on" loading="lazy"><img src="img/misiones/tacos-carmelita/carm-2.webp?v=1" alt="Tacos Carmelita: órdenes abiertas con indicador de color por estado" loading="lazy"><img src="img/misiones/tacos-carmelita/carm-3.webp?v=1" alt="Tacos Carmelita: vista de cocina con comandas por imprimir y en preparación" loading="lazy"><img src="img/misiones/tacos-carmelita/carm-4.webp?v=1" alt="Tacos Carmelita: cobro con cálculo de cambio y billetes rápidos" loading="lazy"><img src="img/misiones/tacos-carmelita/carm-5.webp?v=1" alt="Tacos Carmelita: reportes de ventas, ventas por hora y por método de pago" loading="lazy"><img src="img/misiones/tacos-carmelita/carm-6.webp?v=1" alt="Tacos Carmelita: catálogo editable con precios, agotados y visibilidad" loading="lazy"><img src="img/misiones/tacos-carmelita/carm-7.webp?v=1" alt="Tacos Carmelita: la misma pantalla de nueva orden en modo oscuro" loading="lazy"><img src="img/misiones/tacos-carmelita/carm-8.webp?v=1" alt="Tacos Carmelita: creación del PIN y del código de papel para recuperar el acceso" loading="lazy"></span><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+      <button class="phone real" type="button" style="--ar:.745;--bgshot:#F7F3EE" aria-label="Ver capturas de Tacos Carmelita en grande"><span class="scr shots"><img data-src="img/misiones/tacos-carmelita/carm-1.webp?v=1" alt="Tacos Carmelita: nueva orden para elegir el tipo de pedido y las mesas libres u ocupadas" class="on" loading="lazy"><img data-src="img/misiones/tacos-carmelita/carm-2.webp?v=1" alt="Tacos Carmelita: órdenes abiertas con indicador de color por estado" loading="lazy"><img data-src="img/misiones/tacos-carmelita/carm-3.webp?v=1" alt="Tacos Carmelita: vista de cocina con comandas por imprimir y en preparación" loading="lazy"><img data-src="img/misiones/tacos-carmelita/carm-4.webp?v=1" alt="Tacos Carmelita: cobro con cálculo de cambio y billetes rápidos" loading="lazy"><img data-src="img/misiones/tacos-carmelita/carm-5.webp?v=1" alt="Tacos Carmelita: reportes de ventas, ventas por hora y por método de pago" loading="lazy"><img data-src="img/misiones/tacos-carmelita/carm-6.webp?v=1" alt="Tacos Carmelita: catálogo editable con precios, agotados y visibilidad" loading="lazy"><img data-src="img/misiones/tacos-carmelita/carm-7.webp?v=1" alt="Tacos Carmelita: la misma pantalla de nueva orden en modo oscuro" loading="lazy"><img data-src="img/misiones/tacos-carmelita/carm-8.webp?v=1" alt="Tacos Carmelita: creación del PIN y del código de papel para recuperar el acceso" loading="lazy"></span><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
       <div>
         <h3>Tortillas a mano y Tacos Carmelita</h3>
         <p class="giro">Taquería y tortillería · Colima</p>
@@ -1140,12 +1161,12 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .cta,
 <section id="como" class="wrap" aria-labelledby="t-como">
   <p class="kicker">CÓMO TRABAJO</p>
   <h2 id="t-como">Simple, de principio a fin</h2>
-  <img class="deco-medio" src="img/decoracion/perg-medio.webp" alt="" aria-hidden="true">
-  <span class="kunai-lineas"><img class="divk" src="img/ninja/kunai.webp" alt="" aria-hidden="true"></span>
+  <img class="deco-medio" src="img/decoracion/perg-medio.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <span class="kunai-lineas"><img class="divk" src="img/ninja/kunai.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
   <div class="pasos">
-    <div class="paso"><img class="psk" src="img/ninja/sk4.webp" alt="" aria-hidden="true"><img class="pic" src="img/iconos/ic-chat.webp" alt="" aria-hidden="true"><h3>Platicamos tu negocio</h3><p>Me cuentas cómo trabajas hoy y qué te quita tiempo. Sin tecnicismos.</p></div>
-    <div class="paso"><img class="psk" src="img/ninja/sk4.webp" alt="" aria-hidden="true"><img class="pic" src="img/iconos/ic-prototipo.webp" alt="" aria-hidden="true"><h3>Te enseño un prototipo</h3><p>Ves cómo quedaría en tu celular antes de decidir, y lo ajustamos juntos.</p></div>
-    <div class="paso"><img class="psk" src="img/ninja/sk4.webp" alt="" aria-hidden="true"><img class="pic" src="img/iconos/ic-chart.webp" alt="" aria-hidden="true"><h3>Lo publicamos y te capacito</h3><p>Lo dejo funcionando, te enseño a usarlo y te acompaño después.</p></div>
+    <div class="paso"><img class="psk" src="img/ninja/sk4.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="pic" src="img/iconos/ic-chat.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><h3>Platicamos tu negocio</h3><p>Me cuentas cómo trabajas hoy y qué te quita tiempo. Sin tecnicismos.</p></div>
+    <div class="paso"><img class="psk" src="img/ninja/sk4.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="pic" src="img/iconos/ic-prototipo.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><h3>Te enseño un prototipo</h3><p>Ves cómo quedaría en tu celular antes de decidir, y lo ajustamos juntos.</p></div>
+    <div class="paso"><img class="psk" src="img/ninja/sk4.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="pic" src="img/iconos/ic-chart.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><h3>Lo publicamos y te capacito</h3><p>Lo dejo funcionando, te enseño a usarlo y te acompaño después.</p></div>
   </div>
 </section>
 
@@ -1153,7 +1174,7 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .cta,
 <section id="quien" class="wrap" aria-labelledby="t-quien">
   <p class="kicker">QUIÉN SOY</p>
   <h2 id="t-quien">El ninja detrás del código</h2>
-  <span class="kunai-lineas"><img class="divk" src="img/ninja/kunai.webp" alt="" aria-hidden="true"></span>
+  <span class="kunai-lineas"><img class="divk" src="img/ninja/kunai.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
   <div class="quien">
     <div class="q-gar picado dm-only" aria-hidden="true"><div class="tira" data-n="5"></div></div>
     <span class="q-luces dm-only" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -1161,7 +1182,7 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .cta,
     <span class="q-mono dm-only" aria-hidden="true"></span>
     <svg class="q-mono-mo dm-only" viewBox="0 0 120 104" aria-hidden="true"><defs><linearGradient id="qSat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2545C"/><stop offset=".45" stop-color="#C81E28"/><stop offset="1" stop-color="#6A0A10"/></linearGradient><linearGradient id="qSat2" x1="0" x2="1"><stop offset="0" stop-color="#7A0C12"/><stop offset=".5" stop-color="#E0313A"/><stop offset="1" stop-color="#7A0C12"/></linearGradient></defs><path d="M55 52 34 100l9-5 6 9 13-50Z" fill="url(#qSat2)"/><path d="M65 52l21 48-9-5-6 9-13-50Z" fill="url(#qSat2)"/><path d="M60 46C40 18 6 8 4 30c-2 22 32 28 56 16Z" fill="url(#qSat)"/><path d="M60 46c20-28 54-38 56-16 2 22-32 28-56 16Z" fill="url(#qSat)"/><path d="M60 46C46 30 22 22 18 32c-2 9 22 16 42 14Z" fill="#000" opacity=".28"/><path d="M60 46c14-16 38-24 42-14 2 9-22 16-42 14Z" fill="#000" opacity=".28"/><path d="M10 24c6-10 26-6 40 8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".35"/><path d="M110 24c-6-10-26-6-40 8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".35"/><rect x="49" y="35" width="22" height="22" rx="7" fill="url(#qSat2)"/><rect x="53" y="38" width="8" height="4" rx="2" fill="#fff" opacity=".35"/></svg>
     <div class="q-av">
-      <div class="fuego chico"><span class="fl f1"></span><span class="fl f2"></span><span class="fl f3"></span><span class="fl f4"></span><span class="fl f5"></span><img class="av-q" src="img/marca/avatar.webp" width="200" height="200" alt="Avatar de Shinobi Dev" data-dm-swap></div>
+      <div class="fuego chico"><span class="fl f1"></span><span class="fl f2"></span><span class="fl f3"></span><span class="fl f4"></span><span class="fl f5"></span><img class="av-q" src="img/marca/avatar.webp" width="200" height="200" alt="Avatar de Shinobi Dev" data-dm-swap loading="lazy" decoding="async"></div>
       <p class="cred">Ingeniero en Informática con cédula profesional</p>
     </div>
     <div class="q-txt">
@@ -1257,10 +1278,11 @@ if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then
 // Tu número de WhatsApp (10 dígitos, solo números). Al ponerlo aparece el botón.
 const WHATSAPP='3123266510';
 const WA_TXT='Hola Max, vi tu página de Shinobi Dev y quiero cotizar sin compromiso un proyecto para mi negocio.';
-const WA_URL=WHATSAPP?'https://wa.me/52'+WHATSAPP+'?text='+encodeURIComponent(WA_TXT):'';
-document.querySelectorAll('.wa-op').forEach(a=>{a.href='https://wa.me/52'+WHATSAPP+'?text='+encodeURIComponent('Hola Max, vi tu página de Shinobi Dev y '+a.dataset.msg)});
+let WA_URL='';
+function ponWA(){if(!WHATSAPP)return;WA_URL='https://wa.me/52'+WHATSAPP+'?text='+encodeURIComponent(t(WA_TXT));document.querySelectorAll('.js-wa').forEach(a=>a.href=WA_URL);document.querySelectorAll('.wa-op').forEach(a=>{a.href='https://wa.me/52'+WHATSAPP+'?text='+encodeURIComponent(t('Hola Max, vi tu página de Shinobi Dev y '+a.dataset.msg))})}
+ponWA();
 (function(){const c=document.getElementById('waCard');if(!c)return;const b=c.querySelector('.wa-head');b.addEventListener('click',()=>{const o=c.classList.toggle('abierto');b.setAttribute('aria-expanded',o)})})();
-if(WHATSAPP){document.querySelectorAll('.js-wa').forEach(a=>{a.href=WA_URL;a.hidden=false});document.getElementById('telTxt').hidden=false}
+if(WHATSAPP){document.querySelectorAll('.js-wa').forEach(a=>{a.hidden=false});document.getElementById('telTxt').hidden=false}
 document.getElementById('anio').textContent=new Date().getFullYear();
 
 // ===== Modo terminal (easter egg) =====
@@ -1286,16 +1308,17 @@ const CMD={
   sudo:()=>'Buen intento. Un shinobi no necesita permisos de administrador. 🥷',
   '619':()=>'👀 Easter egg encontrado. Saludos, ninja.'
 };
+CMD.launch=CMD.lanzar;CMD.services=CMD.servicios;CMD.contact=CMD.contacto;CMD['ls missions']=CMD['ls misiones'];
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function print(html){out.insertAdjacentHTML('beforeend',html+'\n');out.scrollTop=out.scrollHeight}
+function print(html){out.insertAdjacentHTML('beforeend',t(html)+'\n');out.scrollTop=out.scrollHeight}
 function run(raw){
   const c=raw.trim().toLowerCase().replace(/\s+/g,' ');
   print('<span class="c">&gt;_</span> '+esc(raw));
   if(!c)return;
   if(c==='clear'){out.innerHTML='';return}
   if(c==='exit'){cerrarTerm();return}
-  if(c.startsWith('cat ')){const k=c.slice(4);print(MIS[k]||'No existe la misión "'+esc(k)+'". Prueba con colorado, arreola, beto, markaforense, laundry, carmelita, conceptos o sdshop.');return}
-  print(CMD[c]?CMD[c]():'Comando no encontrado: '+esc(c)+'. Escribe <span class="c">help</span>.');
+  if(c.startsWith('cat ')){const k=c.slice(4);print(MIS[k]||(LANG==='en'?'No mission called "'+esc(k)+'". Try colorado, arreola, beto, markaforense, laundry, carmelita, conceptos or sdshop.':'No existe la misión "'+esc(k)+'". Prueba con colorado, arreola, beto, markaforense, laundry, carmelita, conceptos o sdshop.'));return}
+  print(CMD[c]?CMD[c]():(LANG==='en'?'Command not found: '+esc(c)+'. Type <span class="c">help</span>.':'Comando no encontrado: '+esc(c)+'. Escribe <span class="c">help</span>.'));
 }
 let ultimo=null;
 function ajusta(){const v=window.visualViewport;if(!v||term.hidden)return;term.style.top=v.offsetTop+'px';term.style.height=v.height+'px'}
@@ -1324,12 +1347,13 @@ document.getElementById('tf').addEventListener('submit',e=>{e.preventDefault();r
 
 // ===== Texto que se escribe en la portada =====
 (function(){const el=document.getElementById('typ');if(!el)return;const frases=['menús con pedidos por WhatsApp','apps para vender en ruta','cajas para tu mostrador','sistemas a la medida'];
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=frases[0];return}
-let i=0,j=0,borra=false;(function paso(){const f=frases[i];el.textContent=f.slice(0,j);if(!borra&&j<f.length){j++;setTimeout(paso,55)}else if(!borra){borra=true;setTimeout(paso,1600)}else if(j>0){j--;setTimeout(paso,25)}else{borra=false;i=(i+1)%frases.length;setTimeout(paso,300)}})();})();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=t(frases[0]);document.addEventListener('idioma',()=>{el.textContent=t(frases[0])});return}
+let i=0,j=0,borra=false;(function paso(){const f=t(frases[i]);el.textContent=f.slice(0,j);if(!borra&&j<f.length){j++;setTimeout(paso,55)}else if(!borra){borra=true;setTimeout(paso,1600)}else if(j>0){j--;setTimeout(paso,25)}else{borra=false;i=(i+1)%frases.length;setTimeout(paso,300)}})();})();
 
 // ===== Pergaminos =====
 const reducido=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function abrirPerg(pg,abrir){
+  if(abrir)pg.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')});
   const b=pg.querySelector('.perg-cab'),pa=pg.querySelector('.papel');
   if(pg.classList.contains('abierto')===abrir)return;
   b.setAttribute('aria-expanded',abrir);
@@ -1424,14 +1448,14 @@ function bombaHumo(destino){
       h.style.left=x+'px';h.style.top=y+'px';fx.appendChild(h);
       h.animate([{transform:`scale(.15) rotate(${r}deg) scaleX(${fl})`,opacity:0},{transform:`scale(1) rotate(${r+15}deg) scaleX(${fl})`,opacity:.95,offset:.3},{transform:`scale(1.25) rotate(${r+25}deg) scaleX(${fl})`,opacity:.9,offset:.75},{transform:`scale(1.45) rotate(${r+35}deg) scaleX(${fl})`,opacity:0}],{duration:2400,delay:n*90,easing:'ease-out',fill:'both'})}
     const im=document.createElement('img');im.className='ninjafx';im.src=document.querySelector('.nav .mini img').src;im.alt='';fx.appendChild(im);
-    const m=document.createElement('div');m.className='msg';m.textContent='¡Técnica de transporte: WhatsApp!';fx.appendChild(m);
+    const m=document.createElement('div');m.className='msg';m.textContent=t('¡Técnica de transporte: WhatsApp!');fx.appendChild(m);
   };
   setTimeout(()=>{window.location.href=destino},2900);setTimeout(()=>{limpiaFx();fx.style.cssText=''},3500);
 }
 function mensajero(destino){
   fx.hidden=false;fx.style.setProperty('--fxd','1.5s');fx.innerHTML='<div class="velo"></div>';
   const k=new Image();k.src='img/ninja/kunai-msg.webp';k.className='kmsg';fx.appendChild(k);
-  const m=document.createElement('div');m.className='msg';m.textContent='Enviando mensajero ninja…';fx.appendChild(m);
+  const m=document.createElement('div');m.className='msg';m.textContent=t('Enviando mensajero ninja…');fx.appendChild(m);
   const w=window.innerWidth,h=window.innerHeight;
   k.animate([{transform:`translate(-300px,${h*.4}px) rotate(-12deg)`},{transform:`translate(${w/2-130}px,${h*.4}px) rotate(0deg)`,offset:.55},{transform:`translate(${w/2-120}px,${h*.4-6}px) rotate(3deg)`}],{duration:800,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'});
   setTimeout(()=>{window.location.href=destino},1200);setTimeout(()=>{limpiaFx();fx.style.cssText=''},1700);
@@ -1451,7 +1475,7 @@ const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const A=n=>'img/temporadas/navidad/'+n;
 // ---- guirnaldas: base apagada + foquitos encima que se encienden en serie
 const GAR=[1,4,2,5,3,4,1,5,2];
-function guirnalda(i){const g=GAR[i%GAR.length];return `<span class="gar" style="--d:${(i*.35).toFixed(2)}s"><img src="${A('nav-gar'+g+'-off.webp')}" alt=""><img class="on" src="${A('nav-gar'+g+'-luz.webp')}" alt=""></span>`}
+function guirnalda(i){const g=GAR[i%GAR.length];return `<span class="gar" style="--d:${(i*.35).toFixed(2)}s"><img src="${A('nav-gar'+g+'-off.webp')}" alt="" loading="lazy" decoding="async"><img class="on" src="${A('nav-gar'+g+'-luz.webp')}" alt="" loading="lazy" decoding="async"></span>`}
 document.querySelectorAll('.picado .tira').forEach(t=>{const n=+t.dataset.n||9;let h='';for(let i=0;i<n;i++)h+=guirnalda(i+(n===9?3:0));t.innerHTML=h;
   t.querySelectorAll('.gar').forEach(s=>s.addEventListener('click',()=>lluvia(10,s.getBoundingClientRect())));});
 // ---- renos a los lados de la portada
@@ -1460,11 +1484,11 @@ document.querySelectorAll('[data-calaca]').forEach((b,k)=>{ir=k?2:0;b.innerHTML=
 // ---- escena de abajo: pinos, regalos, nochebuena, galleta, chocolate y 5 velas
 const of=document.querySelector('.ofrenda');
 if(of){const seq=['nieve','pino3','v1','regalo1','pino2','v2','nochebuena','v3','galleta','regalo3','v1','chocolate','pino1','v2','regalo5'];let h='';
-  seq.forEach(x=>{if(x[0]==='v'){const n=x[1];h+=`<button class="vela" type="button" aria-pressed="false" aria-label="Encender vela"><img src="${A('nav-vela'+n+'.webp')}" alt=""><img class="fuego-v" src="${A('nav-llama'+n+'.webp')}" alt=""></button>`}
-    else if(x.startsWith('pino'))h+=`<img class="pino ${x}" src="${A('nav-'+x+'.webp')}" alt="">`;else h+=`<img class="obj ${x}" src="${A('nav-'+x+'.webp')}" alt="">`});
+  seq.forEach(x=>{if(x[0]==='v'){const n=x[1];h+=`<button class="vela" type="button" aria-pressed="false" aria-label="Encender vela"><img src="${A('nav-vela'+n+'.webp')}" alt="" loading="lazy" decoding="async"><img class="fuego-v" src="${A('nav-llama'+n+'.webp')}" alt="" loading="lazy" decoding="async"></button>`}
+    else if(x.startsWith('pino'))h+=`<img class="pino ${x}" src="${A('nav-'+x+'.webp')}" alt="" loading="lazy" decoding="async">`;else h+=`<img class="obj ${x}" src="${A('nav-'+x+'.webp')}" alt="" loading="lazy" decoding="async">`});
   of.innerHTML=h;
   of.querySelectorAll('.vela').forEach((v,i)=>{if(i%2===0)v.classList.add('on');
-    const marca=()=>{const on=v.classList.contains('on');v.setAttribute('aria-pressed',on);v.setAttribute('aria-label',on?'Apagar vela':'Encender vela')};marca();
+    const marca=()=>{const on=v.classList.contains('on');v.setAttribute('aria-pressed',on);v.setAttribute('aria-label',t(on?'Apagar vela':'Encender vela'))};marca();
     v.addEventListener('click',e=>{e.stopPropagation();v.classList.toggle('on');marca()})});}
 // ---- nieve mezclada con copos ninja
 const caja=document.getElementById('petalos');let activos=[];
@@ -1500,14 +1524,14 @@ const VERSOS=[
  ['General','Los duendes llevaban en libreta<br>los regalos por entregar;','ahora con su punto de venta<br>saben cuántos van a sobrar.']];
 const orden=VERSOS.map((_,i)=>i).sort(()=>Math.random()-.5);
 let iv=0,filtro=null,origen=null;const md=document.querySelector('.verso'),cu=md.querySelector('.cuerpo');
-function verso(){let v;if(filtro){const l=VERSOS.filter(x=>x[0]===filtro);v=l[iv%l.length]}else v=VERSOS[orden[iv%orden.length]];iv++;cu.innerHTML=`<p class="tema">${v[0]}</p><p class="v">${v[1]}</p><p class="v">${v[2]}</p>`}
+function verso(){let v;if(filtro){const l=VERSOS.filter(x=>x[0]===filtro);v=l[iv%l.length]}else v=VERSOS[orden[iv%orden.length]];iv++;cu.innerHTML=`<p class="tema">${v[0]}</p><p class="v">${t(v[1])}</p><p class="v">${t(v[2])}</p>`}
 function abre(b,proy){origen=b;filtro=proy||null;verso();md.hidden=false;md.querySelector('.otra').focus()}
 function cierra(){md.hidden=true;origen&&origen.focus()}
 document.querySelectorAll('[data-calaca]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();b.classList.remove('tiembla');void b.offsetWidth;b.classList.add('tiembla');setTimeout(()=>{b.innerHTML=renoImg()},250);lluvia(12,b.getBoundingClientRect());setTimeout(()=>abre(b),350)}));
 md.querySelector('.otra').onclick=verso;md.querySelector('.x').onclick=cierra;md.addEventListener('click',e=>{if(e.target===md)cierra()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!md.hidden)cierra()});
 // ---- regalos de los negocios (sección y colgando de las guirnaldas)
-document.querySelectorAll('[data-proy] .cn-img').forEach(s=>{const b=s.closest('[data-proy]');s.innerHTML=`<img src="${A('nav-regalo'+(((+b.dataset.img-1)%5)+1)+'.webp')}" alt="">`});
+document.querySelectorAll('[data-proy] .cn-img').forEach(s=>{const b=s.closest('[data-proy]');s.innerHTML=`<img src="${A('nav-regalo'+(((+b.dataset.img-1)%5)+1)+'.webp')}" alt="" loading="lazy" decoding="async">`});
 document.querySelectorAll('.cn,.calaca-colg').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();lluvia(10,b.getBoundingClientRect());abre(b,b.dataset.proy)}));
 // ---- aviso, avatares e interruptor
 
@@ -1518,6 +1542,50 @@ const sw=document.querySelector('.dm-switch');sw.setAttribute('aria-pressed',doc
 sw.addEventListener('click',()=>{const on=document.body.classList.toggle('dm');sw.setAttribute('aria-pressed',on);avatares();if(on)lluvia(30)});
 setTimeout(()=>lluvia(26),600);
 })();
+</script>
+<script>
+/* ===== Idioma (ES/EN) ===== */
+var I18W=(function(){
+var INL={B:1,STRONG:1,EM:1,I:1,BR:1,SMALL:1,SPAN:1,A:1,CODE:1,U:1,S:1,SUP:1,SUB:1,MARK:1,ABBR:1,TIME:1,Q:1};
+var ATR=['alt','aria-label','title','placeholder'];
+var L=/[A-Za-zÁÉÍÓÚáéíóúÑñ]{2}/;
+function N(s){return s.replace(/\s+/g,' ').trim()}
+function attrs(e){for(var i=0;i<ATR.length;i++){var v=e.getAttribute(ATR[i]);if(v&&L.test(v))return true}return false}
+function inl(e){for(var c=e.firstElementChild;c;c=c.nextElementSibling){if(!INL[c.tagName]||c.id||/(^|\s)js-/.test(c.className)||attrs(c)||!inl(c))return false}return true}
+function skip(e){return e.tagName==='SCRIPT'||e.tagName==='STYLE'||e.tagName==='NOSCRIPT'||e.tagName==='TEMPLATE'||e.namespaceURI==='http://www.w3.org/2000/svg'||e.id==='out'||e.id==='typ'||e.hasAttribute('data-noi18n')}
+function walk(root,f){var st=[root];while(st.length){var e=st.pop();if(skip(e))continue;
+  for(var i=0;i<ATR.length;i++){var v=e.getAttribute(ATR[i]);if(v&&L.test(v))f('a',e,ATR[i])}
+  if(e.tagName==='A'&&/^mailto:/.test(e.getAttribute('href')||''))f('h',e,'href');
+  var txt=false;for(var n=e.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&/\S/.test(n.data)){txt=true;break}
+  if(txt&&e!==document.body&&inl(e)){f('u',e);continue}
+  for(n=e.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&L.test(n.data))f('t',n);
+  for(var c=e.lastElementChild;c;c=c.previousElementSibling)st.push(c);
+}}
+return {walk:walk,N:N};
+})();
+(function(){
+const btn=document.getElementById('langSw');let orig=[];
+const HEAD=[['title'],['meta[name=description]','content'],['meta[property="og:title"]','content'],['meta[property="og:description"]','content']];
+function aplicar(){I18W.walk(document.body,(k,n,a)=>{let o,v;
+  if(k==='u'){o=n.innerHTML;v=EN[I18W.N(o)];if(v!=null){orig.push([n,'u',o]);n.innerHTML=v}}
+  else if(k==='t'){o=n.data;v=EN[I18W.N(o)];if(v!=null){orig.push([n,'t',o]);const m=o.match(/^(\s*)[\s\S]*?(\s*)$/);n.data=m[1]+v+m[2]}}
+  else{o=n.getAttribute(a);v=EN[o];if(v!=null){orig.push([n,a,o]);n.setAttribute(a,v)}}});
+  HEAD.forEach(([q,a])=>{const e=document.querySelector(q);if(!e)return;const o=a?e.getAttribute(a):e.textContent,v=EN[o];if(v!=null){orig.push([e,a||'u',o]);a?e.setAttribute(a,v):e.textContent=v}})}
+function revertir(){for(let i=orig.length-1;i>=0;i--){const [n,k,o]=orig[i];if(k==='u')n.innerHTML=o;else if(k==='t')n.data=o;else n.setAttribute(k,o)}orig=[]}
+function cargarEN(cb){if(window.EN)return cb();const sc=document.createElement('script');sc.src='i18n-en.js?v=1';sc.onload=cb;sc.onerror=()=>{LANG='es';ui()};document.head.appendChild(sc)}
+function ui(){const en=LANG==='en';document.documentElement.lang=en?'en':'es-MX';btn.querySelector('b').textContent=en?'EN':'ES';btn.querySelector('small').textContent=en?'/ ES':'/ EN';btn.setAttribute('aria-label',en?'Cambiar a español':'Switch to English');if(typeof ponWA==='function')ponWA();document.dispatchEvent(new Event('idioma'))}
+function poner(l,gira){if(gira&&!matchMedia('(prefers-reduced-motion: reduce)').matches)btn.querySelector('svg').animate([{transform:'rotate(0)'},{transform:'rotate(540deg)'}],{duration:700,easing:'cubic-bezier(.2,.7,.2,1)'});
+  if(l==='en'){cargarEN(()=>{if(LANG==='en'&&orig.length)return ui();LANG='en';aplicar();ui()})}else{LANG='es';revertir();ui()}}
+btn.addEventListener('click',()=>{const l=LANG==='en'?'es':'en';try{localStorage.setItem('lang',l)}catch(e){}poner(l,true)});
+if(LANG==='en'){LANG='es';poner('en')}
+// el shuriken solo gira cuando el botón está en pantalla y la pestaña está a la vista
+const vivo=()=>btn.classList.toggle('vivo',!document.hidden);vivo();document.addEventListener('visibilitychange',vivo);
+if('IntersectionObserver' in window){new IntersectionObserver(e=>btn.classList.toggle('vivo',e[0].isIntersecting&&!document.hidden)).observe(btn)}
+})();
+/* ===== Rendimiento: las animaciones (luces, velas, renos, guirnaldas…) solo corren en lo que está en pantalla ===== */
+(function(){if(!('IntersectionObserver' in window))return;
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('fuera',!e.isIntersecting)),{rootMargin:'150px 0px'});
+document.querySelectorAll('body > header, main > section, main > div, main > aside, body > section, body > footer, .picado, .picado-sec').forEach(el=>io.observe(el));})();
 </script>
 </body>
 </html>
