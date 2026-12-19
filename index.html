@@ -253,6 +253,60 @@ section{padding:80px 0 0;position:relative}
 .qr .qcode{position:absolute;left:50%;top:52%;width:46%;height:auto;transform:translate(-50%,-50%);border-radius:4px;mix-blend-mode:multiply}
 .qr span{display:block;margin-top:6px;color:#C3CAD0;font-size:12px;font-weight:700}
 @media (max-width:760px){.contacto .wrap{grid-template-columns:1fr}.qr{justify-self:start;width:150px}}
+/* redes */
+.redes{grid-column:1/-1;margin-top:8px;padding-top:30px;border-top:1px solid rgba(195,202,208,.14)}
+.redes-t{font-family:var(--wm,'Chakra Petch');font-size:clamp(20px,2.6vw,26px);margin:0 0 6px}
+.redes-d{color:#C3CAD0;margin:0 0 20px;max-width:60ch}
+.redes ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.redes li{display:flex}
+.red{width:100%;--c1:#2F8CFF;--c2:#1858BE;position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center;padding:18px 20px;border-radius:16px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(195,202,208,.16);color:#fff;text-decoration:none;overflow:hidden;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.red::after{content:"";position:absolute;inset:auto -30% -60% auto;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,var(--c1),transparent 70%);opacity:.16;transition:opacity .25s ease;pointer-events:none}
+.red:hover,.red:focus-visible{transform:translateY(-3px);border-color:var(--c1);box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 1px var(--c1) inset}
+.red:hover::after,.red:focus-visible::after{opacity:.34}
+.red:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.red-ic{position:relative;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 8px 20px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.3)}
+.red-ic svg{width:34px;height:34px}
+.red-ic .sk{position:absolute;right:-7px;bottom:-7px;width:22px;height:22px;color:#C3CAD0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6));transition:transform .6s ease}
+.red-ic .sk{fill:currentColor;--hole:var(--c2)}
+.red::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--c1),var(--c2));opacity:.85}
+.red:hover .red-ic .sk,.red:focus-visible .red-ic .sk{transform:rotate(360deg)}
+.red-tx{min-width:0}
+.red-red{display:block;font-size:13px;font-weight:700;color:#C3CAD0}
+.red-user{display:block;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:clamp(20px,2.2vw,24px);letter-spacing:.01em;line-height:1.15;overflow-wrap:anywhere}
+.red-que{display:block;margin-top:4px;font-size:13.5px;line-height:1.4;color:#A9B2BC}
+.red.ig{--c1:#E1306C;--c2:#833AB4}
+.red.ig .red-ic{background:radial-gradient(circle at 30% 110%,#FFD166 0%,#F77737 25%,#E1306C 55%,#833AB4 85%)}
+.red.fb{--c1:#1877F2;--c2:#0B4FB3}
+.red.tt{--c1:#25F4EE;--c2:#FE2C55}
+.red.tt .red-ic{background:#07080B;border:1px solid rgba(255,255,255,.16)}
+.red.tt .red-ic svg{filter:drop-shadow(-2px -1px 0 #25F4EE) drop-shadow(2px 1px 0 #FE2C55)}
+.redes .wa-li{grid-column:1/-1}
+.red.wa{--c1:#25D366;--c2:#128C7E;display:block;padding:0}
+.red.wa .red-ic{background:linear-gradient(135deg,#25D366,#128C7E)}
+.wa-head{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr) 28px;gap:16px;align-items:center;padding:18px 20px;border-radius:16px}
+.wa-head:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.wa-chev{width:12px;height:12px;border-right:2.5px solid #C3CAD0;border-bottom:2.5px solid #C3CAD0;transform:rotate(45deg);justify-self:center;margin-top:-6px;transition:transform .3s ease}
+.red.wa.abierto .wa-chev{transform:rotate(-135deg);margin-top:6px}
+.red.wa.abierto{border-color:var(--c1)}
+.red.wa:hover{transform:none}
+.wa-ops{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.red.wa.abierto .wa-ops{grid-template-rows:1fr}
+.wa-ops>div{overflow:hidden;padding:0 20px;visibility:hidden;transition:visibility 0s .35s}
+.red.wa.abierto .wa-ops>div{visibility:visible;transition:none}
+.red.wa.abierto .wa-ops>div{padding-bottom:20px}
+.wa-ayuda{margin:0 0 10px;font-size:13px;font-weight:700;color:#C3CAD0}
+.wa-ops ul{display:flex;flex-wrap:wrap;gap:10px;grid-template-columns:none}
+.wa-op{display:inline-block;padding:10px 16px;border-radius:18px 18px 18px 4px;background:#DCF8C6;color:#0B141A;font-weight:600;font-size:14.5px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.35);transition:transform .2s ease,background .2s ease}
+.wa-op:hover,.wa-op:focus-visible{background:#25D366;transform:translateY(-2px)}
+.wa-op:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-width:620px){.wa-op{width:100%}.wa-ops li{width:100%}}
+@media (prefers-reduced-motion:reduce){.wa-ops,.wa-chev,.wa-op{transition:none}}
+@media (max-width:900px){.redes ul{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.red,.red-ic .sk{transition:none}.red:hover .red-ic .sk{transform:none}}
+body.dm .redes{border-top-color:rgba(246,223,155,.22)}
+body.dm .redes-t{color:#F6DF9B}
+body.dm .red{border-color:rgba(212,175,55,.3);background:linear-gradient(160deg,rgba(246,223,155,.07),rgba(255,255,255,.015))}
+body.dm .red-ic .sk{color:#F6DF9B}
 footer{position:relative;background:var(--negro);color:#7C8592;font-size:14px;padding:22px 0 30px;border-top:1px solid #161B23}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 footer b{color:#C3CAD0;font-family:var(--wm)}
@@ -1161,6 +1215,19 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .cta,
       </div>
     </div>
     <div class="qr"><img class="qcol" src="img/decoracion/perg-colgante.webp" alt="" aria-hidden="true"><img class="qcode" src="img/marca/qr.webp?v=3" width="110" height="110" alt="Código QR de Shinobi Dev"><span>Escanea y compárteme</span></div>
+    <div class="redes">
+      <h3 class="redes-t">Escríbeme o sígueme en redes</h3>
+      <p class="redes-d">Mándame un mensaje directo o sigue cómo avanza cada misión, con capturas de los sistemas y consejos para que la tecnología trabaje para tu negocio.</p>
+      <ul>
+      <li class="wa-li"><div class="red wa" id="waCard">
+        <button class="wa-head" type="button" aria-expanded="false" aria-controls="waOps"><span class="red-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.8-.4-1.6-.9-2.3-1.6-.6-.6-1.1-1.3-1.4-2-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.4-.9 2.2.1 1 .5 1.9 1.1 2.7 1.1 1.6 2.4 2.9 4.1 3.7 1.5.7 2.3.7 3.1.6.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3Z"/></svg><svg class="sk" viewBox="0 0 24 24" aria-hidden="true"><use href="#shuriken"/></svg></span><span class="red-tx"><span class="red-red">WhatsApp</span><span class="red-user">312 326 6510</span><span class="red-que">Toca y elige qué mensaje mandarme. Te abre el chat directo conmigo.</span></span><span class="wa-chev" aria-hidden="true"></span></button>
+        <div class="wa-ops" id="waOps"><div><p class="wa-ayuda">¿Sobre qué quieres platicar?</p><ul><li><a class="wa-op js-wa2" href="#" data-msg="quiero cotizar una página web para mi negocio." target="_blank" rel="noopener">Cotizar una página web</a></li><li><a class="wa-op js-wa2" href="#" data-msg="me interesa un menú digital con pedidos por WhatsApp." target="_blank" rel="noopener">Menú con pedidos</a></li><li><a class="wa-op js-wa2" href="#" data-msg="me interesa un punto de venta o un sistema para mi negocio." target="_blank" rel="noopener">Punto de venta o sistema</a></li><li><a class="wa-op js-wa2" href="#" data-msg="necesito mantenimiento o reparación de una computadora." target="_blank" rel="noopener">Mantenimiento de equipo</a></li><li><a class="wa-op js-wa2" href="#" data-msg="tengo una idea para mi negocio y quiero platicarla contigo." target="_blank" rel="noopener">Otra idea</a></li></ul></div></div>
+      </div></li>
+      <li><a class="red ig" href="https://www.instagram.com/shinobi.devmx" target="_blank" rel="noopener" aria-label="Instagram de Shinobi Dev: @shinobi.devmx"><span class="red-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg><svg class="sk" viewBox="0 0 24 24" aria-hidden="true"><use href="#shuriken"/></svg></span><span class="red-tx"><span class="red-red">Instagram</span><span class="red-user">@shinobi.devmx</span><span class="red-que">Capturas y avances de cada misión.</span></span></a></li>
+      <li><a class="red tt" href="https://www.tiktok.com/@shinobi.devmx" target="_blank" rel="noopener" aria-label="TikTok de Shinobi Dev: @shinobi.devmx"><span class="red-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16.3 3c.4 2.2 1.8 3.7 4 3.9v3.1a7.3 7.3 0 0 1-4-1.2v6.1A6 6 0 1 1 10.3 9v3.2a2.8 2.8 0 1 0 2.9 2.8V3h3.1Z"/></svg><svg class="sk" viewBox="0 0 24 24" aria-hidden="true"><use href="#shuriken"/></svg></span><span class="red-tx"><span class="red-red">TikTok</span><span class="red-user">@shinobi.devmx</span><span class="red-que">Videos cortos: así se arma un sistema.</span></span></a></li>
+      <li><a class="red fb" href="https://www.facebook.com/share/1HLeXVVkqh/" target="_blank" rel="noopener" aria-label="Facebook de Shinobi Dev"><span class="red-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M13.6 21.5v-7.7h2.6l.4-3h-3V8.9c0-.9.3-1.5 1.5-1.5h1.6V4.7c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6v7.7h3.1Z"/></svg><svg class="sk" viewBox="0 0 24 24" aria-hidden="true"><use href="#shuriken"/></svg></span><span class="red-tx"><span class="red-red">Facebook</span><span class="red-user">Shinobi Dev</span><span class="red-que">Novedades y tips para negocios.</span></span></a></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -1191,6 +1258,8 @@ if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then
 const WHATSAPP='3123266510';
 const WA_TXT='Hola Max, vi tu página de Shinobi Dev y quiero cotizar sin compromiso un proyecto para mi negocio.';
 const WA_URL=WHATSAPP?'https://wa.me/52'+WHATSAPP+'?text='+encodeURIComponent(WA_TXT):'';
+document.querySelectorAll('.wa-op').forEach(a=>{a.href='https://wa.me/52'+WHATSAPP+'?text='+encodeURIComponent('Hola Max, vi tu página de Shinobi Dev y '+a.dataset.msg)});
+(function(){const c=document.getElementById('waCard');if(!c)return;const b=c.querySelector('.wa-head');b.addEventListener('click',()=>{const o=c.classList.toggle('abierto');b.setAttribute('aria-expanded',o)})})();
 if(WHATSAPP){document.querySelectorAll('.js-wa').forEach(a=>{a.href=WA_URL;a.hidden=false});document.getElementById('telTxt').hidden=false}
 document.getElementById('anio').textContent=new Date().getFullYear();
 
