@@ -558,6 +558,22 @@ body.nav-oculta .nav{transform:translateY(-100%)}
 body.desplazando .flota.ver{opacity:0;transform:translateY(24px) scale(.92);pointer-events:none}
 .nav .mini{white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.nav{transition:none}}
+/* Servicios: beneficios en viñetas */
+.benef{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;max-width:860px}
+.benef li{display:flex;gap:12px;align-items:flex-start}
+.benef svg{flex:none;width:22px;height:22px;margin-top:3px;color:var(--azul);fill:currentColor;--hole:var(--bg);transition:transform .5s}
+.benef li:hover svg{transform:rotate(90deg)}
+.benef p{margin:0;color:var(--sub);font-size:16px;line-height:1.5}
+.benef b{color:var(--ink);font-weight:800}
+.giro-tira{margin:20px 0 0;max-width:860px;padding:14px 18px;border-left:3px solid var(--azul);background:rgba(47,140,255,.08);border-radius:0 12px 12px 0;color:var(--sub);font-size:16px;line-height:1.5}
+.giro-tira b{color:var(--ink)}
+.giro-tira a{display:inline-block;margin-top:4px;color:var(--azul);font-weight:800;text-decoration:none;border-bottom:1px solid currentColor}
+body.dm .benef svg{color:#D4AF37}
+body.dm .giro-tira{border-left-color:#D4AF37;background:linear-gradient(90deg,rgba(184,29,36,.16),rgba(212,175,55,.05))}
+body.dm .giro-tira a{color:#B8860B}
+@media (prefers-color-scheme:dark){body.dm .giro-tira a{color:#F6DF9B}}
+@media (max-width:700px){.benef{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.benef svg{transition:none}}
 /* botón de idioma (shuriken) */
 .lang-sw{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 13px 0 5px;border-radius:999px;background:#111722;border:1.5px solid rgba(195,202,208,.35);color:#fff;font:700 13px/1 'Chakra Petch',sans-serif;letter-spacing:.04em;transition:border-color .3s,background .3s}
 .lang-sw:hover{border-color:var(--azul)}
@@ -838,8 +854,13 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .cta,
   <p class="kicker">SERVICIOS</p>
   <h2 id="t-serv">Tecnología a la medida de tu negocio</h2>
   <span class="kunai-lineas"><img class="divk" src="img/ninja/kunai.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
-  <p class="lead">Herramientas digitales y soporte técnico para que tu negocio venda más y trabaje sin contratiempos: desde la página donde tus clientes piden hasta la computadora de tu mostrador.</p>
-  <p class="lead giro-lead">No importa el giro. Restaurante, tienda, venta en ruta, imprenta o despacho: primero entiendo cómo trabajas y la herramienta se adapta a ti, no al revés.</p>
+  <ul class="benef">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#shuriken"/></svg><p><b>Llega a más clientes</b> con una página que hace fácil encontrar tu negocio y ver lo que ofreces.</p></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#shuriken"/></svg><p><b>Convierte visitas en ventas</b> con una forma clara de pedir, apartar o pedir una cotización.</p></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#shuriken"/></svg><p><b>Ahorra tiempo a tu equipo</b> con tickets que se imprimen solos, inventario al día y reportes sin capturar a mano.</p></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#shuriken"/></svg><p><b>Trabaja sin contratiempos</b> con tus computadoras, impresoras y red en orden: mantenimiento, reparación y cambio de piezas.</p></li>
+  </ul>
+  <p class="giro-tira"><b>Herramientas que se adaptan a cómo trabajas,</b> ya sea restaurante, tienda, venta en ruta, imprenta o despacho. <a href="#contacto">¿Qué te gustaría hacer más fácil? Escríbeme</a></p>
   <div class="grid3 serv4">
     <article class="serv">
       <img class="ic-img" src="img/iconos/ic-menu.webp" alt="" aria-hidden="true" width="72" height="74" loading="lazy" decoding="async">
