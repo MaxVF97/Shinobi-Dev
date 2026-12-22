@@ -945,9 +945,10 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .flot
           <p class="reto"><b>Siguiente fase:</b> sincronización en la nube entre dos o más cajas, menú web público, fotos de producto y terminal bancaria integrada.</p>
           <p class="reto"><b>Detalles técnicos:</b></p>
           <ul class="chips"><li>HTML, CSS y JavaScript sin framework</li><li>PWA con service worker</li><li>Datos locales con IndexedDB</li><li>Códigos Code 128 propios</li><li>Impresión térmica desde el navegador</li><li>Pruebas automatizadas con Playwright</li></ul>
-          <p class="reto"><b>El negocio:</b> S.D. SHOP · Instagram <a href="https://www.instagram.com/s.dshop.88" target="_blank" rel="noopener">@s.dshop.88</a> · WhatsApp 312 106 8493 · Akautlan #193 A, Villa Izcalli, Caxitlán, Colima.</p>
+          <p class="reto"><b>El negocio:</b> S.D. SHOP · Instagram <a href="https://www.instagram.com/s.dshop.88" target="_blank" rel="noopener">@s.dshop.88</a> · WhatsApp 312 106 8493.</p>
           <p class="nota">Las cifras y productos de las capturas son datos de demostración; las fotos son de la instalación en la tienda.</p>
         </details>
+        <p class="reto"><b>Dónde está:</b> Akautlan #193 A, Villa Izcalli Caxitlán, Villa de Álvarez, Colima · <a href="https://www.google.com/maps/search/?api=1&amp;query=S.D.%20SHOP%2C%20Akautlan%20193%2C%20Villa%20Izcalli%20Caxitl%C3%A1n%2C%20Villa%20de%20%C3%81lvarez%2C%20Colima" target="_blank" rel="noopener">Ver en el mapa</a></p>
         <div class="macts"><span class="nota">En uso en la tienda desde diciembre de 2026. Demo a solicitud: pídemela y te la enseño.</span></div>
       </div>
     </div></div></div><span class="rod rod-b" aria-hidden="true"></span></div>
@@ -1026,6 +1027,7 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .flot
           <p class="reto"><b>Detalles técnicos:</b></p>
           <ul class="chips"><li>HTML, CSS y JavaScript sin librerías</li><li>Simulador con canvas</li><li>Recoloreado de piezas en el navegador</li><li>Cotizaciones por WhatsApp</li><li>Opiniones y cotizaciones en Google Sheets</li><li>Dominio propio</li><li>Cloudflare</li></ul>
         </details>
+        <p class="reto"><b>Dónde está:</b> Del Agrarista 59, El Moralete, Colima · <a href="https://www.google.com/maps/search/?api=1&amp;query=Imprenta%20Conceptos%20Gr%C3%A1ficos%2C%20Del%20Agrarista%2059%2C%20El%20Moralete%2C%20Colima" target="_blank" rel="noopener">Ver en el mapa</a></p>
         <div class="macts"><a class="btn pri" href="https://imprentaconceptosgraficos.com" target="_blank" rel="noopener">Ver en vivo</a></div>
       </div>
     </div></div></div><span class="rod rod-b" aria-hidden="true"></span></div>
@@ -1095,6 +1097,7 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .flot
           <ul class="chips"><li>App instalable (PWA)</li><li>Servicio local con SQLite</li><li>Arquitectura local-first</li><li>Impresión ESC/POS de 80 mm</li></ul>
           <p class="nota">Las capturas son del prototipo, con datos y precios de ejemplo.</p>
         </details>
+        <p class="reto"><b>Dónde está:</b> Liceo de Varones 249-B, Bosques del Sur, Colima · <a href="https://www.google.com/maps/search/?api=1&amp;query=Christoff%20TV%20Laundry%20Service%2C%20Liceo%20de%20Varones%20249%2C%20Colima" target="_blank" rel="noopener">Ver en el mapa</a></p>
         <div class="macts"><span class="nota">En desarrollo. Demo del prototipo a solicitud: pídemela y te la enseño.</span></div>
       </div>
     </div></div></div><span class="rod rod-b" aria-hidden="true"></span></div>
@@ -1597,7 +1600,7 @@ function aplicar(){I18W.walk(document.body,(k,n,a)=>{let o,v;
   else{o=n.getAttribute(a);v=EN[o];if(v!=null){orig.push([n,a,o]);n.setAttribute(a,v)}}});
   HEAD.forEach(([q,a])=>{const e=document.querySelector(q);if(!e)return;const o=a?e.getAttribute(a):e.textContent,v=EN[o];if(v!=null){orig.push([e,a||'u',o]);a?e.setAttribute(a,v):e.textContent=v}})}
 function revertir(){for(let i=orig.length-1;i>=0;i--){const [n,k,o]=orig[i];if(k==='u')n.innerHTML=o;else if(k==='t')n.data=o;else n.setAttribute(k,o)}orig=[]}
-function cargarEN(cb){if(window.EN)return cb();const sc=document.createElement('script');sc.src='i18n-en.js?v=3';sc.onload=cb;sc.onerror=()=>{LANG='es';ui()};document.head.appendChild(sc)}
+function cargarEN(cb){if(window.EN)return cb();const sc=document.createElement('script');sc.src='i18n-en.js?v=4';sc.onload=cb;sc.onerror=()=>{LANG='es';ui()};document.head.appendChild(sc)}
 function ui(){const en=LANG==='en';document.documentElement.lang=en?'en':'es-MX';btn.querySelector('b').textContent=en?'EN':'ES';btn.querySelector('small').textContent=en?'/ ES':'/ EN';btn.setAttribute('aria-label',en?'EN / ES: Cambiar a español':'ES / EN: Switch to English');if(typeof ponWA==='function')ponWA();document.dispatchEvent(new Event('idioma'))}
 function poner(l,gira){if(gira&&!matchMedia('(prefers-reduced-motion: reduce)').matches)btn.querySelector('svg').animate([{transform:'rotate(0)'},{transform:'rotate(540deg)'}],{duration:700,easing:'cubic-bezier(.2,.7,.2,1)'});
   if(l==='en'){cargarEN(()=>{if(LANG==='en'&&orig.length)return ui();LANG='en';aplicar();ui()})}else{LANG='es';revertir();ui()}}
