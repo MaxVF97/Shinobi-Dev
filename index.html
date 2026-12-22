@@ -879,6 +879,7 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .flot
         <ul class="chips">
           <li>Pedidos por WhatsApp</li><li>Horarios de entrega</li><li>Agotados desde Google Sheets</li><li>Caja en tablet</li><li>Aviso de cierre por clima</li><li>QR y material impreso</li>
         </ul>
+        <p class="reto"><b>Dónde está:</b> Av. Benito Juárez 1000, Manuel Álvarez, Villa de Álvarez, Colima · <a href="https://maps.app.goo.gl/KAZmRpTcCDtGrvFC7" target="_blank" rel="noopener">Ver en el mapa</a></p>
         <div class="macts"><a class="btn pri" href="https://polloscolorado.pages.dev" target="_blank" rel="noopener">Ver en vivo</a></div>
       </div>
     </div></div></div><span class="rod rod-b" aria-hidden="true"></span></div>
@@ -988,6 +989,7 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .flot
           <ul class="chips"><li>HTML, CSS y JavaScript sin framework</li><li>Cloudflare Workers y D1</li><li>Panel como PWA</li><li>Agente de impresión en Node.js</li><li>Impresión ESC/POS de 80 mm</li></ul>
           <p class="nota">Las capturas son del sitio y el panel reales; los nombres y teléfonos de clientes no se muestran.</p>
         </details>
+        <p class="reto"><b>Dónde está:</b> Calzada del Campesino #107-B, El Moralete, Colima · <a href="https://maps.app.goo.gl/tjDKr2sC6kC2fpDRA" target="_blank" rel="noopener">Ver en el mapa</a></p>
         <div class="macts"><a class="btn pri" href="https://pollosycarnesarreola1.com" target="_blank" rel="noopener">Ver en vivo</a></div>
       </div>
     </div></div></div><span class="rod rod-b" aria-hidden="true"></span></div>
@@ -1595,7 +1597,7 @@ function aplicar(){I18W.walk(document.body,(k,n,a)=>{let o,v;
   else{o=n.getAttribute(a);v=EN[o];if(v!=null){orig.push([n,a,o]);n.setAttribute(a,v)}}});
   HEAD.forEach(([q,a])=>{const e=document.querySelector(q);if(!e)return;const o=a?e.getAttribute(a):e.textContent,v=EN[o];if(v!=null){orig.push([e,a||'u',o]);a?e.setAttribute(a,v):e.textContent=v}})}
 function revertir(){for(let i=orig.length-1;i>=0;i--){const [n,k,o]=orig[i];if(k==='u')n.innerHTML=o;else if(k==='t')n.data=o;else n.setAttribute(k,o)}orig=[]}
-function cargarEN(cb){if(window.EN)return cb();const sc=document.createElement('script');sc.src='i18n-en.js?v=2';sc.onload=cb;sc.onerror=()=>{LANG='es';ui()};document.head.appendChild(sc)}
+function cargarEN(cb){if(window.EN)return cb();const sc=document.createElement('script');sc.src='i18n-en.js?v=3';sc.onload=cb;sc.onerror=()=>{LANG='es';ui()};document.head.appendChild(sc)}
 function ui(){const en=LANG==='en';document.documentElement.lang=en?'en':'es-MX';btn.querySelector('b').textContent=en?'EN':'ES';btn.querySelector('small').textContent=en?'/ ES':'/ EN';btn.setAttribute('aria-label',en?'EN / ES: Cambiar a español':'ES / EN: Switch to English');if(typeof ponWA==='function')ponWA();document.dispatchEvent(new Event('idioma'))}
 function poner(l,gira){if(gira&&!matchMedia('(prefers-reduced-motion: reduce)').matches)btn.querySelector('svg').animate([{transform:'rotate(0)'},{transform:'rotate(540deg)'}],{duration:700,easing:'cubic-bezier(.2,.7,.2,1)'});
   if(l==='en'){cargarEN(()=>{if(LANG==='en'&&orig.length)return ui();LANG='en';aplicar();ui()})}else{LANG='es';revertir();ui()}}
