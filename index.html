@@ -139,6 +139,30 @@ section{padding:80px 0 0;position:relative}
 .contenido .phone{width:210px;height:410px;border-width:8px;border-radius:30px}
 @media (max-width:760px){.contenido{grid-template-columns:1fr;padding:16px 16px 20px}.contenido .phone{margin:0 auto;width:190px;height:370px}}
 
+/* Letrero de cada negocio: dirección y redes con el logo encendido */
+.neg{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-top:18px;padding:16px 20px;border-radius:16px;color:#E8ECF1;background:radial-gradient(ellipse at 80% 0,#16233a,transparent 70%),#07080B;border:1px solid rgba(47,140,255,.35);box-shadow:inset 0 0 0 3px rgba(255,255,255,.03),0 8px 18px rgba(40,22,6,.35)}
+.neg-tx{flex:1 1 200px;margin:0;font-size:14px;line-height:1.45;color:#C3CAD0}
+.neg-tx b{display:block;margin-bottom:2px;font:700 17px/1.2 var(--wm);color:#fff}
+.neg-tx span{display:block}
+.neg-r{display:flex;gap:10px;margin:0;padding:0;list-style:none}
+.nr{--c:47,140,255;display:flex;flex-direction:column;align-items:center;gap:9px;width:70px;padding:4px 0;border-radius:12px;color:#fff;text-decoration:none}
+.nr-ic{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:rgb(var(--c));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 12px rgba(var(--c),.65);transition:transform .25s ease}
+.nr-ic::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 24px 5px rgba(var(--c),.85);opacity:.35;pointer-events:none;transition:opacity .25s}
+.nr svg{width:26px;height:26px}
+.nr-n{font-size:12px;font-weight:700;line-height:1}
+.nr.wa{--c:37,211,102}.nr.fb{--c:24,119,242}.nr.ig{--c:221,42,123}.nr.tt{--c:37,244,238}.nr.map{--c:234,67,53}
+.nr.wa .nr-ic{background:#1FAF54}
+.nr.ig .nr-ic{background:linear-gradient(45deg,#F58529,#DD2A7B 50%,#8134AF 80%,#515BD4)}
+.nr.tt .nr-ic{background:#000;box-shadow:-2px -1px 0 #25F4EE,2px 1px 0 #FE2C55,0 0 14px rgba(37,244,238,.6)}
+.nr:hover .nr-ic,.nr:focus-visible .nr-ic{transform:translateY(-3px) scale(1.06)}
+.nr:hover .nr-ic::after,.nr:focus-visible .nr-ic::after{animation:none;opacity:1}
+@media (prefers-reduced-motion:no-preference){.perg.abierto .nr-ic::after{animation:nrLuz 2.8s ease-in-out infinite}.neg-r li:nth-child(2) .nr-ic::after{animation-delay:-.7s}.neg-r li:nth-child(3) .nr-ic::after{animation-delay:-1.4s}.neg-r li:nth-child(4) .nr-ic::after{animation-delay:-2.1s}}
+@media (prefers-reduced-motion:reduce){.nr-ic{transition:none}.nr:hover .nr-ic,.nr:focus-visible .nr-ic{transform:none}}
+@keyframes nrLuz{0%,100%{opacity:.2}50%{opacity:.9}}
+body.dm .neg{border-color:rgba(212,175,55,.55);background:radial-gradient(ellipse at 80% 0,#3a1218,transparent 70%),#0B0D13}
+body.dm .neg-tx b{color:#F6DF9B}
+@media (max-width:760px){.neg{flex-direction:column;align-items:stretch;padding:16px 12px;text-align:center}.neg-tx{flex:none}.neg-r{justify-content:center;flex-wrap:wrap;gap:10px 0}.nr{width:62px}.nr-n{font-size:11px}}
+@media (max-width:370px){.neg-r:has(li:nth-child(4)){max-width:140px;margin:0 auto}}
 /* teléfonos de muestra */
 .phone{width:240px;height:470px;border-radius:34px;border:9px solid #1A1F2B;background:#000;overflow:hidden;position:relative;box-shadow:0 18px 36px rgba(7,8,11,.28)}
 .scr{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column}
@@ -771,6 +795,11 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .flot
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="shuriken" viewBox="-50 -50 100 100"><path d="M0-47C7-33 13-20 15-5L4 4-6-5Z" transform="rotate(0)"/><path d="M0-47C7-33 13-20 15-5L4 4-6-5Z" transform="rotate(90)"/><path d="M0-47C7-33 13-20 15-5L4 4-6-5Z" transform="rotate(180)"/><path d="M0-47C7-33 13-20 15-5L4 4-6-5Z" transform="rotate(270)"/><circle r="7" style="fill:var(--hole,#0A0C10)"/></symbol>
+  <symbol id="r-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.8-.4-1.6-.9-2.3-1.6-.6-.6-1.1-1.3-1.4-2-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.4-.9 2.2.1 1 .5 1.9 1.1 2.7 1.1 1.6 2.4 2.9 4.1 3.7 1.5.7 2.3.7 3.1.6.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3Z"/></symbol>
+  <symbol id="r-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.6 21.5v-7.7h2.6l.4-3h-3V8.9c0-.9.3-1.5 1.5-1.5h1.6V4.7c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6v7.7h3.1Z"/></symbol>
+  <symbol id="r-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="r-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.3 3c.4 2.2 1.8 3.7 4 3.9v3.1a7.3 7.3 0 0 1-4-1.2v6.1A6 6 0 1 1 10.3 9v3.2a2.8 2.8 0 1 0 2.9 2.8V3h3.1Z"/></symbol>
+  <symbol id="r-map" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2Z"/></symbol>
   <symbol id="kunai" viewBox="0 0 120 24"><circle cx="9" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="3"/><rect x="15" y="9" width="34" height="6" rx="1.5"/><path d="M20 8.5l3 7M27 8.5l3 7M34 8.5l3 7M41 8.5l3 7" style="stroke:var(--kunai-wrap,#0A0C10)" stroke-width="1.6" fill="none"/><path d="M49 12 62 4 118 12 62 20Z"/><path d="M62 4 118 12 62 12Z" fill="#fff" opacity=".18"/></symbol>
 </svg>
 <nav class="nav" aria-label="Principal">
@@ -879,7 +908,7 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .flot
         <ul class="chips">
           <li>Pedidos por WhatsApp</li><li>Horarios de entrega</li><li>Agotados desde Google Sheets</li><li>Caja en tablet</li><li>Aviso de cierre por clima</li><li>QR y material impreso</li>
         </ul>
-        <p class="reto"><b>Dónde está:</b> Av. Benito Juárez 1000, Manuel Álvarez, Villa de Álvarez, Colima · <a href="https://maps.app.goo.gl/KAZmRpTcCDtGrvFC7" target="_blank" rel="noopener">Ver en el mapa</a></p>
+        <div class="neg"><p class="neg-tx"><b>Encuéntralos aquí</b><span>Av. Benito Juárez 1000, Manuel Álvarez, Villa de Álvarez, Colima</span></p><ul class="neg-r"><li><a class="nr wa" href="https://wa.me/523121438381?text=Hola%2C%20los%20vi%20en%20la%20p%C3%A1gina%20de%20Shinobi%20Dev." target="_blank" rel="noopener"><span class="nr-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#r-wa"/></svg></span><span class="nr-n">WhatsApp</span></a></li><li><a class="nr fb" href="https://www.facebook.com/profile.php?id=61553411789368" target="_blank" rel="noopener"><span class="nr-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#r-fb"/></svg></span><span class="nr-n">Facebook</span></a></li><li><a class="nr ig" href="https://www.instagram.com/polloscolorado" target="_blank" rel="noopener"><span class="nr-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#r-ig"/></svg></span><span class="nr-n">Instagram</span></a></li><li><a class="nr map" href="https://maps.app.goo.gl/KAZmRpTcCDtGrvFC7" target="_blank" rel="noopener"><span class="nr-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#r-map"/></svg></span><span class="nr-n">Mapa</span></a></li></ul></div>
         <div class="macts"><a class="btn pri" href="https://polloscolorado.pages.dev" target="_blank" rel="noopener">Ver en vivo</a></div>
       </div>
     </div></div></div><span class="rod rod-b" aria-hidden="true"></span></div>
@@ -945,10 +974,9 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .flot
           <p class="reto"><b>Siguiente fase:</b> sincronización en la nube entre dos o más cajas, menú web público, fotos de producto y terminal bancaria integrada.</p>
           <p class="reto"><b>Detalles técnicos:</b></p>
           <ul class="chips"><li>HTML, CSS y JavaScript sin framework</li><li>PWA con service worker</li><li>Datos locales con IndexedDB</li><li>Códigos Code 128 propios</li><li>Impresión térmica desde el navegador</li><li>Pruebas automatizadas con Playwright</li></ul>
-          <p class="reto"><b>El negocio:</b> S.D. SHOP · Instagram <a href="https://www.instagram.com/s.dshop.88" target="_blank" rel="noopener">@s.dshop.88</a> · WhatsApp 312 106 8493.</p>
           <p class="nota">Las cifras y productos de las capturas son datos de demostración; las fotos son de la instalación en la tienda.</p>
         </details>
-        <p class="reto"><b>Dónde está:</b> Akautlan #193 A, Villa Izcalli Caxitlán, Villa de Álvarez, Colima · <a href="https://www.google.com/maps/search/?api=1&amp;query=S.D.%20SHOP%2C%20Akautlan%20193%2C%20Villa%20Izcalli%20Caxitl%C3%A1n%2C%20Villa%20de%20%C3%81lvarez%2C%20Colima" target="_blank" rel="noopener">Ver en el mapa</a></p>
+        <div class="neg"><p class="neg-tx"><b>Encuéntralos aquí</b><span>Akautlan #193 A, Villa Izcalli Caxitlán, Villa de Álvarez, Colima</span></p><ul class="neg-r"><li><a class="nr wa" href="https://wa.me/523121068493?text=Hola%2C%20los%20vi%20en%20la%20p%C3%A1gina%20de%20Shinobi%20Dev." target="_blank" rel="noopener"><span class="nr-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#r-wa"/></svg></span><span class="nr-n">WhatsApp</span></a></li><li><a class="nr ig" href="https://www.instagram.com/s.dshop.88" target="_blank" rel="noopener"><span class="nr-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#r-ig"/></svg></span><span class="nr-n">Instagram</span></a></li><li><a class="nr map" href="https://www.google.com/maps/search/?api=1&amp;query=S.D.%20SHOP%2C%20Akautlan%20193%2C%20Villa%20Izcalli%20Caxitl%C3%A1n%2C%20Villa%20de%20%C3%81lvarez%2C%20Colima" target="_blank" rel="noopener"><span class="nr-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#r-map"/></svg></span><span class="nr-n">Mapa</span></a></li></ul></div>
         <div class="macts"><span class="nota">En uso en la tienda desde diciembre de 2026. Demo a solicitud: pídemela y te la enseño.</span></div>
       </div>
     </div></div></div><span class="rod rod-b" aria-hidden="true"></span></div>
@@ -990,7 +1018,7 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .flot
           <ul class="chips"><li>HTML, CSS y JavaScript sin framework</li><li>Cloudflare Workers y D1</li><li>Panel como PWA</li><li>Agente de impresión en Node.js</li><li>Impresión ESC/POS de 80 mm</li></ul>
           <p class="nota">Las capturas son del sitio y el panel reales; los nombres y teléfonos de clientes no se muestran.</p>
         </details>
-        <p class="reto"><b>Dónde está:</b> Calzada del Campesino #107-B, El Moralete, Colima · <a href="https://maps.app.goo.gl/tjDKr2sC6kC2fpDRA" target="_blank" rel="noopener">Ver en el mapa</a></p>
+        <div class="neg"><p class="neg-tx"><b>Encuéntralos aquí</b><span>Calzada del Campesino #107-B, El Moralete, Colima</span></p><ul class="neg-r"><li><a class="nr wa" href="https://wa.me/523121967137?text=Hola%2C%20los%20vi%20en%20la%20p%C3%A1gina%20de%20Shinobi%20Dev." target="_blank" rel="noopener"><span class="nr-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#r-wa"/></svg></span><span class="nr-n">WhatsApp</span></a></li><li><a class="nr map" href="https://maps.app.goo.gl/tjDKr2sC6kC2fpDRA" target="_blank" rel="noopener"><span class="nr-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#r-map"/></svg></span><span class="nr-n">Mapa</span></a></li></ul></div>
         <div class="macts"><a class="btn pri" href="https://pollosycarnesarreola1.com" target="_blank" rel="noopener">Ver en vivo</a></div>
       </div>
     </div></div></div><span class="rod rod-b" aria-hidden="true"></span></div>
@@ -1027,7 +1055,7 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .flot
           <p class="reto"><b>Detalles técnicos:</b></p>
           <ul class="chips"><li>HTML, CSS y JavaScript sin librerías</li><li>Simulador con canvas</li><li>Recoloreado de piezas en el navegador</li><li>Cotizaciones por WhatsApp</li><li>Opiniones y cotizaciones en Google Sheets</li><li>Dominio propio</li><li>Cloudflare</li></ul>
         </details>
-        <p class="reto"><b>Dónde está:</b> Del Agrarista 59, El Moralete, Colima · <a href="https://www.google.com/maps/search/?api=1&amp;query=Imprenta%20Conceptos%20Gr%C3%A1ficos%2C%20Del%20Agrarista%2059%2C%20El%20Moralete%2C%20Colima" target="_blank" rel="noopener">Ver en el mapa</a></p>
+        <div class="neg"><p class="neg-tx"><b>Encuéntralos aquí</b><span>Del Agrarista 59, El Moralete, Colima</span></p><ul class="neg-r"><li><a class="nr wa" href="https://wa.me/523121316612?text=Hola%2C%20los%20vi%20en%20la%20p%C3%A1gina%20de%20Shinobi%20Dev." target="_blank" rel="noopener"><span class="nr-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#r-wa"/></svg></span><span class="nr-n">WhatsApp</span></a></li><li><a class="nr fb" href="https://www.facebook.com/conceptos.graficos.334" target="_blank" rel="noopener"><span class="nr-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#r-fb"/></svg></span><span class="nr-n">Facebook</span></a></li><li><a class="nr map" href="https://www.google.com/maps/search/?api=1&amp;query=Imprenta%20Conceptos%20Gr%C3%A1ficos%2C%20Del%20Agrarista%2059%2C%20El%20Moralete%2C%20Colima" target="_blank" rel="noopener"><span class="nr-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#r-map"/></svg></span><span class="nr-n">Mapa</span></a></li></ul></div>
         <div class="macts"><a class="btn pri" href="https://imprentaconceptosgraficos.com" target="_blank" rel="noopener">Ver en vivo</a></div>
       </div>
     </div></div></div><span class="rod rod-b" aria-hidden="true"></span></div>
@@ -1097,7 +1125,7 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .flot
           <ul class="chips"><li>App instalable (PWA)</li><li>Servicio local con SQLite</li><li>Arquitectura local-first</li><li>Impresión ESC/POS de 80 mm</li></ul>
           <p class="nota">Las capturas son del prototipo, con datos y precios de ejemplo.</p>
         </details>
-        <p class="reto"><b>Dónde está:</b> Liceo de Varones 249-B, Bosques del Sur, Colima · <a href="https://www.google.com/maps/search/?api=1&amp;query=Christoff%20TV%20Laundry%20Service%2C%20Liceo%20de%20Varones%20249%2C%20Colima" target="_blank" rel="noopener">Ver en el mapa</a></p>
+        <div class="neg"><p class="neg-tx"><b>Encuéntralos aquí</b><span>Liceo de Varones 249-B, Bosques del Sur, Colima</span></p><ul class="neg-r"><li><a class="nr wa" href="https://wa.me/523121056979?text=Hola%2C%20los%20vi%20en%20la%20p%C3%A1gina%20de%20Shinobi%20Dev." target="_blank" rel="noopener"><span class="nr-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#r-wa"/></svg></span><span class="nr-n">WhatsApp</span></a></li><li><a class="nr tt" href="https://www.tiktok.com/@laundry.service87" target="_blank" rel="noopener"><span class="nr-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#r-tt"/></svg></span><span class="nr-n">TikTok</span></a></li><li><a class="nr map" href="https://www.google.com/maps/search/?api=1&amp;query=Christoff%20TV%20Laundry%20Service%2C%20Liceo%20de%20Varones%20249%2C%20Colima" target="_blank" rel="noopener"><span class="nr-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#r-map"/></svg></span><span class="nr-n">Mapa</span></a></li></ul></div>
         <div class="macts"><span class="nota">En desarrollo. Demo del prototipo a solicitud: pídemela y te la enseño.</span></div>
       </div>
     </div></div></div><span class="rod rod-b" aria-hidden="true"></span></div>
@@ -1600,7 +1628,7 @@ function aplicar(){I18W.walk(document.body,(k,n,a)=>{let o,v;
   else{o=n.getAttribute(a);v=EN[o];if(v!=null){orig.push([n,a,o]);n.setAttribute(a,v)}}});
   HEAD.forEach(([q,a])=>{const e=document.querySelector(q);if(!e)return;const o=a?e.getAttribute(a):e.textContent,v=EN[o];if(v!=null){orig.push([e,a||'u',o]);a?e.setAttribute(a,v):e.textContent=v}})}
 function revertir(){for(let i=orig.length-1;i>=0;i--){const [n,k,o]=orig[i];if(k==='u')n.innerHTML=o;else if(k==='t')n.data=o;else n.setAttribute(k,o)}orig=[]}
-function cargarEN(cb){if(window.EN)return cb();const sc=document.createElement('script');sc.src='i18n-en.js?v=4';sc.onload=cb;sc.onerror=()=>{LANG='es';ui()};document.head.appendChild(sc)}
+function cargarEN(cb){if(window.EN)return cb();const sc=document.createElement('script');sc.src='i18n-en.js?v=5';sc.onload=cb;sc.onerror=()=>{LANG='es';ui()};document.head.appendChild(sc)}
 function ui(){const en=LANG==='en';document.documentElement.lang=en?'en':'es-MX';btn.querySelector('b').textContent=en?'EN':'ES';btn.querySelector('small').textContent=en?'/ ES':'/ EN';btn.setAttribute('aria-label',en?'EN / ES: Cambiar a español':'ES / EN: Switch to English');if(typeof ponWA==='function')ponWA();document.dispatchEvent(new Event('idioma'))}
 function poner(l,gira){if(gira&&!matchMedia('(prefers-reduced-motion: reduce)').matches)btn.querySelector('svg').animate([{transform:'rotate(0)'},{transform:'rotate(540deg)'}],{duration:700,easing:'cubic-bezier(.2,.7,.2,1)'});
   if(l==='en'){cargarEN(()=>{if(LANG==='en'&&orig.length)return ui();LANG='en';aplicar();ui()})}else{LANG='es';revertir();ui()}}
