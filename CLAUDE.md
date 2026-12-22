@@ -10,6 +10,10 @@ Se publica con Cloudflare Pages desde la rama `main` (cada push a `main` publica
 - Si mueves archivos a carpetas, actualiza TODAS sus rutas en `index.html` (incluidas las que arma el JavaScript, p. ej. `'dm-calaca'+n+'.webp'`, `'dm-picado'+n+'.webp'`, `dm-vela`/`dm-llama`, y la lista de stickers `stk1..7`; en Navidad el helper `A('nav-...')` arma `nav-gar'+g+'-off/-luz`, `nav-copo'+n`, `nav-reno`, `nav-regalo`, `nav-vela`/`nav-llama` y la lista `fotosNv` con `nav-stk1..6`).
 - No borres un archivo sin confirmar con búsqueda que `index.html`, `_headers` y `sw.js` no lo usan.
 - Conserva `_headers`, `sw.js` (service worker de limpieza), `firma-shinobi.js` (copia canónica de la firma) y `qr.webp`.
+- Las imágenes de `img/` se guardan 7 días en el navegador del visitante (`_headers`). **Si reemplazas una imagen con el mismo nombre, súbele la versión en su ruta** (`foto.webp?v=2`); lo mismo con `i18n-en.js?v=N` cuando cambien las traducciones.
+- Tipografías propias en `fonts/` (no se usa Google Fonts). `img/marca/compartir.jpg` (1200×630) es la vista previa al compartir el enlace.
+- `404.html`, `robots.txt`, `sitemap.xml` y `_redirects` (oculta `CLAUDE.md` y `_sin-uso/` del público) son parte del sitio; consérvalos.
+- Animaciones: usa solo `transform` y `opacity` (animar `filter` o `box-shadow` traba los celulares).
 - Trabaja en una rama nueva y abre un pull request; no hagas push directo a `main` sin que Max lo revise.
 - Textos en español de México. Colores: negro #07080B, azul #2F8CFF, azul oscuro #1858BE, plata #C3CAD0. Tipografías: Chakra Petch (títulos) y Manrope (textos).
 
@@ -18,7 +22,7 @@ Se publica con Cloudflare Pages desde la rama `main` (cada push a `main` publica
 - La traducción vive en `i18n-en.js` (`window.EN`, texto en español → inglés) y solo se descarga al elegir English. Conserva ese archivo.
 - La clave es el texto en español tal como aparece (para bloques con <b>, <a> o <span>, su HTML con espacios colapsados). **Si cambias o agregas un texto en español en `index.html`, agrega o actualiza su clave en `i18n-en.js`**; si no, ese texto se queda en español al cambiar a inglés.
 - Los textos que arma el JavaScript (portada que se escribe sola, terminal, versos, mensajes de WhatsApp, velas) pasan por `t('…')`; sus claves también van en `i18n-en.js`.
-- Rendimiento: las capturas de cada misión usan `data-src` y se cargan al abrir su pergamino; las imágenes debajo de la portada llevan `loading="lazy"`; las animaciones (luces, velas, renos, guirnaldas) se pausan fuera de pantalla con la clase `.fuera`.
+- Rendimiento: las capturas de cada misión usan `data-src` y se cargan de una en una (al abrir su pergamino, en el carrusel o en el visor); las imágenes debajo de la portada llevan `loading="lazy"`; las animaciones (luces, velas, renos, guirnaldas) se pausan fuera de pantalla con la clase `.fuera`.
 
 ## Temporadas
 - **Edición Navidad (activa):** la clase `dm` en `<body>` la enciende; sin la clase el sitio se ve normal. Un script justo después de `<body class="dm">` la quita fuera del 1 de diciembre al 6 de enero, así que se activa sola cada temporada. El switch "Navidad" (junto a Cotiza) la prende y apaga.

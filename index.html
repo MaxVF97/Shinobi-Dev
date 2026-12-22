@@ -10,12 +10,27 @@
 <meta property="og:url" content="https://shinobi-dev.com/">
 <meta property="og:title" content="Shinobi Dev · por Max Vargas">
 <meta property="og:description" content="Páginas web y sistemas para negocios. Cotiza sin compromiso.">
-<meta property="og:image" content="https://shinobi-dev.com/img/ninja/ninja.webp">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shinobi Dev">
+<meta property="og:locale" content="es_MX">
+<meta property="og:image" content="https://shinobi-dev.com/img/marca/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shinobi Dev: páginas web y sistemas para negocios">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Shinobi Dev","url":"https://shinobi-dev.com/","image":"https://shinobi-dev.com/img/marca/compartir.jpg","description":"Páginas web, puntos de venta, sistemas a la medida y mantenimiento de computadoras para negocios.","telephone":"+523123266510","email":"shinobi.devmx@gmail.com","founder":{"@type":"Person","name":"Max Vargas"},"address":{"@type":"PostalAddress","addressRegion":"Colima","addressCountry":"MX"},"sameAs":["https://www.instagram.com/shinobi.devmx","https://www.tiktok.com/@shinobi.devmx"]}</script>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Manrope:wght@400;600;700;800&family=Anton&family=Barlow+Condensed:wght@600;700&family=Lilita+One&family=Nunito:wght@700;800&family=Rye&display=swap">
+<link rel="preload" href="/fonts/chakra-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Navidad: activa del 1 de diciembre al 6 de enero. Precarga solo la imagen de portada de la edición que toca */
+var NAVIDAD=(function(){var d=new Date(),m=d.getMonth();return m===11||(m===0&&d.getDate()<=6)})();
+(function(){function pre(h,set){var l=document.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';if(set){l.imageSrcset=set;l.imageSizes='(max-width:760px) 132px, 425px'}l.href=h;document.head.appendChild(l)}
+var N='img/temporadas/navidad/';if(NAVIDAD){pre(N+'nav-fondo.webp');pre(N+'nav-ninja.webp',N+'nav-ninja-400.webp 400w, '+N+'nav-ninja.webp 678w')}else pre('img/ninja/ninja-base.webp?v=3')})();</script>
 <style>
+@font-face{font-family:"Chakra Petch";font-weight:600;font-display:swap;src:url(/fonts/chakra-600.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:700;font-display:swap;src:url(/fonts/chakra-700.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:400 800;font-display:swap;src:url(/fonts/manrope.woff2) format("woff2")}
 :root{
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
   --azul:#2F8CFF;--azul-o:#1858BE;--negro:#07080B;
@@ -87,8 +102,6 @@ section{padding:80px 0 0;position:relative}
 .misiones{display:flex;flex-direction:column;gap:26px;margin-top:34px}
 .perg{position:relative;max-width:880px;margin:0 auto;width:100%;padding:0 30px;--dur:1.5s;--ease:cubic-bezier(.45,.05,.3,1)}
 .rod{display:block;position:relative;height:28px;margin:0 -18px;border-style:solid;border-width:0 36px;border-image:url(img/decoracion/rod.webp) 0 80 fill / 0 36px stretch;filter:drop-shadow(0 5px 6px rgba(0,0,0,.4));z-index:2}
-.perg.anim .rod-b{animation:rueda var(--dur) var(--ease)}
-@keyframes rueda{from{background-position:0 0,0 0}to{background-position:-170px 0,0 0}}
 .perg-cab{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;position:relative}
 .perg-cab:focus-visible .cinta{outline:3px solid var(--azul);outline-offset:-3px}
 .cinta{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;width:100%;padding:14px 62px 14px 20px;background:url(img/decoracion/papel.webp) center/cover;color:#2B2016;box-shadow:inset 0 10px 12px -10px rgba(60,35,10,.5)}
@@ -129,51 +142,8 @@ section{padding:80px 0 0;position:relative}
 /* teléfonos de muestra */
 .phone{width:240px;height:470px;border-radius:34px;border:9px solid #1A1F2B;background:#000;overflow:hidden;position:relative;box-shadow:0 18px 36px rgba(7,8,11,.28)}
 .scr{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column}
-/* Colorado */
-.s-col{background:#120E0B;color:#F5ECE1;font-family:'Barlow Condensed',sans-serif}
-.s-col .port{height:150px;background-size:cover;background-position:center;position:relative}
-.s-col .port::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(18,14,11,0),#120E0B)}
-.s-col .hd{display:flex;align-items:center;gap:8px;padding:0 12px;margin-top:-26px;position:relative;z-index:1}
-.s-col .hd img{width:40px;height:40px;border-radius:50%}
-.s-col .hd b{font-family:'Anton',sans-serif;font-weight:400;font-size:20px;letter-spacing:.02em;line-height:1}
-.s-col .hd small{display:block;color:#F2711C;letter-spacing:.2em;font-size:9px;font-weight:700}
-.s-col .tabs{display:flex;gap:5px;padding:12px 12px 6px}
-.s-col .tabs span{font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:#1D1712;border:1px solid #3A2F26;text-transform:uppercase;letter-spacing:.06em}
-.s-col .tabs span:first-child{background:#F2711C;color:#120E0B;border-color:#F2711C}
-.s-col .it{display:flex;gap:9px;align-items:center;margin:6px 12px;background:#1D1712;border-radius:12px;padding:7px}
-.s-col .it img{width:48px;height:48px;border-radius:9px;object-fit:cover}
-.s-col .it div{flex:1;font-size:14px;font-weight:700;line-height:1.15}
-.s-col .it div small{display:block;color:#B9A999;font-weight:600;font-size:12px}
-.s-col .it i{font-style:normal;background:#F2711C;color:#120E0B;font-weight:700;border-radius:8px;padding:3px 7px;font-size:13px}
-.s-col .bar{margin:auto 10px 12px;background:#F2711C;color:#120E0B;border-radius:12px;padding:9px 12px;display:flex;justify-content:space-between;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.05em}
 /* Arreola */
-.s-arr{background:#FFF7E8;color:#2A1B10;font-family:'Nunito',sans-serif}
-.s-arr .hd{background:#D7261E;color:#fff;padding:18px 12px 14px;text-align:center}
-.s-arr .hd b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:24px;display:block;line-height:1}
-.s-arr .hd small{display:inline-block;margin-top:6px;background:#FFC21A;color:#2A1B10;font-weight:800;font-size:11px;padding:2px 10px;border-radius:99px}
-.s-arr .arma{margin:12px;background:#1F4FA8;color:#fff;border-radius:14px;padding:10px 12px;font-weight:800;font-size:13px;display:flex;gap:8px;align-items:center}
-.s-arr .arma::before{content:"🐔";font-size:18px}
-.s-arr .it{display:flex;gap:9px;align-items:center;margin:6px 12px;background:#fff;border-radius:14px;padding:8px;box-shadow:0 2px 0 rgba(0,0,0,.06)}
-.s-arr .it span{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,#FFC21A,#D7261E)}
-.s-arr .it:nth-of-type(3) span{background:linear-gradient(135deg,#8B4513,#D7261E)}
-.s-arr .it:nth-of-type(4) span{background:linear-gradient(135deg,#F59E0B,#B45309)}
-.s-arr .it div{flex:1;font-weight:800;font-size:13px;line-height:1.2}
-.s-arr .it div small{display:block;color:#8A6A4D;font-weight:700;font-size:11px}
-.s-arr .it i{font-style:normal;background:#D7261E;color:#fff;border-radius:99px;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-weight:800}
-.s-arr .bar{margin:auto 10px 12px;background:#1F4FA8;color:#fff;border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;font-weight:800;font-size:13px}
 /* Don Beto */
-.s-bet{background:#F2E6CC;color:#2B2016;font-family:'Nunito',sans-serif}
-.s-bet .hd{margin:14px 12px 6px;background:#1F5F3A;color:#FFF6DF;border:3px solid #2B2016;border-radius:10px;padding:10px;text-align:center;box-shadow:3px 3px 0 #2B2016}
-.s-bet .hd b{font-family:'Rye',serif;font-weight:400;font-size:19px;display:block;line-height:1.05}
-.s-bet .hd small{font-weight:800;font-size:10px;letter-spacing:.14em;color:#F6C84C}
-.s-bet .tabs{display:flex;gap:5px;padding:8px 12px}
-.s-bet .tabs span{font-size:11px;font-weight:800;padding:3px 9px;border-radius:6px;background:#FFF8E8;border:2px solid #2B2016}
-.s-bet .tabs span:first-child{background:#C8352B;color:#fff}
-.s-bet .row{display:flex;justify-content:space-between;align-items:center;margin:4px 12px;padding:8px 10px;background:#FFF8E8;border-radius:8px;border:2px solid #2B2016;font-weight:800;font-size:13px}
-.s-bet .row small{display:block;font-weight:700;color:#7A6346;font-size:11px}
-.s-bet .row i{font-style:normal;font-weight:800;background:#C8352B;color:#fff;border-radius:6px;width:24px;height:24px;display:flex;align-items:center;justify-content:center}
-.s-bet .row:nth-of-type(4) i{width:auto;padding:0 8px;background:#1F5F3A}
-.s-bet .bar{margin:auto 10px 12px;background:#C8352B;color:#fff;border:2px solid #2B2016;border-radius:10px;padding:9px 12px;display:flex;justify-content:space-between;font-weight:800;font-size:13px;box-shadow:3px 3px 0 #2B2016}
 
 /* pasos */
 .pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:32px;counter-reset:p}
@@ -231,7 +201,6 @@ section{padding:80px 0 0;position:relative}
 @media (max-width:760px){.quien{grid-template-columns:1fr;padding:26px 18px 22px;gap:22px}.quien .fuego{margin:0 auto}.quien .av-q{width:150px;height:150px}.quien .q-intro{font-size:17.5px}.q-tabs{width:100%}.q-tabs button{flex:1;padding:11px 8px;font-size:14px}.q-giros{grid-template-columns:1fr}}
 .serv4{grid-template-columns:1fr}
 @media (min-width:640px){.serv4{grid-template-columns:repeat(2,1fr)}}
-.giro-lead{margin-top:8px;color:var(--ink)}
 @media (min-width:1240px){.serv4{grid-template-columns:repeat(4,1fr)}}
 
 /* contacto */
@@ -343,7 +312,6 @@ html.bloq,html.bloq body{overflow:hidden}
 @keyframes humo{60%{opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
 .fx .ninjafx{position:absolute;left:50%;top:42%;width:120px;height:120px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 3px var(--azul),0 0 30px rgba(47,140,255,.6);animation:esfuma var(--nd,1.1s) ease forwards}
 @keyframes esfuma{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}30%{opacity:1;transform:translate(-50%,-50%) scale(1)}55%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.3);filter:blur(6px)}}
-.fx .kunaifx{position:absolute;top:44%;left:0;width:150px;height:30px;fill:#D6DCE3;color:#D6DCE3;--kunai-wrap:#1B2230;filter:drop-shadow(0 0 8px rgba(47,140,255,.6))}
 .fx .carta{position:absolute;top:calc(44% + 18px);left:0;width:46px;height:22px;border-radius:4px;background:linear-gradient(180deg,#EAD9B0,#D8BE85);box-shadow:inset 0 0 0 2px #B98E4E}
 .fx .carta::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;background:#B3261E;transform:translate(-50%,-50%)}
 .vuela{position:fixed;top:0;left:0;z-index:80;pointer-events:none;height:auto;filter:drop-shadow(0 0 10px rgba(47,140,255,.6))}
@@ -367,10 +335,9 @@ html.bloq,html.bloq body{overflow:hidden}
 .fuego::after{content:"";position:absolute;inset:8% 10% 0;z-index:1;border-radius:50%;background:radial-gradient(circle,rgba(47,140,255,.28),rgba(47,140,255,0) 65%);animation:pulso 2.4s ease-in-out infinite;pointer-events:none}
 @keyframes pulso{50%{transform:scale(1.08);opacity:.7}}
 .hero .ninja-mov{position:relative;z-index:2;animation:flota 6s ease-in-out infinite}
-.hero .ninja{animation:brillo 2.2s ease-in-out infinite}
+.hero .ninja{filter:drop-shadow(0 0 26px rgba(47,140,255,.42))}
 .hero .ninja-fl{position:absolute;inset:0;width:100%;height:auto;filter:url(#llamaFx) drop-shadow(0 0 6px rgba(47,140,255,.6));transform-origin:50% 100%;animation:titila 1.6s ease-in-out infinite}
 @keyframes titila{0%,100%{opacity:.9;transform:translateY(0) scaleY(1)}35%{opacity:1;transform:translateY(-2px) scaleY(1.02)}70%{opacity:.75;transform:translateY(-1px) scaleY(.99)}}
-@keyframes brillo{0%,100%{filter:drop-shadow(0 0 22px rgba(47,140,255,.3))}40%{filter:drop-shadow(0 0 34px rgba(90,166,255,.55))}70%{filter:drop-shadow(0 0 26px rgba(47,140,255,.38))}}
 
 /* ===== Lista de habilidades con entrada ninja ===== */
 .quien .chips li{display:inline-flex;align-items:center;gap:7px;opacity:0;transform:translateX(60px) rotate(8deg);transition:opacity .45s ease,transform .55s cubic-bezier(.2,1.4,.4,1),border-color .2s,background .2s}
@@ -465,13 +432,13 @@ html.bloq,html.bloq body{overflow:hidden}
 .cinta b{grid-area:name;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cinta .badge{grid-area:badge;justify-self:stretch;box-sizing:border-box;text-align:center;white-space:nowrap;font:800 11.5px/1 var(--tx,Manrope),sans-serif;letter-spacing:.02em;padding:6px 8px;border-radius:999px;color:#fff;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
 .cinta .b-uso{background:#2E7D32;--g:46,190,80}.cinta .b-demo{background:#1858BE;--g:47,140,255}.cinta .b-dev{background:#B26A00;--g:255,170,40}.cinta .b-desa{background:#6B4FA3;--g:170,120,255}
-.cinta .badge{position:relative;overflow:hidden;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 0 8px rgba(var(--g),.55)}
+.cinta .badge{position:relative;overflow:hidden;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 0 12px 1px rgba(var(--g),.7)}
 .cinta .badge::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);opacity:0}
 @media (prefers-reduced-motion:no-preference){
   .cinta .badge{animation:brillaB 2.6s ease-in-out infinite}
   .cinta .badge::after{animation:destelloB 4.2s ease-in-out infinite}
 }
-@keyframes brillaB{0%,100%{box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 0 6px rgba(var(--g),.4)}50%{box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 0 16px 2px rgba(var(--g),.85);filter:brightness(1.12)}}
+@keyframes brillaB{0%,100%{opacity:.8;transform:none}50%{opacity:1;transform:scale(1.05)}}
 @keyframes destelloB{0%,60%{left:-60%;opacity:0}65%{opacity:1}85%,100%{left:130%;opacity:0}}
 .cinta .abre{grid-area:abre;margin-left:0;justify-self:end;white-space:nowrap}
 .cinta .logo-ini{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 var(--wm);letter-spacing:.02em;color:#fff;box-shadow:0 0 0 2px rgba(43,32,22,.35)}
@@ -504,10 +471,10 @@ html.bloq,html.bloq body{overflow:hidden}
 .divk{display:block;width:120px;height:auto;margin-top:12px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
 .paso{overflow:hidden}
 .psk{position:absolute;right:-22px;top:-22px;width:110px;opacity:.12;transition:transform .9s ease}
-.paso:hover .psk{position:absolute;right:-22px;top:-22px;width:110px;opacity:.12;transition:transform .9s ease}
+.paso:hover .psk{transform:rotate(180deg)}
 .btn.pri .bsk{width:16px;height:16px;fill:currentColor;--hole:var(--azul);transition:transform .5s ease}
 .btn.pri:hover .bsk{transform:rotate(180deg)}
-@media (prefers-reduced-motion:reduce){.sk,.psk{position:absolute;right:-22px;top:-22px;width:110px;opacity:.12;transition:transform .9s ease}}
+@media (prefers-reduced-motion:reduce){.psk{transition:none}.paso:hover .psk{transform:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .ninja{animation:none}}
 
 /* ===== Portada v2: ninja a la izquierda, información arriba ===== */
@@ -549,6 +516,8 @@ html.bloq,html.bloq body{overflow:hidden}
 :root{--nv-rojo:#D62828;--nv-oro:#F4C542;--nv-pino:#1F8A4C}
 .dm-only{display:none}body.dm .dm-only{display:block}
 body:not(.dm) .dm-only{display:none!important}
+/* sin guirnaldas entre secciones, el espacio lo pone la sección */
+body:not(.dm) main>section{padding-top:80px}
 
 /* ---- Interruptor de temporada en el menú (visible en ambos modos) ---- */
 .nav-der{display:flex;align-items:center;gap:10px}
@@ -613,12 +582,11 @@ body.dm .hero-v2 .por{border-color:rgba(244,197,66,.55)}body.dm .hero-v2 .por::b
 body.dm .hero-v2 .tag{border-left-color:#E63946;box-shadow:inset 0 -1px 0 rgba(244,197,66,.35)}
 body.dm .typer .pr,body.dm .typer{color:#FFE7A8}
 body.dm .typer .car{background:var(--nv-oro)}
-body.dm .hero .fuego .fl,body.dm .hero .fuego::after{display:none}
+body.dm .hero .fuego .fl{display:none}body.dm .hero .fuego::after{inset:-4% -4% 0;background:radial-gradient(circle,rgba(255,214,110,.5),rgba(214,40,40,.2) 45%,transparent 68%)}
 .ninja-dm{display:none}
 body.dm .hero .ninja-mov{display:none}
 body.dm .hero .ninja-dm{display:block;position:relative;z-index:2;width:112%;max-width:none;height:auto;margin:-6% -6% 0;filter:drop-shadow(0 0 14px rgba(244,197,66,.75)) drop-shadow(0 0 34px rgba(214,40,40,.35))}
-@media (prefers-reduced-motion:no-preference){body.dm .hero .ninja-dm{animation:flota 6s ease-in-out infinite,auraNv 2.8s ease-in-out infinite}}
-@keyframes auraNv{0%,100%{filter:drop-shadow(0 0 12px rgba(244,197,66,.65)) drop-shadow(0 0 30px rgba(214,40,40,.3))}50%{filter:drop-shadow(0 0 22px rgba(255,214,110,.95)) drop-shadow(0 0 46px rgba(214,40,40,.5))}}
+@media (prefers-reduced-motion:no-preference){body.dm .hero .ninja-dm{animation:flota 6s ease-in-out infinite}}
 body.dm .hero-v2 .sk.s2{left:3%;top:20%}
 body.dm .hero-v2 .sk.s1{right:22%;top:auto;bottom:160px}
 /* luna a la derecha, arriba del título (recortada del mismo fondo) */
@@ -626,7 +594,7 @@ body.dm .hero-v2 .sk.s1{right:22%;top:auto;bottom:160px}
 /* trineo que cruza el cielo */
 .trineo-vuela{position:absolute;z-index:2;top:16%;left:-30%;width:clamp(160px,22vw,300px);pointer-events:none;opacity:.9;filter:drop-shadow(0 0 10px rgba(255,226,170,.5))}
 @media (prefers-reduced-motion:no-preference){.trineo-vuela{animation:vuela 16s linear infinite 3s}}
-@keyframes vuela{0%{left:-30%;top:22%}100%{left:110%;top:4%}}
+@keyframes vuela{0%{transform:translate(0,5vh)}100%{transform:translate(145vw,-11vh)}}
 @media (prefers-reduced-motion:reduce){body.dm .trineo-vuela{display:none}}
 /* tres copos grandes tenues girando */
 .copo-dec{position:absolute;z-index:1;pointer-events:none;opacity:.28;width:clamp(70px,9vw,130px)}
@@ -643,6 +611,8 @@ body.dm .hero-v2 .sk.s1{right:22%;top:auto;bottom:160px}
 @media (prefers-reduced-motion:no-preference){.picado .tira .gar{animation:vaivenNv 5s ease-in-out infinite}.picado .tira .gar img.on{animation:serie 1.6s steps(1,end) infinite;animation-delay:var(--d)}}
 @keyframes serie{0%{opacity:1}50%{opacity:0}}
 @keyframes vaivenNv{0%,100%{rotate:-1deg}50%{rotate:1deg}}
+/* en celular solo caben 3: las 4 de las orillas ni se descargan ni se animan */
+@media (max-width:600px){.tira[data-n="9"] .gar:nth-child(-n+2),.tira[data-n="9"] .gar:nth-last-child(-n+2){display:none}}
 .picado-sec{position:relative;z-index:3;height:clamp(78px,10vw,112px);margin:40px 0 10px;overflow:visible}
 .picado-sec .picado{top:0}
 .picado-sec .tira{padding:0 clamp(84px,10vw,150px)}
@@ -775,7 +745,7 @@ body.dm .contacto .luna-ct{--D:clamp(150px,20vw,260px);top:-40px;right:clamp(-30
 body.dm .contacto .kicker,body.dm .contacto .tel b{color:var(--nv-oro)}
 body.dm .contacto .qr span{color:#FFE7A8}
 body.dm footer{background:#060C18;border-top:3px solid var(--nv-oro)}
-body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .cta,body.dm .flota,body.dm .flota.on,body.dm .flota.vis{background:linear-gradient(135deg,#E63946,#B5172B)!important;box-shadow:0 5px 0 #7A0F18!important;color:#fff!important}
+body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .flota{background:linear-gradient(135deg,#E63946,#B5172B)!important;box-shadow:0 5px 0 #7A0F18!important;color:#fff!important}
 
 /* ---- Celular: entran las 5 velas y nada se encima ---- */
 @media (max-width:760px){
@@ -796,7 +766,7 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .cta,
 </style>
 </head>
 <body class="dm">
-<script>/* Edición Navidad: activa del 1 de diciembre al 6 de enero */(function(){var d=new Date(),m=d.getMonth(),n=d.getDate();if(!((m===11&&n>=1)||(m===0&&n<=6)))document.body.classList.remove("dm")})();</script>
+<script>/* Edición Navidad: activa del 1 de diciembre al 6 de enero */if(!NAVIDAD)document.body.classList.remove("dm");</script>
 <script>/* Idioma: español por defecto; inglés si el visitante lo eligió o si su navegador está en inglés */var LANG=(function(){try{var g=localStorage.getItem('lang');if(g==="es"||g==="en")return g}catch(e){}return /^en/i.test(navigator.language||'')?'en':'es'})();window.EN=window.EN||null;function t(x){return LANG==='en'&&window.EN&&EN[x]||x}</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -813,7 +783,7 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .cta,
       <li><a href="#quien">Quién soy</a></li>
     </ul>
     <div class="nav-der">
-      <button class="lang-sw" type="button" id="langSw" aria-label="Switch to English"><span class="disco"><span class="sk-giro"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#shuriken"/></svg></span></span><span class="tx"><b>ES</b><small>/ EN</small></span></button>
+      <button class="lang-sw" type="button" id="langSw" aria-label="ES / EN: Switch to English"><span class="disco"><span class="sk-giro"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#shuriken"/></svg></span></span><span class="tx"><b>ES</b><small>/ EN</small></span></button>
       <button class="dm-switch" type="button" aria-pressed="true" aria-label="Edición Navidad: activar o desactivar" title="Edición Navidad"><img class="sw-ic" src="img/temporadas/navidad/nav-reno2.webp" alt=""><span class="sw-tx">Navidad</span><span class="pista"></span></button>
     </div>
   </div>
@@ -821,21 +791,21 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .cta,
 
 <header class="hero hero-v2" id="inicio">
   <div class="estrellas" aria-hidden="true">
-    <img class="luna" src="img/decoracion/luna.webp" alt="">
-    <img class="nube n1" src="img/decoracion/nube.webp" alt=""><img class="nube n2" src="img/decoracion/nube.webp" alt="">
+    <img loading="lazy" class="luna" src="img/decoracion/luna.webp" alt="">
+    <img loading="lazy" class="nube n1" src="img/decoracion/nube.webp" alt=""><img loading="lazy" class="nube n2" src="img/decoracion/nube.webp" alt="">
     <img class="sk s1" src="img/ninja/sk4.webp" alt=""><img class="sk s2" src="img/ninja/sk6.webp" alt=""><img class="sk s3" src="img/ninja/sk-azul.webp" alt=""><img class="sk s4" src="img/ninja/sk8.webp" alt="">
     <img class="kn k1" src="img/ninja/kunai.webp" alt=""><img class="kn k2" src="img/ninja/kunai-tag.webp" alt="">
   </div>
   <div class="bambu" aria-hidden="true"></div>
   <div class="picado dm-only" aria-hidden="true"><div class="tira" data-n="9"></div></div>
   <span class="luna-nv dm-only" aria-hidden="true"></span>
-  <img class="trineo-vuela dm-only" src="img/temporadas/navidad/nav-trineo-luna.webp" alt="" aria-hidden="true">
-  <img class="copo-dec d1 dm-only" src="img/temporadas/navidad/nav-copo3g.webp" alt="" aria-hidden="true"><img class="copo-dec d2 dm-only" src="img/temporadas/navidad/nav-copo5g.webp" alt="" aria-hidden="true"><img class="copo-dec d3 dm-only" src="img/temporadas/navidad/nav-copo1g.webp" alt="" aria-hidden="true">
+  <img class="trineo-vuela dm-only" loading="lazy" src="img/temporadas/navidad/nav-trineo-luna.webp" alt="" aria-hidden="true">
+  <img loading="lazy" class="copo-dec d1 dm-only" src="img/temporadas/navidad/nav-copo3g.webp" alt="" aria-hidden="true"><img loading="lazy" class="copo-dec d2 dm-only" src="img/temporadas/navidad/nav-copo5g.webp" alt="" aria-hidden="true"><img loading="lazy" class="copo-dec d3 dm-only" src="img/temporadas/navidad/nav-copo1g.webp" alt="" aria-hidden="true">
   <button class="calaca c1 dm-only" type="button" aria-label="Reno: toca para leer un verso navideño" data-calaca></button>
   <button class="calaca c2 dm-only" type="button" aria-label="Reno: toca para leer otro verso navideño" data-calaca></button>
   <div class="ofrenda dm-only" aria-label="Escena navideña: toca las velas para encenderlas"></div>
   <div class="wrap hero-grid">
-    <div class="fuego grande"><span class="fl f1"></span><span class="fl f2"></span><span class="fl f3"></span><span class="fl f4"></span><span class="fl f5"></span><div class="ninja-mov"><img class="ninja" src="img/ninja/ninja-base.webp?v=3" width="280" height="280" alt="Logo de Shinobi Dev: ninja encapuchado con aura azul"><img class="ninja-fl" src="img/ninja/ninja-flamas.webp?v=3" width="280" height="280" alt="" aria-hidden="true"></div><img class="ninja-dm" src="img/temporadas/navidad/nav-ninja.webp" width="678" height="760" alt="Logo de Shinobi Dev en edición Navidad: ninja con gorro de Santa"></div>
+    <div class="fuego grande"><span class="fl f1"></span><span class="fl f2"></span><span class="fl f3"></span><span class="fl f4"></span><span class="fl f5"></span><div class="ninja-mov"><img class="ninja" src="img/ninja/ninja-base.webp?v=3" loading="lazy" width="280" height="280" alt="Logo de Shinobi Dev: ninja encapuchado con aura azul"><img class="ninja-fl" src="img/ninja/ninja-flamas.webp?v=3" loading="lazy" width="280" height="280" alt="" aria-hidden="true"></div><img class="ninja-dm" loading="lazy" sizes="(max-width:760px) 132px, 425px" srcset="img/temporadas/navidad/nav-ninja-400.webp 400w, img/temporadas/navidad/nav-ninja.webp 678w" src="img/temporadas/navidad/nav-ninja.webp" width="678" height="760" alt="Logo de Shinobi Dev en edición Navidad: ninja con gorro de Santa"></div>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="llamaFx" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="2" seed="4" result="n"><animate attributeName="baseFrequency" dur="2.6s" values="0.012 0.05;0.016 0.075;0.011 0.06;0.012 0.05" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
     <h1><img class="logo" src="img/marca/logotipo.svg" alt="Shinobi Dev"></h1>
     <p class="por">por <b>Max Vargas</b></p>
@@ -856,7 +826,7 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .cta,
   <span class="kunai-lineas"><img class="divk" src="img/ninja/kunai.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
   <ul class="benef">
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#shuriken"/></svg><p><b>Llega a más clientes</b> con una página que hace fácil encontrar tu negocio y ver lo que ofreces.</p></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#shuriken"/></svg><p><b>Convierte visitas en ventas</b> con una forma clara de pedir, apartar o pedir una cotización.</p></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#shuriken"/></svg><p><b>Convierte visitas en ventas</b> con una forma clara de pedir, apartar o cotizar.</p></li>
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#shuriken"/></svg><p><b>Ahorra tiempo a tu equipo</b> con tickets que se imprimen solos, inventario al día y reportes sin capturar a mano.</p></li>
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#shuriken"/></svg><p><b>Trabaja sin contratiempos</b> con tus computadoras, impresoras y red en orden: mantenimiento, reparación y cambio de piezas.</p></li>
   </ul>
@@ -1239,7 +1209,7 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .cta,
         <p class="q-nota">Así quedaron instaladas la caja de SD Shop y la impresión de pedidos de Arreola 1.</p>
       </div>
       <div class="q-panel" role="tabpanel" id="qp-gi" aria-labelledby="qt-gi" hidden>
-        <div class="g-cats"><div class="g-cat" style="--n:3"><h4 class="g-cat-t">Restaurantes y comida <span class="g-cat-n">3</span></h4><p class="g-cat-d">Menús con pedidos por WhatsApp, comandas que se imprimen solas y control de lo agotado.</p><ul class="q-giros"><li><a class="g-it" href="#mis01" data-mis="mis01"><span class="g-giro">Pollería al carbón</span><span class="g-neg">Pollos Colorado</span><span class="g-est e-uso">En uso</span></a></li><li><a class="g-it" href="#mis02" data-mis="mis02"><span class="g-giro">Pollos y carnes asadas</span><span class="g-neg">Arreola 1</span><span class="g-est e-uso">En uso</span></a></li><li><a class="g-it" href="#mis05" data-mis="mis05"><span class="g-giro">Taquería</span><span class="g-neg">Tacos Carmelita</span><span class="g-est e-demo">Demo</span></a></li></ul></div><div class="g-cat" style="--n:3"><h4 class="g-cat-t">Negocios y comercios <span class="g-cat-n">3</span></h4><p class="g-cat-d">Punto de venta, inventario, apartados, cobro en mostrador y venta en ruta.</p><ul class="q-giros"><li><a class="g-it" href="#mis07" data-mis="mis07"><span class="g-giro">Boutique de ropa y tenis</span><span class="g-neg">SD Shop POS</span><span class="g-est e-uso">En uso</span></a></li><li><a class="g-it" href="#mis03" data-mis="mis03"><span class="g-giro">Cremería con venta en ruta</span><span class="g-neg">Cremería Don Beto</span><span class="g-est e-uso">En uso</span></a></li><li><a class="g-it" href="#mis08" data-mis="mis08"><span class="g-giro">Lavandería y planchaduría</span><span class="g-neg">Christoff TV Laundry</span><span class="g-est e-desa">En desarrollo</span></a></li></ul></div><div class="g-cat" style="--n:2"><h4 class="g-cat-t">Servicios profesionales <span class="g-cat-n">2</span></h4><p class="g-cat-d">Herramientas a la medida del oficio: pedidos, cotizaciones y análisis.</p><ul class="q-giros"><li><a class="g-it" href="#mis06" data-mis="mis06"><span class="g-giro">Imprenta y personalizados</span><span class="g-neg">Conceptos Gráficos</span><span class="g-est e-uso">En uso</span></a></li><li><a class="g-it" href="#mis04" data-mis="mis04"><span class="g-giro">Peritaje de firmas</span><span class="g-neg">MarkaForense</span><span class="g-est e-desa">En desarrollo</span></a></li></ul></div></div>
+        <div class="g-cats"><div class="g-cat" style="--n:3"><h3 class="g-cat-t">Restaurantes y comida <span class="g-cat-n">3</span></h3><p class="g-cat-d">Menús con pedidos por WhatsApp, comandas que se imprimen solas y control de lo agotado.</p><ul class="q-giros"><li><a class="g-it" href="#mis01" data-mis="mis01"><span class="g-giro">Pollería al carbón</span><span class="g-neg">Pollos Colorado</span><span class="g-est e-uso">En uso</span></a></li><li><a class="g-it" href="#mis02" data-mis="mis02"><span class="g-giro">Pollos y carnes asadas</span><span class="g-neg">Arreola 1</span><span class="g-est e-uso">En uso</span></a></li><li><a class="g-it" href="#mis05" data-mis="mis05"><span class="g-giro">Taquería</span><span class="g-neg">Tacos Carmelita</span><span class="g-est e-demo">Demo</span></a></li></ul></div><div class="g-cat" style="--n:3"><h3 class="g-cat-t">Negocios y comercios <span class="g-cat-n">3</span></h3><p class="g-cat-d">Punto de venta, inventario, apartados, cobro en mostrador y venta en ruta.</p><ul class="q-giros"><li><a class="g-it" href="#mis07" data-mis="mis07"><span class="g-giro">Boutique de ropa y tenis</span><span class="g-neg">SD Shop POS</span><span class="g-est e-uso">En uso</span></a></li><li><a class="g-it" href="#mis03" data-mis="mis03"><span class="g-giro">Cremería con venta en ruta</span><span class="g-neg">Cremería Don Beto</span><span class="g-est e-uso">En uso</span></a></li><li><a class="g-it" href="#mis08" data-mis="mis08"><span class="g-giro">Lavandería y planchaduría</span><span class="g-neg">Christoff TV Laundry</span><span class="g-est e-desa">En desarrollo</span></a></li></ul></div><div class="g-cat" style="--n:2"><h3 class="g-cat-t">Servicios profesionales <span class="g-cat-n">2</span></h3><p class="g-cat-d">Herramientas a la medida del oficio: pedidos, cotizaciones y análisis.</p><ul class="q-giros"><li><a class="g-it" href="#mis06" data-mis="mis06"><span class="g-giro">Imprenta y personalizados</span><span class="g-neg">Conceptos Gráficos</span><span class="g-est e-uso">En uso</span></a></li><li><a class="g-it" href="#mis04" data-mis="mis04"><span class="g-giro">Peritaje de firmas</span><span class="g-neg">MarkaForense</span><span class="g-est e-desa">En desarrollo</span></a></li></ul></div></div>
         <p class="q-nota">¿Tu giro no está aquí? Me adapto a cómo trabaja tu negocio. <a href="#contacto">Platiquemos</a>.</p>
       </div>
     </div>
@@ -1248,7 +1218,7 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .cta,
 </main>
 
 <section class="contacto" id="contacto" aria-labelledby="t-con">
-  <img class="luna-c" src="img/decoracion/luna2.webp" alt="" aria-hidden="true">
+  <img loading="lazy" class="luna-c" src="img/decoracion/luna2.webp" alt="" aria-hidden="true">
   <span class="luna-nv luna-ct dm-only" aria-hidden="true"></span>
   <div class="wrap">
     <div>
@@ -1258,10 +1228,10 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .cta,
       <p class="tel" id="telTxt" hidden>WhatsApp: <b>312 326 6510</b></p>
       <div class="acts">
         <a class="btn pri js-wa" id="wa" href="#" hidden>Escríbeme por WhatsApp</a>
-        <a class="btn sec js-mail" href="mailto:shinobi.devmx@gmail.com?subject=Cotiza%20sin%20compromiso&amp;body=Hola%20Max%2C%20vi%20tu%20p%C3%A1gina%20de%20Shinobi%20Dev%20y%20quiero%20cotizar%20sin%20compromiso%20un%20proyecto%20para%20mi%20negocio.">shinobi.devmx@gmail.com</a>
+        <!--email_off--><a class="btn sec js-mail" href="mailto:shinobi.devmx@gmail.com?subject=Cotiza%20sin%20compromiso&amp;body=Hola%20Max%2C%20vi%20tu%20p%C3%A1gina%20de%20Shinobi%20Dev%20y%20quiero%20cotizar%20sin%20compromiso%20un%20proyecto%20para%20mi%20negocio.">shinobi.devmx@gmail.com</a><!--/email_off-->
       </div>
     </div>
-    <div class="qr"><img class="qcol" src="img/decoracion/perg-colgante.webp" alt="" aria-hidden="true"><img class="qcode" src="img/marca/qr.webp?v=3" width="110" height="110" alt="Código QR de Shinobi Dev"><span>Escanea y compárteme</span></div>
+    <div class="qr"><img loading="lazy" class="qcol" src="img/decoracion/perg-colgante.webp" alt="" aria-hidden="true"><img loading="lazy" class="qcode" src="img/marca/qr.webp?v=3" width="110" height="110" alt="Código QR de Shinobi Dev"><span>Escanea y compárteme</span></div>
     <div class="redes">
       <h3 class="redes-t">Escríbeme o sígueme en redes</h3>
       <p class="redes-d">Mándame un mensaje directo o sigue cómo avanza cada misión, con capturas de los sistemas y consejos para que la tecnología trabaje para tu negocio.</p>
@@ -1270,9 +1240,9 @@ body.dm .btn.pri,body.dm .contacto .btn.pri,body.dm .hero .btn.pri,body.dm .cta,
         <button class="wa-head" type="button" aria-expanded="false" aria-controls="waOps"><span class="red-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.8-.4-1.6-.9-2.3-1.6-.6-.6-1.1-1.3-1.4-2-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.4-.9 2.2.1 1 .5 1.9 1.1 2.7 1.1 1.6 2.4 2.9 4.1 3.7 1.5.7 2.3.7 3.1.6.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3Z"/></svg><svg class="sk" viewBox="0 0 24 24" aria-hidden="true"><use href="#shuriken"/></svg></span><span class="red-tx"><span class="red-red">WhatsApp</span><span class="red-user">312 326 6510</span><span class="red-que">Toca y elige qué mensaje mandarme. Te abre el chat directo conmigo.</span></span><span class="wa-chev" aria-hidden="true"></span></button>
         <div class="wa-ops" id="waOps"><div><p class="wa-ayuda">¿Sobre qué quieres platicar?</p><ul><li><a class="wa-op js-wa2" href="#" data-msg="quiero cotizar una página web para mi negocio." target="_blank" rel="noopener">Cotizar una página web</a></li><li><a class="wa-op js-wa2" href="#" data-msg="me interesa un menú digital con pedidos por WhatsApp." target="_blank" rel="noopener">Menú con pedidos</a></li><li><a class="wa-op js-wa2" href="#" data-msg="me interesa un punto de venta o un sistema para mi negocio." target="_blank" rel="noopener">Punto de venta o sistema</a></li><li><a class="wa-op js-wa2" href="#" data-msg="necesito mantenimiento o reparación de una computadora." target="_blank" rel="noopener">Mantenimiento de equipo</a></li><li><a class="wa-op js-wa2" href="#" data-msg="tengo una idea para mi negocio y quiero platicarla contigo." target="_blank" rel="noopener">Otra idea</a></li></ul></div></div>
       </div></li>
-      <li><a class="red ig" href="https://www.instagram.com/shinobi.devmx" target="_blank" rel="noopener" aria-label="Instagram de Shinobi Dev: @shinobi.devmx"><span class="red-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg><svg class="sk" viewBox="0 0 24 24" aria-hidden="true"><use href="#shuriken"/></svg></span><span class="red-tx"><span class="red-red">Instagram</span><span class="red-user">@shinobi.devmx</span><span class="red-que">Capturas y avances de cada misión.</span></span></a></li>
-      <li><a class="red tt" href="https://www.tiktok.com/@shinobi.devmx" target="_blank" rel="noopener" aria-label="TikTok de Shinobi Dev: @shinobi.devmx"><span class="red-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16.3 3c.4 2.2 1.8 3.7 4 3.9v3.1a7.3 7.3 0 0 1-4-1.2v6.1A6 6 0 1 1 10.3 9v3.2a2.8 2.8 0 1 0 2.9 2.8V3h3.1Z"/></svg><svg class="sk" viewBox="0 0 24 24" aria-hidden="true"><use href="#shuriken"/></svg></span><span class="red-tx"><span class="red-red">TikTok</span><span class="red-user">@shinobi.devmx</span><span class="red-que">Videos cortos: así se arma un sistema.</span></span></a></li>
-      <li><a class="red fb" href="https://www.facebook.com/share/1HLeXVVkqh/" target="_blank" rel="noopener" aria-label="Facebook de Shinobi Dev"><span class="red-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M13.6 21.5v-7.7h2.6l.4-3h-3V8.9c0-.9.3-1.5 1.5-1.5h1.6V4.7c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6v7.7h3.1Z"/></svg><svg class="sk" viewBox="0 0 24 24" aria-hidden="true"><use href="#shuriken"/></svg></span><span class="red-tx"><span class="red-red">Facebook</span><span class="red-user">Shinobi Dev</span><span class="red-que">Novedades y tips para negocios.</span></span></a></li>
+      <li><a class="red ig" href="https://www.instagram.com/shinobi.devmx" target="_blank" rel="noopener"><span class="red-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg><svg class="sk" viewBox="0 0 24 24" aria-hidden="true"><use href="#shuriken"/></svg></span><span class="red-tx"><span class="red-red">Instagram</span><span class="red-user">@shinobi.devmx</span><span class="red-que">Capturas y avances de cada misión.</span></span></a></li>
+      <li><a class="red tt" href="https://www.tiktok.com/@shinobi.devmx" target="_blank" rel="noopener"><span class="red-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16.3 3c.4 2.2 1.8 3.7 4 3.9v3.1a7.3 7.3 0 0 1-4-1.2v6.1A6 6 0 1 1 10.3 9v3.2a2.8 2.8 0 1 0 2.9 2.8V3h3.1Z"/></svg><svg class="sk" viewBox="0 0 24 24" aria-hidden="true"><use href="#shuriken"/></svg></span><span class="red-tx"><span class="red-red">TikTok</span><span class="red-user">@shinobi.devmx</span><span class="red-que">Videos cortos: así se arma un sistema.</span></span></a></li>
+      <li><a class="red fb" href="https://www.facebook.com/share/1HLeXVVkqh/" target="_blank" rel="noopener"><span class="red-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M13.6 21.5v-7.7h2.6l.4-3h-3V8.9c0-.9.3-1.5 1.5-1.5h1.6V4.7c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6v7.7h3.1Z"/></svg><svg class="sk" viewBox="0 0 24 24" aria-hidden="true"><use href="#shuriken"/></svg></span><span class="red-tx"><span class="red-red">Facebook</span><span class="red-user">Shinobi Dev</span><span class="red-que">Novedades y tips para negocios.</span></span></a></li>
       </ul>
     </div>
   </div>
@@ -1319,7 +1289,7 @@ const MIS={
   arreola:'<span class="ok">[EN USO]</span> Arreola 1 — pollos y carnes asadas\n  Menú web, panel de agotados, tickets automáticos y publicidad impresa.',
   beto:'<span class="ok">[EN USO]</span> Cremería Don Beto — venta en ruta\n  Pedidos por tienda, ticket impreso, crédito y saldos, funciona sin internet.',
   sdshop:'<span class="ok">[EN USO]</span> SD Shop POS — punto de venta para boutique de ropa y tenis\n  Lector de código de barras, inventario por talla y color, etiquetas, corte de caja, reportes y gastos fijos.',
-  conceptos:'[EN USO] Conceptos Gráficos — sitio para imprenta y personalizados\n  Publicado en imprentaconceptosgraficos.com: catálogo, cotizador por WhatsApp, simulador y videos.',
+  conceptos:'<span class="ok">[EN USO]</span> Conceptos Gráficos — sitio para imprenta y personalizados\n  Publicado en imprentaconceptosgraficos.com: catálogo, cotizador por WhatsApp, simulador y videos.',
   carmelita:'[DEMO] Tacos Carmelita — punto de venta para taquería y tortillería\n  Mesas, para llevar y domicilio; comandas, cobro, ticket y reportes.',
   markaforense:'<span class="c">[EN DESARROLLO]</span> MarkaForense — cotejo de firmas para peritos grafoscópicos\n  Marcar, medir y comparar firmas; anexo en PDF y dictamen en Word.'
 };
@@ -1328,7 +1298,7 @@ const CMD={
   whoami:()=>'Max Vargas — Ingeniero en Informática (cédula profesional) y desarrollador web.\nExperiencia en infraestructura bancaria y soporte de cajeros automáticos.\nShinobi Dev: incrementa el nivel de tu negocio.',
   'ls misiones':()=>'01  colorado      <span class="ok">en uso</span>\n02  beto          <span class="ok">en uso</span>\n03  sdshop        <span class="ok">en uso</span>\n04  arreola       <span class="ok">en uso</span>\n05  conceptos     <span class="ok">en uso</span>\n06  markaforense  en desarrollo\n07  laundry       en desarrollo\n08  carmelita     demo\n\nUsa <span class="c">cat nombre</span> para ver detalles.',
   ls:()=>CMD['ls misiones'](),
-  servicios:()=>'- Menús con pedidos por WhatsApp\n- Apps para vender y cobrar\n- Soluciones a la medida',
+  servicios:()=>'- Menús con pedidos por WhatsApp\n- Apps para vender y cobrar\n- Sistemas a la medida\n- Computadoras y equipo',
   contacto:()=>'Correo: <a href="mailto:shinobi.devmx@gmail.com">shinobi.devmx@gmail.com</a>'+(WHATSAPP?'\nWhatsApp: <a href="'+WA_URL+'" target="_blank" rel="noopener">312 326 6510</a>':''),
   lanzar:()=>{setTimeout(lanzar,50);return '¡Shuriken lanzado! 🌀'},
   sudo:()=>'Buen intento. Un shinobi no necesita permisos de administrador. 🥷',
@@ -1343,8 +1313,8 @@ function run(raw){
   if(!c)return;
   if(c==='clear'){out.innerHTML='';return}
   if(c==='exit'){cerrarTerm();return}
-  if(c.startsWith('cat ')){const k=c.slice(4);print(MIS[k]||(LANG==='en'?'No mission called "'+esc(k)+'". Try colorado, arreola, beto, markaforense, laundry, carmelita, conceptos or sdshop.':'No existe la misión "'+esc(k)+'". Prueba con colorado, arreola, beto, markaforense, laundry, carmelita, conceptos o sdshop.'));return}
-  print(CMD[c]?CMD[c]():(LANG==='en'?'Command not found: '+esc(c)+'. Type <span class="c">help</span>.':'Comando no encontrado: '+esc(c)+'. Escribe <span class="c">help</span>.'));
+  if(c.startsWith('cat ')){const k=c.slice(4);print(Object.hasOwn(MIS,k)?MIS[k]:LANG==='en'?'No mission called "'+esc(k)+'". Try colorado, arreola, beto, markaforense, laundry, carmelita, conceptos or sdshop.':'No existe la misión "'+esc(k)+'". Prueba con colorado, arreola, beto, markaforense, laundry, carmelita, conceptos o sdshop.');return}
+  print(Object.hasOwn(CMD,c)?CMD[c]():(LANG==='en'?'Command not found: '+esc(c)+'. Type <span class="c">help</span>.':'Comando no encontrado: '+esc(c)+'. Escribe <span class="c">help</span>.'));
 }
 let ultimo=null;
 function ajusta(){const v=window.visualViewport;if(!v||term.hidden)return;term.style.top=v.offsetTop+'px';term.style.height=v.height+'px'}
@@ -1378,8 +1348,10 @@ let i=0,j=0,borra=false;(function paso(){const f=t(frases[i]);el.textContent=f.s
 
 // ===== Pergaminos =====
 const reducido=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Descarga una captura solo cuando hace falta (al abrir el pergamino, al tocarle turno en el carrusel o en el visor)
+function carga(i){if(i.dataset.src){i.loading='eager';i.src=i.dataset.src;i.removeAttribute('data-src')}return i}
 function abrirPerg(pg,abrir){
-  if(abrir)pg.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')});
+  if(abrir)pg.querySelectorAll('.shots img.on,.captura img').forEach(carga);
   const b=pg.querySelector('.perg-cab'),pa=pg.querySelector('.papel');
   if(pg.classList.contains('abierto')===abrir)return;
   b.setAttribute('aria-expanded',abrir);
@@ -1441,7 +1413,7 @@ const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){q.classList.add('v
   visor.innerHTML='<img alt=""><button class="cerrarv" aria-label="Cerrar">×</button><button class="nav prev" aria-label="Anterior">‹</button><button class="nav next" aria-label="Siguiente">›</button>';
   document.body.appendChild(visor);
   const vimg=visor.querySelector('img');let lista=[],idx=0,origen=null;
-  function ver(i){idx=(i+lista.length)%lista.length;vimg.src=lista[idx].src;vimg.alt=lista[idx].alt;const n=lista.length>1;visor.querySelector('.prev').hidden=!n;visor.querySelector('.next').hidden=!n}
+  function ver(i){idx=(i+lista.length)%lista.length;vimg.src=carga(lista[idx]).src;carga(lista[(idx+1)%lista.length]);vimg.alt=lista[idx].alt;const n=lista.length>1;visor.querySelector('.prev').hidden=!n;visor.querySelector('.next').hidden=!n}
   function abrir(imgs,i,el){lista=imgs;origen=el;ver(i);visor.hidden=false;document.documentElement.classList.add('bloq');visor.querySelector('.cerrarv').focus()}
   function cerrar(){visor.hidden=true;document.documentElement.classList.remove('bloq');if(origen)origen.focus()}
   visor.addEventListener('click',e=>{if(e.target.classList.contains('prev')){ver(idx-1)}else if(e.target.classList.contains('next')){ver(idx+1)}else cerrar()});
@@ -1450,7 +1422,9 @@ const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){q.classList.add('v
     const imgs=[...ph.querySelectorAll('.shots img')],dots=[...ph.querySelectorAll('.dots i')];let k=0;
     const pon=n=>{imgs[k].classList.remove('on');dots[k]&&dots[k].classList.remove('on');k=n;imgs[k].classList.add('on');dots[k]&&dots[k].classList.add('on')};
     dots[0]&&dots[0].classList.add('on');
-    if(imgs.length>1&&!reducido)setInterval(()=>{if(!document.hidden&&visor.hidden)pon((k+1)%imgs.length)},3200);
+    if(imgs.length>1&&!reducido){let vis=!('IntersectionObserver' in window);
+      if(!vis)new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting}).observe(ph);
+      setInterval(()=>{if(document.hidden||!visor.hidden||!vis||!ph.closest('.perg').classList.contains('abierto'))return;const n=(k+1)%imgs.length,im=carga(imgs[n]);if(im.complete&&im.naturalWidth)pon(n);else im.onload=()=>pon(n)},3200)}
     ph.addEventListener('click',()=>abrir(imgs,k,ph));
   });
   document.querySelectorAll('.captura').forEach(c=>c.addEventListener('click',()=>abrir([c.querySelector('img')],0,c)));
@@ -1461,7 +1435,7 @@ const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){q.classList.add('v
 new IntersectionObserver(e=>{enHero=e[0].isIntersecting;upd()}).observe(hero);new IntersectionObserver(e=>{enCon=e[0].isIntersecting;upd()}).observe(con);})();
 
 // ===== Al desplazar: la barra se esconde mientras bajas y el botón de WhatsApp mientras te mueves; ambos vuelven al detenerte =====
-(function(){let y0=scrollY,tm=0;const b=document.body;
+(function(){let y0=0,tm=0;const b=document.body;
 addEventListener('scroll',()=>{const y=scrollY,dy=y-y0;y0=y;
   if(document.documentElement.classList.contains('bloq'))return;
   b.classList.add('desplazando');
@@ -1469,6 +1443,11 @@ addEventListener('scroll',()=>{const y=scrollY,dy=y-y0;y0=y;
   clearTimeout(tm);tm=setTimeout(()=>{b.classList.remove('desplazando','nav-oculta')},420);
 },{passive:true});
 document.querySelector('.nav').addEventListener('focusin',()=>b.classList.remove('nav-oculta'));})();
+
+// ===== Ventanas (terminal, visor, verso): el tabulador no se sale =====
+document.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const d=[...document.querySelectorAll('[role=dialog][aria-modal=true]')].find(x=>!x.hidden);if(!d)return;
+  const f=[...d.querySelectorAll('a[href],button,input')].filter(x=>x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];
+  if(!d.contains(document.activeElement)){e.preventDefault();a.focus()}else if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
 
 // ===== Animaciones de contacto =====
 const fx=document.getElementById('fx');
@@ -1510,12 +1489,12 @@ document.querySelectorAll('.js-wa2').forEach(a=>a.addEventListener('click',e=>{i
 const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const A=n=>'img/temporadas/navidad/'+n;
 // ---- guirnaldas: base apagada + foquitos encima que se encienden en serie
-const GAR=[1,4,2,5,3,4,1,5,2];
-function guirnalda(i){const g=GAR[i%GAR.length];return `<span class="gar" style="--d:${(i*.35).toFixed(2)}s"><img src="${A('nav-gar'+g+'-off.webp')}" alt="" loading="lazy" decoding="async"><img class="on" src="${A('nav-gar'+g+'-luz.webp')}" alt="" loading="lazy" decoding="async"></span>`}
+const GAR=[1,4,2,5,3,4,1,5,2],TAM={1:'width="605" height="200"',2:'width="599" height="200"',3:'width="604" height="200"',4:'width="398" height="240"',5:'width="399" height="240"'};
+function guirnalda(i){const g=GAR[i%GAR.length];return `<span class="gar" style="--d:${(i*.35).toFixed(2)}s"><img src="${A('nav-gar'+g+'-off.webp')}" ${TAM[g]} alt="" loading="lazy" decoding="async"><img class="on" src="${A('nav-gar'+g+'-luz.webp')}" ${TAM[g]} alt="" loading="lazy" decoding="async"></span>`}
 document.querySelectorAll('.picado .tira').forEach(t=>{const n=+t.dataset.n||9;let h='';for(let i=0;i<n;i++)h+=guirnalda(i+(n===9?3:0));t.innerHTML=h;
   t.querySelectorAll('.gar').forEach(s=>s.addEventListener('click',()=>lluvia(10,s.getBoundingClientRect())));});
 // ---- renos a los lados de la portada
-let ir=0;const renoImg=()=>`<img src="${A('nav-reno'+((ir++%3)+1)+'.webp')}" alt="">`;
+let ir=0;const renoImg=()=>`<img src="${A('nav-reno'+((ir++%3)+1)+'.webp')}" alt="" loading="lazy">`;
 document.querySelectorAll('[data-calaca]').forEach((b,k)=>{ir=k?2:0;b.innerHTML=renoImg()});ir=1;
 // ---- escena de abajo: pinos, regalos, nochebuena, galleta, chocolate y 5 velas
 const of=document.querySelector('.ofrenda');
@@ -1530,13 +1509,21 @@ if(of){const seq=['nieve','pino3','v1','regalo1','pino2','v2','nochebuena','v3',
 const caja=document.getElementById('petalos');let activos=[];
 function copo(x,y,burst){const d=document.createElement('i');d.className='petalo';if(Math.random()<.65){d.classList.add('copo');d.style.backgroundImage=`url(${A('nav-copo'+(1+Math.floor(Math.random()*10))+'.webp')})`;const z=12+Math.random()*16;d.style.width=d.style.height=z+'px'}caja.appendChild(d);
   activos.push({el:d,x:x??Math.random()*innerWidth,y:y??-20,vx:burst?(Math.random()-.5)*5:(Math.random()-.5)*.6,vy:burst?-Math.random()*4-1:Math.random()*.8+.6,r:Math.random()*360,vr:(Math.random()-.5)*6,s:.7+Math.random()*.7,t:0});}
-function lluvia(n,rect){if(!document.body.classList.contains('dm'))return;for(let i=0;i<n;i++){rect?copo(rect.left+rect.width/2,rect.top+rect.height/2,true):copo()}}
-function paso(){if(!document.body.classList.contains('dm')){activos.forEach(p=>p.el.remove());activos=[];requestAnimationFrame(paso);return}
-  if(!red&&activos.length<22&&Math.random()<.06)copo();
-  activos=activos.filter(p=>{p.t++;p.vy+=.03;p.vy=Math.min(p.vy,1.8);p.vx+=Math.sin(p.t/30)*.03;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
-    p.el.style.transform=`translate(${p.x}px,${p.y}px) rotate(${p.r}deg) scale(${p.s})`;if(p.y>innerHeight+30){p.el.remove();return false}return true});
-  requestAnimationFrame(paso);}
-requestAnimationFrame(paso);
+function lluvia(n,rect){if(red||!document.body.classList.contains('dm'))return;for(let i=0;i<n;i++){rect?copo(rect.left+rect.width/2,rect.top+rect.height/2,true):copo()}}
+// se mueve por tiempo (igual en pantallas de 60 y 120 Hz) y se apaga por completo sin Navidad
+let andando=false,antes=0;
+function paso(ahora){if(!document.body.classList.contains('dm')){activos.forEach(p=>p.el.remove());activos=[];andando=false;return}
+  const k=Math.min((ahora-antes)/16.67,3);antes=ahora;const alto=innerHeight;
+  if(activos.length<22&&Math.random()<.06*k)copo();
+  activos=activos.filter(p=>{p.t+=k;p.vy=Math.min(p.vy+.03*k,1.8);p.vx+=Math.sin(p.t/30)*.03*k;p.x+=p.vx*k;p.y+=p.vy*k;p.r+=p.vr*k;
+    if(p.y>alto+30){p.el.remove();return false}p.el.style.transform=`translate(${p.x}px,${p.y}px) rotate(${p.r}deg) scale(${p.s})`;return true});
+  requestAnimationFrame(paso)}
+function nevar(){if(red||andando||!document.body.classList.contains('dm'))return;andando=true;antes=performance.now();requestAnimationFrame(paso)}
+nevar();
+// la llama azul (filtro SVG) solo se calcula en la edición normal y con la portada a la vista
+const llama=document.getElementById('llamaFx').ownerSVGElement;
+function avivar(){const h=document.querySelector('.hero');red||document.body.classList.contains('dm')||h.classList.contains('fuera')?llama.pauseAnimations():llama.unpauseAnimations()}
+avivar();new MutationObserver(avivar).observe(document.querySelector('.hero'),{attributes:true,attributeFilter:['class']});
 const hero=document.querySelector('.hero');
 hero&&hero.addEventListener('click',e=>{if(!document.body.classList.contains('dm')||e.target.closest('a,button'))return;lluvia(14,{left:e.clientX,top:e.clientY,width:0,height:0})});
 // ---- versos navideños (16)
@@ -1572,10 +1559,10 @@ document.querySelectorAll('.cn,.calaca-colg').forEach(b=>b.addEventListener('cli
 // ---- aviso, avatares e interruptor
 
 const swaps=[...document.querySelectorAll('[data-dm-swap]')];swaps.forEach(im=>im.dataset.orig=im.getAttribute('src'));
-function avatares(){const on=document.body.classList.contains('dm');swaps.forEach(im=>{im.src=on?A('nav-ninja.webp'):im.dataset.orig;im.classList.toggle('dm-av',on)})}
+function avatares(){const on=document.body.classList.contains('dm');swaps.forEach(im=>{im.src=on?A('nav-ninja-400.webp'):im.dataset.orig;im.classList.toggle('dm-av',on)})}
 avatares();
 const sw=document.querySelector('.dm-switch');sw.setAttribute('aria-pressed',document.body.classList.contains('dm'));
-sw.addEventListener('click',()=>{const on=document.body.classList.toggle('dm');sw.setAttribute('aria-pressed',on);avatares();if(on)lluvia(30)});
+sw.addEventListener('click',()=>{const on=document.body.classList.toggle('dm');sw.setAttribute('aria-pressed',on);avatares();avivar();nevar();if(on)lluvia(30)});
 setTimeout(()=>lluvia(26),600);
 })();
 </script>
@@ -1608,8 +1595,8 @@ function aplicar(){I18W.walk(document.body,(k,n,a)=>{let o,v;
   else{o=n.getAttribute(a);v=EN[o];if(v!=null){orig.push([n,a,o]);n.setAttribute(a,v)}}});
   HEAD.forEach(([q,a])=>{const e=document.querySelector(q);if(!e)return;const o=a?e.getAttribute(a):e.textContent,v=EN[o];if(v!=null){orig.push([e,a||'u',o]);a?e.setAttribute(a,v):e.textContent=v}})}
 function revertir(){for(let i=orig.length-1;i>=0;i--){const [n,k,o]=orig[i];if(k==='u')n.innerHTML=o;else if(k==='t')n.data=o;else n.setAttribute(k,o)}orig=[]}
-function cargarEN(cb){if(window.EN)return cb();const sc=document.createElement('script');sc.src='i18n-en.js?v=1';sc.onload=cb;sc.onerror=()=>{LANG='es';ui()};document.head.appendChild(sc)}
-function ui(){const en=LANG==='en';document.documentElement.lang=en?'en':'es-MX';btn.querySelector('b').textContent=en?'EN':'ES';btn.querySelector('small').textContent=en?'/ ES':'/ EN';btn.setAttribute('aria-label',en?'Cambiar a español':'Switch to English');if(typeof ponWA==='function')ponWA();document.dispatchEvent(new Event('idioma'))}
+function cargarEN(cb){if(window.EN)return cb();const sc=document.createElement('script');sc.src='i18n-en.js?v=2';sc.onload=cb;sc.onerror=()=>{LANG='es';ui()};document.head.appendChild(sc)}
+function ui(){const en=LANG==='en';document.documentElement.lang=en?'en':'es-MX';btn.querySelector('b').textContent=en?'EN':'ES';btn.querySelector('small').textContent=en?'/ ES':'/ EN';btn.setAttribute('aria-label',en?'EN / ES: Cambiar a español':'ES / EN: Switch to English');if(typeof ponWA==='function')ponWA();document.dispatchEvent(new Event('idioma'))}
 function poner(l,gira){if(gira&&!matchMedia('(prefers-reduced-motion: reduce)').matches)btn.querySelector('svg').animate([{transform:'rotate(0)'},{transform:'rotate(540deg)'}],{duration:700,easing:'cubic-bezier(.2,.7,.2,1)'});
   if(l==='en'){cargarEN(()=>{if(LANG==='en'&&orig.length)return ui();LANG='en';aplicar();ui()})}else{LANG='es';revertir();ui()}}
 btn.addEventListener('click',()=>{const l=LANG==='en'?'es':'en';try{localStorage.setItem('lang',l)}catch(e){}poner(l,true)});
