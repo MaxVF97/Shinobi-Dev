@@ -33,7 +33,7 @@ Se publica con Cloudflare Pages desde la rama `main` (cada push a `main` publica
 
 ## Portal de enlaces y Clientes distinguidos
 - `enlaces/index.html`: portal al que lleva el QR de la tarjeta de presentación. No cambies su dirección.
-- `clientes/index.html`: «Clientes distinguidos», una ficha por negocio con mensualidad activa (SD Shop, Arreola 1 y Conceptos Gráficos). Solo en español, con imágenes en `img/clientes/` (`<id>-1`, `<id>-2` y `logo-<id>`).
+- `enlaces/clientes/index.html` (shinobi-dev.com/enlaces/clientes/): «Clientes distinguidos», al que se entra desde el botón del portal, una ficha por negocio con mensualidad activa (SD Shop, Arreola 1 y Conceptos Gráficos). Solo en español, con imágenes en `img/clientes/` (`<id>-1`, `<id>-2` y `logo-<id>`).
 - Para agregar un negocio, copia un `<article class="neg">` y cambia `id`, `--c` (color), textos y enlaces. Cada ficha es un pergamino en tres piezas de `img/clientes/`: `vara-<id>-arriba`, `pergamino-papel` (común a todas, se alarga con el contenido) y `vara-<id>-abajo`; los anillos de las varas llevan el color del negocio. El sello 忍 es SVG. Si cancela, quita su ficha. Al cambiar la lista, actualiza también la meta descripción.
 - No menciones en la página que pagan mensualidad: se presentan como negocios recomendados. Sin precios.
 
